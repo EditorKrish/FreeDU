@@ -380,10 +380,10 @@
               <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
                 <h3 class="font-bold text-amber-300 flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full bg-amber-400 text-du-navy font-extrabold text-xs flex items-center justify-center">2</span>
-                  Add a Lesson PDF or Public Link
+                  Preview a Lesson PDF or Public Link
                 </h3>
                 <p class="text-sky-100 mt-1.5 leading-relaxed">
-                  Use the form to enter the lesson details, then choose a PDF from your device or paste a publicly accessible PDF link. Form entries are temporary and will not be saved for other visitors; to publish a lesson permanently, add its PDF to the hosted files and update the website's lesson list.
+                  Use the form to add a lesson from any course and preview a local PDF or public link. This static site does not save submissions or verify an owner's identity: previews exist only in the current browser session. After reviewing a lesson, the owner must add its PDF and lesson entry to the website repository to publish it for everyone.
                 </p>
               </div>
 
@@ -399,33 +399,31 @@
             </div>
           </div>
 
-          <!-- Right: Interactive Admin Add / Upload PDF Form -->
+          <!-- Right: Local lesson draft and preview form -->
           <div class="lg:col-span-5 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-2xl p-6 shadow-xl">
             <h3 class="font-display font-bold text-lg text-du-navy dark:text-white flex items-center gap-2 mb-1">
-              <i class="fa-solid fa-plus-circle text-du-orange"></i> Add Remaining Lessons (8, 9 & More)
+              <i class="fa-solid fa-plus-circle text-du-orange"></i> Add Lessons
             </h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
-              Add a local PDF file (auto-watermarked) or link your Google Drive / GitHub PDF URL.
+              Add a lesson from any course for a local preview. Review it as the owner before adding it to the live website.
             </p>
 
             <form id="add-note-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold mb-1" for="new-course">Course / Program</label>
+                <input type="text" id="new-course" placeholder="e.g., B.Com Semester 1" required
+                       class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none" />
+              </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold mb-1">Lesson Number</label>
+                  <label class="block text-xs font-semibold mb-1" for="new-lesson-num">Lesson / Topic Number</label>
                   <input type="text" id="new-lesson-num" placeholder="e.g., Lesson 8" required
                          class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold mb-1">Unit</label>
-                  <select id="new-unit"
-                          class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none">
-                    <option value="UNIT-IV">Unit IV</option>
-                    <option value="UNIT-V">Unit V</option>
-                    <option value="UNIT-I">Unit I</option>
-                    <option value="UNIT-II">Unit II</option>
-                    <option value="UNIT-III">Unit III</option>
-                    <option value="UNIT-VI">Unit VI</option>
-                  </select>
+                  <label class="block text-xs font-semibold mb-1" for="new-unit">Unit / Semester / Module</label>
+                  <input type="text" id="new-unit" placeholder="e.g., Unit IV" required
+                         class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none" />
                 </div>
               </div>
 
@@ -442,17 +440,17 @@
               </div>
 
               <div>
-                <label class="block text-xs font-semibold mb-1">Upload PDF File OR Paste Drive/GitHub Link</label>
+                <label class="block text-xs font-semibold mb-1" for="new-pdf-file">Choose a PDF file OR paste a public PDF link</label>
                 <input type="file" id="new-pdf-file" accept="application/pdf"
                        class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-du-blue/10 file:text-du-blue hover:file:bg-du-blue/20 mb-2" />
-                <input type="url" id="new-pdf-url" placeholder="https://drive.google.com/file/d/..."
+                <input type="url" id="new-pdf-url" aria-label="Public PDF link" placeholder="https://drive.google.com/file/d/..."
                        class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none" />
               </div>
 
               <button type="submit"
                       class="w-full py-3 rounded-xl font-bold text-sm text-white bg-du-orange hover:bg-orange-600 shadow-lg shadow-du-orange/25 transition-all active:scale-95 flex items-center justify-center gap-2">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <span>Publish to FreeDU Library</span>
+                <span>Preview Lesson (Owner Review)</span>
               </button>
             </form>
           </div>
@@ -562,7 +560,7 @@
         <div>
           <div class="flex items-center gap-2">
             <span id="modal-unit-badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-du-blue text-white">UNIT I</span>
-            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Code: 2412091101</span>
+            <span id="modal-course-meta" class="text-xs font-mono text-slate-500 dark:text-slate-400">Code: 2412091101</span>
           </div>
           <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white mt-0.5">Lesson Title</h3>
         </div>
@@ -839,7 +837,11 @@
         : 'fa-circle-check';
 
       toast.className = `${bgClass} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-semibold animate-fade-in-up`;
-      toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+      const toastIcon = document.createElement('i');
+      toastIcon.className = `fa-solid ${icon} text-base`;
+      const toastMessage = document.createElement('span');
+      toastMessage.textContent = message;
+      toast.append(toastIcon, toastMessage);
       container.appendChild(toast);
 
       setTimeout(() => {
@@ -850,15 +852,29 @@
       }, 3800);
     }
 
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
     // 3. Render Notes Cards
     function renderNotes(filterText = '', filterUnit = 'ALL') {
       const grid = document.getElementById('notes-grid');
       const query = filterText.toLowerCase().trim();
 
       const filtered = bomNotesData.filter(item => {
-        const matchesUnit = filterUnit === 'ALL' || item.unit === filterUnit;
+        const normalizeUnit = value => value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const matchesUnit = filterUnit === 'ALL' ||
+          item.unit === filterUnit ||
+          normalizeUnit(item.unit) === normalizeUnit(filterUnit);
         const matchesQuery =
           !query ||
+          (item.course || '').toLowerCase().includes(query) ||
           item.title.toLowerCase().includes(query) ||
           item.lesson.toLowerCase().includes(query) ||
           item.topics.some(t => t.toLowerCase().includes(query)) ||
@@ -889,26 +905,27 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-du-navy text-white dark:bg-du-blue">
-                ${note.lesson} • ${note.unit}
+                ${escapeHtml(note.lesson)} • ${escapeHtml(note.unit)}
               </span>
               <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1">
                 <i class="fa-regular fa-file-pdf text-du-orange"></i> ${note.pages ? `${note.pages} Pages` : 'PDF'}
               </span>
             </div>
 
+            ${note.course ? `<p class="text-xs font-semibold text-du-blue dark:text-sky-400 mb-1">${escapeHtml(note.course)}</p>` : ''}
             <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug mb-2">
-              ${note.title}
+              ${escapeHtml(note.title)}
             </h3>
 
             <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-3 mb-4 leading-relaxed">
-              ${note.summary}
+              ${escapeHtml(note.summary)}
             </p>
 
             <!-- Topic Pills -->
             <div class="flex flex-wrap gap-1.5 mb-5">
               ${note.topics.map(topic => `
                 <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                  ${topic}
+                  ${escapeHtml(topic)}
                 </span>
               `).join('')}
             </div>
@@ -925,7 +942,7 @@
             <button onclick="downloadWatermarkedPDF('${note.id}')"
                     class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-du-navy hover:bg-du-orange text-white shadow-sm transition-all flex items-center justify-center gap-1.5 active:scale-95">
               <i class="fa-solid fa-file-arrow-down"></i>
-              <span>Download PDF</span>
+              <span>${note.externalUrl && !uploadedPdfBuffers[note.id] ? 'Open PDF' : 'Download PDF'}</span>
             </button>
           </div>
         </article>
@@ -939,8 +956,12 @@
 
       document.getElementById('modal-unit-badge').textContent = `${note.lesson} • ${note.unit}`;
       document.getElementById('modal-title').textContent = note.title;
+      document.getElementById('modal-course-meta').textContent = note.course ? '' : 'Code: 2412091101';
 
       const downloadBtn = document.getElementById('modal-download-btn');
+      downloadBtn.querySelector('span').textContent = note.externalUrl && !uploadedPdfBuffers[note.id]
+        ? 'Open PDF Link'
+        : 'Download PDF';
       downloadBtn.onclick = () => downloadWatermarkedPDF(note.id);
 
       const externalLinkHtml = note.externalUrl
@@ -949,7 +970,7 @@
                <p class="font-bold text-sm text-du-navy dark:text-sky-300">Cloud Hosted PDF Available</p>
                <p class="text-xs text-slate-600 dark:text-slate-400">Open the full cloud document directly in a new tab.</p>
              </div>
-             <a href="${note.externalUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-du-blue text-white text-xs font-bold hover:opacity-90">
+             <a href="${escapeHtml(note.externalUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-du-blue text-white text-xs font-bold hover:opacity-90">
                Open Drive/Cloud PDF <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
              </a>
            </div>`
@@ -959,10 +980,10 @@
         ${externalLinkHtml}
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
           <div class="flex items-center justify-between text-xs font-bold text-du-blue dark:text-sky-400 mb-2">
-            <span>UNIVERSITY OF DELHI • B.COM (PROG.) SEM-I</span>
+            <span>${escapeHtml(note.course || 'UNIVERSITY OF DELHI • B.COM (PROG.) SEM-I')}</span>
             <span>WATERMARK: FreeDU</span>
           </div>
-          <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${note.summary}</p>
+          <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(note.summary)}</p>
         </div>
 
         <div>
@@ -972,7 +993,7 @@
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             ${note.topics.map(t => `
               <li class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold flex items-center gap-2">
-                <i class="fa-solid fa-check text-emerald-500"></i> ${t}
+                <i class="fa-solid fa-check text-emerald-500"></i> ${escapeHtml(t)}
               </li>
             `).join('')}
           </ul>
@@ -980,12 +1001,12 @@
 
         <div>
           <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mb-2.5 flex items-center gap-2">
-            <i class="fa-solid fa-star text-amber-500"></i> High-Frequency DU Exam Questions
+            <i class="fa-solid fa-star text-amber-500"></i> ${note.course ? 'Course Review Question' : 'High-Frequency DU Exam Questions'}
           </h4>
           <div class="space-y-2">
             ${note.examQuestions.map((q, idx) => `
               <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-800/50 text-xs sm:text-sm font-medium">
-                <strong>Q${idx + 1}.</strong> ${q}
+                <strong>Q${idx + 1}.</strong> ${escapeHtml(q)}
               </div>
             `).join('')}
           </div>
@@ -998,7 +1019,7 @@
           <div class="space-y-1.5">
             ${note.quickCheck.map(item => `
               <div class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                • ${item}
+                • ${escapeHtml(item)}
               </div>
             `).join('')}
           </div>
@@ -1081,6 +1102,11 @@
       const note = bomNotesData.find(n => n.id === noteId);
       if (!note) return;
 
+      if (note.externalUrl && !uploadedPdfBuffers[noteId]) {
+        window.open(note.externalUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
       showToast(`Preparing ${note.lesson} PDF for download...`, 'info');
 
       try {
@@ -1104,7 +1130,7 @@
           // Top Brand Header Bar
           page.drawRectangle({ x: 0, y: 785, width: 595.28, height: 57, color: rgb(0.043, 0.141, 0.278) });
           page.drawText('FreeDU', { x: 40, y: 806, size: 22, font: boldFont, color: rgb(1, 1, 1) });
-          page.drawText('DU B.Com (Prog.) Sem-1 | Subject Code: 2412091101', {
+          page.drawText(sanitizeForWinAnsi(note.course || 'DU B.Com (Prog.) Sem-1 | Subject Code: 2412091101'), {
             x: 135, y: 810, size: 11, font: boldFont, color: rgb(1, 0.42, 0)
           });
           page.drawText('Instagram: @Alphamale_krish_018', {
@@ -1196,7 +1222,7 @@
               opacity: 0.16,
               rotate: degrees(32),
             });
-            p.drawText('FreeDU • @Alphamale_krish_018 • Code 2412091101', {
+            p.drawText(note.course ? 'FreeDU • @Alphamale_krish_018' : 'FreeDU • @Alphamale_krish_018 • Code 2412091101', {
               x: 40,
               y: 22,
               size: 9,
@@ -1213,7 +1239,8 @@
 
         const a = document.createElement('a');
         a.href = url;
-        a.download = `FreeDU_${note.lesson.replace(/\s+/g, '_')}_BOM_2412091101.pdf`;
+        const courseFilePart = (note.course || 'BOM_2412091101').replace(/[^a-z0-9_-]+/gi, '_');
+        a.download = `FreeDU_${note.lesson.replace(/\s+/g, '_')}_${courseFilePart}.pdf`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1293,26 +1320,50 @@
       }
     }
 
-    // 7. Handle Adding New PDFs (Lessons 8, 9 or Future Courses)
+    // 7. Add a lesson draft for the current browser session
     document.getElementById('add-note-form').addEventListener('submit', async function (e) {
       e.preventDefault();
 
+      const course = document.getElementById('new-course').value.trim();
       const lessonNum = document.getElementById('new-lesson-num').value.trim();
-      const unit = document.getElementById('new-unit').value;
+      const unit = document.getElementById('new-unit').value.trim();
       const title = document.getElementById('new-title').value.trim();
       const topicsRaw = document.getElementById('new-topics').value.trim();
       const fileInput = document.getElementById('new-pdf-file');
       const urlInput = document.getElementById('new-pdf-url').value.trim();
+      const selectedFile = fileInput.files && fileInput.files[0];
+
+      if (!course || !lessonNum || !unit || !title || !topicsRaw) {
+        showToast('Complete all lesson details before adding a preview.', 'error');
+        return;
+      }
+
+      if (Boolean(selectedFile) === Boolean(urlInput)) {
+        showToast('Choose either a PDF file or a public PDF link.', 'error');
+        return;
+      }
+
+      if (urlInput) {
+        try {
+          const parsedUrl = new URL(urlInput);
+          if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+            throw new Error('Unsupported URL protocol.');
+          }
+        } catch (err) {
+          showToast('Enter a valid public HTTP or HTTPS PDF link.', 'error');
+          return;
+        }
+      }
 
       const newId = 'lesson-' + Date.now();
-      let pageCount = 5;
+      let pageCount = null;
 
-      if (fileInput.files && fileInput.files[0]) {
+      if (selectedFile) {
         try {
-          const arrayBuffer = await fileInput.files[0].arrayBuffer();
-          uploadedPdfBuffers[newId] = arrayBuffer;
+          const arrayBuffer = await selectedFile.arrayBuffer();
           const loaded = await PDFLib.PDFDocument.load(arrayBuffer);
           pageCount = loaded.getPageCount();
+          uploadedPdfBuffers[newId] = arrayBuffer;
         } catch (err) {
           console.error(err);
           showToast('Invalid PDF file selected.', 'error');
@@ -1322,17 +1373,18 @@
 
       bomNotesData.push({
         id: newId,
+        course: course,
         lesson: lessonNum,
         unit: unit,
         pages: pageCount,
         title: title,
         topics: topicsRaw.split(',').map(s => s.trim()).filter(Boolean),
-        summary: `Newly added DU B.Com (Prog.) Sem-1 BOM study notes for ${lessonNum}: ${title}. Stamped with the official FreeDU watermark.`,
+        summary: `${lessonNum}: ${title} (${course}). Added as a local draft for owner review.`,
         examQuestions: [
-          `Explain the core concepts and significance of ${title} in modern business organizations. (15 Marks)`
+          `Review the key concepts and significance of ${title} for ${course}.`
         ],
         quickCheck: [
-          `Subject Code: 2412091101 • ${lessonNum} (${unit})`,
+          `${course} • ${lessonNum} (${unit})`,
           'Curated on FreeDU by @Alphamale_krish_018'
         ],
         externalUrl: urlInput || null
@@ -1344,7 +1396,7 @@
       );
 
       this.reset();
-      showToast(`${lessonNum}: "${title}" published with FreeDU watermark!`, 'success');
+      showToast(`${lessonNum}: "${title}" added to this browser's preview. Review it before publishing.`, 'success');
       document.getElementById('notes-library').scrollIntoView({ behavior: 'smooth' });
     });
 
