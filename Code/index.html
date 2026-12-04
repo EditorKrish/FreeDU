@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreeDU | Free Delhi University Notes & Study Material</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- pdf-lib for Client-Side Real Watermarking & PDF Generation -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            du: {
+              navy: '#0B2447',
+              blue: '#0066B2',
+              orange: '#FF6B00',
+              light: '#F8FAFC',
+              dark: '#061121'
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Glassmorphism & Subtle Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 102, 178, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 102, 178, 0.65);
+    }
+
+    .glass-nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Repeated Watermark Pattern for Preview Modal */
+    .watermark-overlay {
+      pointer-events: none;
+      user-select: none;
+      background-image: radial-gradient(circle at center, rgba(11, 36, 71, 0.03) 0%, transparent 70%);
+    }
+
+    /* Gradient Text */
+    .text-gradient-du {
+      background: linear-gradient(135deg, #0B2447 0%, #0066B2 55%, #FF6B00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dark .text-gradient-du {
+      background: linear-gradient(135deg, #60A5FA 0%, #38BDF8 55%, #FF8533 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Card hover lift */
+    .note-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .note-card:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-du-dark dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-du-orange selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 glass-nav bg-white/85 dark:bg-du-dark/85 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        <!-- Brand Logo (Custom Vector SVG matching uploaded FreeDU emblem) -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-700 flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 120 110" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FreeDU Logo">
+              <!-- Graduation Cap -->
+              <polygon points="60,8 22,24 60,40 98,24" fill="#0B2447" class="dark:fill-sky-400"/>
+              <rect x="43" y="34" width="34" height="10" rx="2" fill="#0B2447" class="dark:fill-sky-400"/>
+              <!-- Orange Tassel -->
+              <line x1="87" y1="28" x2="87" y2="48" stroke="#FF6B00" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="84,48 90,48 92,58 82,58" fill="#FF6B00"/>
+              <!-- Pillar Capital & Shaft -->
+              <rect x="38" y="48" width="44" height="6" rx="3" fill="#0066B2"/>
+              <rect x="46" y="57" width="5" height="34" rx="2" fill="#0066B2"/>
+              <rect x="57.5" y="57" width="5" height="34" rx="2" fill="#0066B2"/>
+              <rect x="69" y="57" width="5" height="34" rx="2" fill="#0066B2"/>
+              <!-- Open Book Pages -->
+              <path d="M18 44 C34 44, 46 49, 46 49" stroke="#0B2447" class="dark:stroke-slate-300" stroke-width="4" stroke-linecap="round"/>
+              <path d="M102 44 C86 44, 74 49, 74 49" stroke="#0B2447" class="dark:stroke-slate-300" stroke-width="4" stroke-linecap="round"/>
+              <path d="M12 52 L12 92 C32 92, 48 96, 60 103 C72 96, 88 92, 108 92 L108 52" stroke="#0066B2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 45 L21 84 C36 84, 49 88, 60 95 C71 88, 84 84, 99 84 L99 45" stroke="#0B2447" class="dark:stroke-sky-300" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-2xl tracking-tight leading-none">
+              <span class="text-du-navy dark:text-white">Free</span><span class="text-du-blue">D</span><span class="text-du-orange">U</span>
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide">DU UGCF / SOL STUDY HUB</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+          <a href="#home" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Home</a>
+          <a href="#notes-library" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">B.Com Notes</a>
+          <a href="#roadmap" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Courses</a>
+          <a href="#upload-studio" class="px-3 py-2 rounded-xl bg-du-orange/10 text-du-orange dark:text-orange-300 hover:bg-du-orange/20 transition-colors">Upload & Cloud Guide</a>
+        </nav>
+
+        <!-- Right Controls: Instagram, Theme Toggle, Mobile Menu -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Direct Instagram Button -->
+          <a href="https://www.instagram.com/Alphamale_krish_018/" target="_blank" rel="noopener noreferrer"
+             aria-label="Follow @Alphamale_krish_018 on Instagram"
+             class="inline-flex items-center justify-center w-10 h-10 p-[2px] rounded-full bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 hover:opacity-90 shadow-sm hover:shadow transition-all active:scale-95"
+             title="Follow @Alphamale_krish_018 on Instagram">
+            <img src="28535.png" alt="" class="w-full h-full rounded-full object-cover border border-white/80" />
+          </a>
+
+          <!-- Theme Switcher (Light / Dark Mode) -->
+          <button id="theme-toggle" aria-label="Toggle Dark Mode"
+                  class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-amber-400 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 transition-all active:scale-95">
+            <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" aria-label="Open Navigation Menu"
+                  class="md:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <a href="#home" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+        <a href="#notes-library" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">B.Com Sem 1 BOM Notes</a>
+        <a href="#roadmap" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Upcoming Courses</a>
+        <a href="#upload-studio" class="block px-3 py-2 rounded-lg font-medium bg-du-orange/10 text-du-orange dark:text-orange-300 hover:bg-du-orange/20 transition-colors">Upload & Cloud Guide</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <!-- Decorative Background Blobs -->
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-du-blue/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-20 -right-24 w-96 h-96 bg-du-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6 animate-fade-in-up">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-du-blue/10 dark:bg-sky-500/15 border border-du-blue/20 text-du-blue dark:text-sky-300 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-du-orange animate-ping"></span>
+            <span>University of Delhi (UGCF / SOL) • 100% Free Notes</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            Ace Your DU Exams with <span class="text-gradient-du">FreeDU</span> Revision Notes
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+            Curated, exam-oriented study material for Delhi University students. Start right now with complete <strong class="text-slate-900 dark:text-white">B.Com (Programme) Semester-I: Business Organization & Management (Subject Code: 2412091101)</strong> — pre-stamped with the official <span class="font-semibold text-du-blue dark:text-sky-400">FreeDU</span> watermark.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#notes-library"
+               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-du-navy hover:bg-du-blue shadow-lg shadow-du-blue/25 transition-all active:scale-95">
+              <i class="fa-solid fa-book-open"></i>
+              <span>Explore BOM Notes (2412091101)</span>
+            </a>
+
+            <button onclick="downloadFullSyllabusBundle()"
+               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-du-navy dark:text-white bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-du-orange dark:hover:border-du-orange shadow-sm transition-all active:scale-95">
+              <i class="fa-solid fa-file-arrow-down text-du-orange"></i>
+              <span>Download Watermarked Pack</span>
+            </button>
+          </div>
+
+          <!-- Quick Stats & Creator Badge -->
+          <div class="pt-4 grid grid-cols-3 gap-4 max-w-lg border-t border-slate-200/80 dark:border-slate-800">
+            <div>
+              <p class="font-display font-extrabold text-2xl text-du-navy dark:text-white" id="stat-total-notes">9</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">BOM Lessons Live</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl text-du-blue dark:text-sky-400">2412091101</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">DU Subject Code</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl text-du-orange">₹0</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Forever Free Access</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Brand Card -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800 shadow-2xl shadow-du-navy/10 animate-float">
+            <!-- Top Badge -->
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                <i class="fa-solid fa-shield-check mr-1"></i> Official FreeDU Watermark
+              </span>
+              <span class="text-xs font-mono text-slate-400">SEM-1 • UGCF</span>
+            </div>
+
+            <!-- Centered Large FreeDU Logo Emblem -->
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-100 dark:border-slate-700/70 mb-6">
+              <svg viewBox="0 0 220 155" class="w-48 h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Graduation Cap -->
+                <polygon points="110,10 66,28 110,46 154,28" fill="#0B2447" class="dark:fill-sky-400"/>
+                <rect x="91" y="39" width="38" height="11" rx="2" fill="#0B2447" class="dark:fill-sky-400"/>
+                <!-- Orange Tassel -->
+                <line x1="142" y1="32" x2="142" y2="54" stroke="#FF6B00" stroke-width="3.5" stroke-linecap="round"/>
+                <polygon points="139,54 145,54 147,65 137,65" fill="#FF6B00"/>
+                <!-- Column -->
+                <rect x="85" y="54" width="50" height="7" rx="3.5" fill="#0066B2"/>
+                <rect x="95" y="64" width="5.5" height="36" rx="2" fill="#0066B2"/>
+                <rect x="107.25" y="64" width="5.5" height="36" rx="2" fill="#0066B2"/>
+                <rect x="119.5" y="64" width="5.5" height="36" rx="2" fill="#0066B2"/>
+                <!-- Open Book -->
+                <path d="M56 58 L56 101 C78 101, 96 106, 110 114 C124 106, 142 101, 164 101 L164 58" stroke="#0066B2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M66 50 L66 92 C83 92, 98 97, 110 105 C122 97, 137 92, 154 92 L154 50" stroke="#0B2447" class="dark:stroke-sky-300" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Brand Typography -->
+                <text x="42" y="144" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="33" fill="#0B2447" class="dark:fill-white">Free</text>
+                <text x="117" y="144" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="33" fill="#0066B2">D</text>
+                <text x="143" y="144" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="33" fill="#FF6B00">U</text>
+              </svg>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 text-center">
+                Lesson PDFs include the <strong class="text-du-navy dark:text-white">FreeDU</strong> logo; new uploads are stamped when downloaded
+              </p>
+            </div>
+
+            <!-- Creator Credit Box -->
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-slate-100 to-slate-50 dark:from-slate-800 dark:to-slate-800/60 border border-slate-200/70 dark:border-slate-700">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 p-0.5">
+                  <img src="28535.png" alt="Instagram profile" class="w-full h-full rounded-full object-cover border-2 border-white dark:border-slate-900" />
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Curated & Maintained by</p>
+                  <p class="text-sm font-bold text-slate-900 dark:text-white">@Alphamale_krish_018</p>
+                </div>
+              </div>
+              <a href="https://www.instagram.com/Alphamale_krish_018/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-du-navy dark:bg-du-blue text-white hover:opacity-90 transition">
+                <img src="28535.png" alt="" class="w-5 h-5 rounded-full object-cover" />
+                Follow <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NOTES LIBRARY SECTION ==================== -->
+  <section id="notes-library" class="py-16 bg-white/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-du-orange mb-2">
+            <i class="fa-solid fa-graduation-cap"></i> B.Com (Programme) • Semester 1
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white">
+            Business Organization & Management
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">
+            Subject Code: <span class="font-mono font-bold text-du-blue dark:text-sky-400 bg-du-blue/10 px-2 py-0.5 rounded">2412091101</span> • Preview a lesson or download its original PDF with the FreeDU logo applied.
+          </p>
+        </div>
+
+        <!-- Search & Unit Filter -->
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input type="text" id="search-input" placeholder="Search lesson or topic..."
+                   class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-du-blue transition" />
+          </div>
+          <select id="unit-filter"
+                  class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-du-blue transition">
+            <option value="ALL">All Units (I – VI)</option>
+            <option value="UNIT-I">Unit I: Intro & Organisations</option>
+            <option value="UNIT-II">Unit II: Environment & Startup</option>
+            <option value="UNIT-III">Unit III: Planning & Organizing</option>
+            <option value="UNIT-IV">Unit IV: Motivation & Leadership</option>
+            <option value="UNIT-V">Unit V: Directing & Controlling</option>
+            <option value="UNIT-VI">Unit VI: Recent & Emerging Trends</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cards Grid (Populated via JS with all available BOM PDFs + any added PDFs) -->
+      <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamic Cards Injected Here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PDF HOSTING & LINKING GUIDE ==================== -->
+  <section id="upload-studio" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-du-navy via-[#0e2f5c] to-du-blue rounded-3xl p-6 sm:p-10 text-white shadow-2xl relative overflow-hidden">
+        <!-- Decorative Watermark SVG in Background -->
+        <div class="absolute right-6 bottom-6 opacity-10 pointer-events-none">
+          <i class="fa-solid fa-cloud-arrow-up text-9xl"></i>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
+          <!-- Left: General PDF Hosting & Linking Guide -->
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-du-orange text-white text-xs font-bold">
+              <i class="fa-solid fa-circle-info"></i> PDF Hosting & Linking Guide
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">
+              How to Host & Link Lessons
+            </h2>
+            <p class="text-sm sm:text-base text-sky-100 leading-relaxed">
+              Keep your lesson PDFs on the same host as the website so visitors can open them reliably. Use these steps to host files, add lessons, and provide FreeDU-branded downloads:
+            </p>
+
+            <div class="space-y-3.5 text-sm">
+              <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                <h3 class="font-bold text-amber-300 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-amber-400 text-du-navy font-extrabold text-xs flex items-center justify-center">1</span>
+                  Upload the Website and PDF Folder
+                </h3>
+                <p class="text-sky-100 mt-1.5 leading-relaxed">
+                  Deploy the <code class="bg-black/30 px-1.5 py-0.5 rounded">Code</code> and <code class="bg-black/30 px-1.5 py-0.5 rounded">pdf</code> folders together, keeping them side by side as they are in this project. Preserve the folder names and file paths when uploading to your web host or GitHub Pages.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                <h3 class="font-bold text-amber-300 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-amber-400 text-du-navy font-extrabold text-xs flex items-center justify-center">2</span>
+                  Add a Lesson PDF or Public Link
+                </h3>
+                <p class="text-sky-100 mt-1.5 leading-relaxed">
+                  Use the form to enter the lesson details, then choose a PDF from your device or paste a publicly accessible PDF link. Form entries are temporary and will not be saved for other visitors; to publish a lesson permanently, add its PDF to the hosted files and update the website's lesson list.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                <h3 class="font-bold text-amber-300 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-amber-400 text-du-navy font-extrabold text-xs flex items-center justify-center">3</span>
+                  Download with the FreeDU Logo
+                </h3>
+                <p class="text-sky-100 mt-1.5 leading-relaxed">
+                  Lesson PDFs in the hosted library already include the FreeDU logo. PDFs uploaded through the form are stamped when downloaded; public cloud links open their hosted file directly.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Admin Add / Upload PDF Form -->
+          <div class="lg:col-span-5 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-2xl p-6 shadow-xl">
+            <h3 class="font-display font-bold text-lg text-du-navy dark:text-white flex items-center gap-2 mb-1">
+              <i class="fa-solid fa-plus-circle text-du-orange"></i> Add Remaining Lessons (8, 9 & More)
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+              Add a local PDF file (auto-watermarked) or link your Google Drive / GitHub PDF URL.
+            </p>
+
+            <form id="add-note-form" class="space-y-3.5">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Lesson Number</label>
+                  <input type="text" id="new-lesson-num" placeholder="e.g., Lesson 8" required
+                         class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Unit</label>
+                  <select id="new-unit"
+                          class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none">
+                    <option value="UNIT-IV">Unit IV</option>
+                    <option value="UNIT-V">Unit V</option>
+                    <option value="UNIT-I">Unit I</option>
+                    <option value="UNIT-II">Unit II</option>
+                    <option value="UNIT-III">Unit III</option>
+                    <option value="UNIT-VI">Unit VI</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1">Lesson Title</label>
+                <input type="text" id="new-title" placeholder="e.g., Leadership: Styles & Theories" required
+                       class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1">Key Topics (Comma Separated)</label>
+                <input type="text" id="new-topics" placeholder="e.g., Autocratic vs Democratic, Likert's 4 Systems, Trait Theory" required
+                       class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1">Upload PDF File OR Paste Drive/GitHub Link</label>
+                <input type="file" id="new-pdf-file" accept="application/pdf"
+                       class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-du-blue/10 file:text-du-blue hover:file:bg-du-blue/20 mb-2" />
+                <input type="url" id="new-pdf-url" placeholder="https://drive.google.com/file/d/..."
+                       class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none" />
+              </div>
+
+              <button type="submit"
+                      class="w-full py-3 rounded-xl font-bold text-sm text-white bg-du-orange hover:bg-orange-600 shadow-lg shadow-du-orange/25 transition-all active:scale-95 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Publish to FreeDU Library</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== UPCOMING DU COURSES ROADMAP ==================== -->
+  <section id="roadmap" class="py-14 bg-white/70 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-du-blue dark:text-sky-400">Expanding Portal</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">
+          More DU Courses & Semesters Coming Soon
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+          Follow <a href="https://www.instagram.com/Alphamale_krish_018/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-du-orange font-semibold hover:underline"><img src="28535.png" alt="" class="w-5 h-5 rounded-full object-cover" />@Alphamale_krish_018</a> on Instagram for instant updates whenever new subject PDFs are uploaded.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/40 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">ACTIVE NOW</span>
+            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+          </div>
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Business Organisation and Management</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Subject Code: 2412091101 • B.Com (Prog) Sem 1 • Handwritten Exam Notes</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 opacity-85">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-bold">NEXT DROP</span>
+            <i class="fa-solid fa-clock text-amber-500"></i>
+          </div>
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Financial Accounting</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Subject Code: 2412091103 • B.Com Sem 1 • Solved PYQs & Formats</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 opacity-85">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 text-xs font-bold">PLANNED</span>
+            <i class="fa-solid fa-layer-group text-sky-500"></i>
+          </div>
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Business Laws</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Subject Code: 2412091102 • Indian Contract Act, Sale of Goods & LLP</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 opacity-85">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-400 text-xs font-bold">PLANNED</span>
+            <i class="fa-solid fa-file-lines text-purple-500"></i>
+          </div>
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">DU Previous Year Papers</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">10-Year Solved Papers (Regular & SOL)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-du-navy text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center p-1.5">
+            <svg viewBox="0 0 120 110" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="60,8 22,24 60,40 98,24" fill="#0B2447"/>
+              <rect x="43" y="34" width="34" height="10" rx="2" fill="#0B2447"/>
+              <line x1="87" y1="28" x2="87" y2="48" stroke="#FF6B00" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="84,48 90,48 92,58 82,58" fill="#FF6B00"/>
+              <rect x="38" y="48" width="44" height="6" rx="3" fill="#0066B2"/>
+              <rect x="46" y="57" width="5" height="34" rx="2" fill="#0066B2"/>
+              <rect x="57.5" y="57" width="5" height="34" rx="2" fill="#0066B2"/>
+              <rect x="69" y="57" width="5" height="34" rx="2" fill="#0066B2"/>
+              <path d="M12 52 L12 92 C32 92, 48 96, 60 103 C72 96, 88 92, 108 92 L108 52" stroke="#0066B2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl text-white">Free<span class="text-sky-400">D</span><span class="text-du-orange">U</span></span>
+            <p class="text-xs text-slate-400">Free Educational Resource Hub for Delhi University Students</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="https://www.instagram.com/Alphamale_krish_018/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
+            <img src="28535.png" alt="" class="w-7 h-7 rounded-full object-cover ring-1 ring-white/60" />
+            <span>Connect on Instagram: @Alphamale_krish_018</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+        <p>© 2026 FreeDU Educational Initiative. All notes watermarked with <strong>FreeDU</strong>.</p>
+        <p>Built for DU B.Com (Programme) & SOL UGCF Students • Subject Code: 2412091101</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== WATERMARKED PDF READER MODAL ==================== -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden animate-fade-in-up">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 bg-slate-50 dark:bg-slate-800/80">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="modal-unit-badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-du-blue text-white">UNIT I</span>
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Code: 2412091101</span>
+          </div>
+          <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white mt-0.5">Lesson Title</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modal-download-btn"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-du-orange hover:bg-orange-600 shadow transition active:scale-95">
+            <i class="fa-solid fa-download"></i>
+            <span>Download PDF</span>
+          </button>
+          <button onclick="closeReaderModal()" aria-label="Close Reader"
+                  class="w-9 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-red-500 hover:text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body with Live Diagonal FreeDU Watermark Overlay -->
+      <div class="relative flex-1 overflow-y-auto p-5 sm:p-8 watermark-overlay">
+        <!-- Diagonal Repeating Watermark Layer -->
+        <div class="pointer-events-none select-none fixed inset-0 flex items-center justify-center opacity-[0.07] dark:opacity-[0.09] z-10 overflow-hidden">
+          <div class="-rotate-30 text-center whitespace-nowrap">
+            <p class="font-display font-extrabold text-6xl sm:text-8xl tracking-widest text-du-navy dark:text-white">FreeDU</p>
+            <p class="font-mono text-lg sm:text-2xl font-bold text-du-orange mt-1">@Alphamale_krish_018 • 2412091101</p>
+          </div>
+        </div>
+
+        <!-- Lesson Content Container -->
+        <div id="modal-body-content" class="relative z-20 space-y-5 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <span><i class="fa-solid fa-stamp text-du-blue mr-1"></i> Protected with <strong>FreeDU</strong> Official Watermark</span>
+        <a href="https://www.instagram.com/Alphamale_krish_018/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-du-orange hover:underline">
+          <img src="28535.png" alt="" class="w-5 h-5 rounded-full object-cover" />
+          @Alphamale_krish_018
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. Complete Dataset of Your 9 Uploaded BOM PDFs (Subject Code: 2412091101)
+    const bomNotesData = [
+      {
+        id: 'lesson-1',
+        lesson: 'Lesson 1',
+        unit: 'UNIT-I',
+        pages: 8,
+        title: 'Management: An Overview',
+        topics: ['Classical & Neoclassical Theories', 'Fayol’s 14 Principles (DAD U C USSR O I SEE)', 'Levels & POSDCORB Functions', 'Saint Kabir’s Managerial Competencies'],
+        summary: 'Covers definitions by Harold Koontz & F.W. Taylor, Scientific Management vs. Administrative Theory, 8 Dimensions of Management Nature, Top/Middle/Lower levels, and all 10 couplets (Dohas) of Saint Kabir’s Managerial Competency Model.',
+        examQuestions: [
+          'Explain Henri Fayol’s 14 Principles of Management with suitable examples. (15 Marks)',
+          'Discuss Saint Kabir’s Model of Managerial Competencies with relevant Dohas. (10 Marks)',
+          'Management is both a Science and an Art. Comment. (10 Marks)'
+        ],
+        quickCheck: [
+          'Father of Modern Management: Henri Fayol (14 Principles)',
+          'Pioneer of Human Relations: Elton Mayo (Hawthorne Studies)',
+          'Author of The Practice of Management: Peter F. Drucker'
+        ]
+      },
+      {
+        id: 'lesson-2',
+        lesson: 'Lesson 2',
+        unit: 'UNIT-I',
+        pages: 7,
+        title: 'Organisations: Meaning, Types & Structures',
+        topics: ['Formal vs. Informal Organisation', 'Line & Staff Structure', 'Divisional vs. Functional Structure', 'Matrix & Virtual Organisations'],
+        summary: 'Covers Louis A. Allen & Chester Barnard definitions, Profit vs. NPOs, Private/Public/PPP sectors, Grapevine communication in Informal structures, Dual-Command Grid in Matrix structures, and Jack Welch’s Boundaryless Organisation.',
+        examQuestions: [
+          '“Informal organisation is a shadow of formal organisation.” Differentiate between Formal and Informal Organisation. (15 Marks)',
+          'Explain Line & Staff vs. Matrix Organisation with merits, demerits, and diagrams. (15 Marks)'
+        ],
+        quickCheck: [
+          'Scalar/Military structure is another name for: Line Organisation',
+          'Functional Foremanship was introduced by: F.W. Taylor',
+          'Structure best suited for a multi-product giant like ITC: Divisional Structure'
+        ]
+      },
+      {
+        id: 'lesson-3',
+        lesson: 'Lesson 3',
+        unit: 'UNIT-II',
+        pages: 7,
+        title: 'Business Environment',
+        topics: ['Internal, Micro & Macro Environment', 'PESTLE Analysis Framework', 'SWOT Analysis Matrix', '1991 LPG Reforms in India'],
+        summary: 'Explains Keith Davis & Arthur Weimer definitions, Specific vs. General forces, First-Mover Advantage, PESTLE dimensions (Political, Economic, Social, Technological, Legal, Ecological), SWOT matrix, and Liberalization, Privatization & Globalization.',
+        examQuestions: [
+          'Define Business Environment. Explain its Micro and Macro (PESTLE) components with Indian examples. (15 Marks)',
+          'Discuss the impact of Liberalization, Privatization, and Globalization (LPG) on Indian enterprises. (10 Marks)'
+        ],
+        quickCheck: [
+          'Suppliers, Customers, and Competitors form part of: Micro Environment',
+          'Demonetization and GST are examples of: Economic & Legal Environment',
+          'New Industrial Policy (LPG) was launched in India in: July 1991'
+        ]
+      },
+      {
+        id: 'lesson-4',
+        lesson: 'Lesson 4',
+        unit: 'UNIT-II',
+        pages: 6,
+        title: 'Entrepreneurship',
+        topics: ['Entrepreneur vs. Intrapreneur vs. Manager', 'Clarence Danhof’s 4 Types', '5-Stage Entrepreneurial Process', 'Startup India, MUDRA & Stand-Up India'],
+        summary: 'Covers Schumpeter’s Creative Destruction, Peter Drucker & Richard Cantillon definitions, Gifford Pinchot’s Intrapreneur concept, Innovative/Imitative/Fabian/Drone entrepreneurs, and Indian Government startup schemes.',
+        examQuestions: [
+          'Define Entrepreneurship. Distinguish between an Entrepreneur, Intrapreneur, and Manager. (15 Marks)',
+          'Explain Clarence Danhof’s classification of entrepreneurs with suitable examples. (10 Marks)'
+        ],
+        quickCheck: [
+          'Who coined the term “Intrapreneur”? Gifford Pinchot',
+          'Entrepreneurs refusing change even at a loss: Drone Entrepreneurs',
+          'High Need for Achievement (n-Ach) theory was given by: David McClelland'
+        ]
+      },
+      {
+        id: 'lesson-5',
+        lesson: 'Lesson 5',
+        unit: 'UNIT-III',
+        pages: 6,
+        title: 'Planning: Concepts, Process & Types',
+        topics: ['Primacy & Limitations of Planning', '7-Step Planning Process', 'Standing vs. Single-Use Plans', 'Management by Objectives (MBO)'],
+        summary: 'Explains Koontz & O’Donnell definitions, why Planning and Controlling are Siamese twins, 7 sequential steps from Setting Objectives to Follow-up Action, Policy vs. Rule vs. Budget, and Peter F. Drucker’s 6-step MBO process.',
+        examQuestions: [
+          '“Planning is looking ahead and controlling is looking back.” Explain the 7 steps of the Planning Process. (15 Marks)',
+          'Distinguish clearly between Standing Plans and Single-Use Plans with examples. (12 Marks)'
+        ],
+        quickCheck: [
+          'Assumptions about the future upon which plans are drawn: Planning Premises',
+          'Plan leaving zero discretion with penalty on violation: Rule',
+          'Who popularized Management by Objectives (MBO)? Peter F. Drucker'
+        ]
+      },
+      {
+        id: 'lesson-6',
+        lesson: 'Lesson 6',
+        unit: 'UNIT-III',
+        pages: 5,
+        title: 'Organizing: Process, Delegation & Decentralization',
+        topics: ['4-Step Organizing Process', 'Span of Control (Tall vs. Flat)', 'Authority, Responsibility & Accountability', 'Delegation vs. Decentralization'],
+        summary: 'Covers Theo Haimann definitions, Departmentalization bases, V.A. Graicunas’ Span of Management, the golden rule “Authority can be delegated, but Accountability is Absolute”, and a 5-point comparison between Delegation and Decentralization.',
+        examQuestions: [
+          '“Authority can be delegated, but accountability cannot.” Discuss the three elements and barriers to delegation. (15 Marks)',
+          'Distinguish clearly between Delegation and Decentralization. Write a note on Span of Management. (10 Marks)'
+        ],
+        quickCheck: [
+          'Which element of delegation flows strictly downward? Authority',
+          'Which element of delegation can NEVER be delegated? Accountability',
+          'A wide span of management results in: Flat Structure'
+        ]
+      },
+      {
+        id: 'lesson-7',
+        lesson: 'Lesson 7',
+        unit: 'UNIT-IV',
+        pages: 5,
+        title: 'Motivation: Concepts, Theories & Incentives',
+        topics: ['Need-Drive-Incentive Cycle', 'Maslow’s 5-Tier Hierarchy', 'Herzberg’s Two-Factor Theory', 'McGregor’s Theory X & Y + Theory Z'],
+        summary: 'Explains Performance = Ability × Motivation, Maslow’s Physiological to Self-Actualization pyramid, Herzberg’s Hygiene vs. Motivators, Douglas McGregor’s Theory X/Y, William Ouchi’s Japanese Theory Z, and Financial vs. Non-Financial Incentives.',
+        examQuestions: [
+          'Critically examine Maslow’s Need Hierarchy Theory of motivation. (15 Marks)',
+          'Explain Herzberg’s Two-Factor Theory and distinguish between Hygiene Factors and Motivators. (15 Marks)'
+        ],
+        quickCheck: [
+          'Highest level in Maslow’s hierarchy pyramid: Self-Actualization Needs',
+          'According to Herzberg, salary and working conditions are: Hygiene Factors',
+          'Employee Stock Option Plan (ESOP) is a: Financial Incentive'
+        ]
+      },
+      {
+        id: 'lesson-10',
+        lesson: 'Lesson 10',
+        unit: 'UNIT-VI',
+        pages: 4,
+        title: 'Recent Developments in Management',
+        topics: ['Workforce Diversity & WLB', 'BPR, TQM, Kaizen, Six Sigma & Lean', 'Peter Senge’s Learning Organization', 'Green Management & Subaltern Ideas'],
+        summary: 'Covers Diversity & Inclusion (DEI), Hybrid/Flexi-time models, Michael Hammer’s BPR, Deming’s TQM, Masaaki Imai’s Kaizen, Motorola’s Six Sigma (3.4 DPMO), Senge’s Fifth Discipline, Triple Bottom Line (People, Planet, Profit), and Mumbai Dabbawalas.',
+        examQuestions: [
+          'Write short notes on: (a) Workforce Diversity, (b) BPR, (c) TQM, (d) Work-Life Balance. (15 Marks)',
+          'What is a Learning Organization? Explain Peter Senge’s five disciplines. (10 Marks)'
+        ],
+        quickCheck: [
+          'Radical redesign of business processes from scratch: Business Process Re-engineering (BPR)',
+          'Japanese philosophy of continuous daily improvement: Kaizen',
+          'Triple Bottom Line framework focuses on: People, Planet, and Profit'
+        ]
+      },
+      {
+        id: 'lesson-11',
+        lesson: 'Lesson 11',
+        unit: 'UNIT-VI',
+        pages: 4,
+        title: 'Emerging Concepts in Management',
+        topics: ['Outsourcing: BPO, KPO & LPO', 'Franchising, M&A & Strategic Alliances', 'E-Commerce (B2B, B2C, C2C, D2C)', 'Corporate Governance, Agile & BoP'],
+        summary: 'Covers BPO vs. KPO, Franchising royalties, Corporate Governance 4 pillars & Whistleblowing (Sec 177), Agile Sprints & 5-stage Design Thinking, Gig Economy, and C.K. Prahalad’s “Fortune at the Bottom of the Pyramid”.',
+        examQuestions: [
+          'Distinguish between BPO and KPO. Discuss advantages and risks of Outsourcing. (12 Marks)',
+          'What is Corporate Governance? Explain its core principles and significance. (15 Marks)'
+        ],
+        quickCheck: [
+          'Who wrote “The Fortune at the Bottom of the Pyramid”? Prof. C.K. Prahalad',
+          '5 stages of Design Thinking: Empathize, Define, Ideate, Prototype, Test',
+          'Four pillars of Corporate Governance: Accountability, Transparency, Fairness, Responsibility'
+        ]
+      },
+      {
+        id: 'lesson-8',
+        lesson: 'Lesson 8',
+        unit: 'UNIT-V',
+        pages: 6,
+        title: 'Leadership, Communication & Control',
+        topics: ['Leadership', 'Communication', 'Control'],
+        summary: 'Original course PDF covering leadership, communication, and control.',
+        examQuestions: [],
+        quickCheck: []
+      },
+      {
+        id: 'lesson-9',
+        lesson: 'Lesson 9',
+        unit: 'UNIT-V',
+        pages: 5,
+        title: 'Indian Ethos in Management',
+        topics: ['Indian Ethos', 'Values in Management', 'Management Principles'],
+        summary: 'Original course PDF covering Indian ethos and its application to management.',
+        examQuestions: [],
+        quickCheck: []
+      }
+    ];
+
+    const pdfFolder = '../pdf/BOM%20(Sem%201)/';
+    const sourcePdfNames = {
+      'lesson-1': 'BOM Lesson 1_ Management - An Overview (DU B.Com Sem 1).pdf',
+      'lesson-2': 'BOM Lesson 2_ Organisations (DU B.Com Sem 1).pdf',
+      'lesson-3': 'BOM Lesson 3_ Business Environment (DU B.Com Sem 1).pdf',
+      'lesson-4': 'BOM Lesson 4_ Entrepreneurship (DU B.Com Sem 1).pdf',
+      'lesson-5': 'BOM Lesson 5_ Planning (DU B.Com Sem 1).pdf',
+      'lesson-6': 'BOM Lesson 6_ Organizing (DU B.Com Sem 1).pdf',
+      'lesson-7': 'BOM Lesson 7_ Motivation (DU B.Com Sem 1).pdf',
+      'lesson-8': 'BOM Lesson 8_ Leadership, Communication & Control (DU B.Com Sem 1).pdf',
+      'lesson-9': 'BOM Lesson 9_ Indian Ethos in Management (DU B.Com Sem 1).pdf',
+      'lesson-10': 'BOM Lesson 10_ Recent Developments in Management (DU B.Com Sem 1).pdf',
+      'lesson-11': 'BOM Lesson 11_ Emerging Concepts in Management (DU B.Com Sem 1).pdf'
+    };
+    bomNotesData.forEach(note => {
+      const sourcePdfName = sourcePdfNames[note.id];
+      if (sourcePdfName) {
+        note.pdfUrl = pdfFolder + encodeURIComponent(sourcePdfName);
+        note.pdfAlreadyWatermarked = true;
+      }
+    });
+
+    // Store custom uploaded PDF bytes in memory so they can be downloaded with watermark
+    const uploadedPdfBuffers = {};
+
+    // 2. Toast Notification Helper (Replaces alert())
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'info'
+        ? 'bg-du-navy text-white border border-sky-400/30'
+        : 'bg-emerald-600 text-white';
+
+      const icon = type === 'error'
+        ? 'fa-circle-exclamation'
+        : type === 'info'
+        ? 'fa-wand-magic-sparkles'
+        : 'fa-circle-check';
+
+      toast.className = `${bgClass} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-semibold animate-fade-in-up`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // 3. Render Notes Cards
+    function renderNotes(filterText = '', filterUnit = 'ALL') {
+      const grid = document.getElementById('notes-grid');
+      const query = filterText.toLowerCase().trim();
+
+      const filtered = bomNotesData.filter(item => {
+        const matchesUnit = filterUnit === 'ALL' || item.unit === filterUnit;
+        const matchesQuery =
+          !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.lesson.toLowerCase().includes(query) ||
+          item.topics.some(t => t.toLowerCase().includes(query)) ||
+          item.summary.toLowerCase().includes(query);
+        return matchesUnit && matchesQuery;
+      }).sort((a, b) =>
+        Number(a.lesson.replace(/\D/g, '')) - Number(b.lesson.replace(/\D/g, ''))
+      );
+
+      document.getElementById('stat-total-notes').textContent = bomNotesData.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <i class="fa-solid fa-folder-open text-4xl text-slate-300 dark:text-slate-600 mb-3"></i>
+            <p class="font-bold text-slate-700 dark:text-slate-200">No matching lessons found</p>
+            <p class="text-xs text-slate-500 mt-1">Try clearing your search or switching the Unit filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(note => `
+        <article class="note-card bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-du-blue/50 flex flex-col justify-between relative overflow-hidden">
+          <!-- Subtle Corner Watermark Badge -->
+          <div class="absolute -right-6 -top-6 w-20 h-20 rounded-full bg-du-blue/5 dark:bg-sky-500/10 pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-du-navy text-white dark:bg-du-blue">
+                ${note.lesson} • ${note.unit}
+              </span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                <i class="fa-regular fa-file-pdf text-du-orange"></i> ${note.pages ? `${note.pages} Pages` : 'PDF'}
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug mb-2">
+              ${note.title}
+            </h3>
+
+            <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-3 mb-4 leading-relaxed">
+              ${note.summary}
+            </p>
+
+            <!-- Topic Pills -->
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${note.topics.map(topic => `
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  ${topic}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2.5">
+            <button onclick="openReaderModal('${note.id}')"
+                    class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-du-blue/10 hover:bg-du-blue text-du-blue hover:text-white dark:bg-sky-500/15 dark:text-sky-300 dark:hover:bg-sky-500 dark:hover:text-white transition-all flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-eye"></i>
+              <span>Read Notes</span>
+            </button>
+
+            <button onclick="downloadWatermarkedPDF('${note.id}')"
+                    class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-du-navy hover:bg-du-orange text-white shadow-sm transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span>Download PDF</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 4. Open Reader Modal with Watermarked Preview
+    function openReaderModal(noteId) {
+      const note = bomNotesData.find(n => n.id === noteId);
+      if (!note) return;
+
+      document.getElementById('modal-unit-badge').textContent = `${note.lesson} • ${note.unit}`;
+      document.getElementById('modal-title').textContent = note.title;
+
+      const downloadBtn = document.getElementById('modal-download-btn');
+      downloadBtn.onclick = () => downloadWatermarkedPDF(note.id);
+
+      const externalLinkHtml = note.externalUrl
+        ? `<div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 flex items-center justify-between gap-4">
+             <div>
+               <p class="font-bold text-sm text-du-navy dark:text-sky-300">Cloud Hosted PDF Available</p>
+               <p class="text-xs text-slate-600 dark:text-slate-400">Open the full cloud document directly in a new tab.</p>
+             </div>
+             <a href="${note.externalUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-du-blue text-white text-xs font-bold hover:opacity-90">
+               Open Drive/Cloud PDF <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+             </a>
+           </div>`
+        : '';
+
+      document.getElementById('modal-body-content').innerHTML = `
+        ${externalLinkHtml}
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+          <div class="flex items-center justify-between text-xs font-bold text-du-blue dark:text-sky-400 mb-2">
+            <span>UNIVERSITY OF DELHI • B.COM (PROG.) SEM-I</span>
+            <span>WATERMARK: FreeDU</span>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${note.summary}</p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mb-2.5 flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-du-orange"></i> Key Syllabus Topics Covered
+          </h4>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${note.topics.map(t => `
+              <li class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-check text-emerald-500"></i> ${t}
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mb-2.5 flex items-center gap-2">
+            <i class="fa-solid fa-star text-amber-500"></i> High-Frequency DU Exam Questions
+          </h4>
+          <div class="space-y-2">
+            ${note.examQuestions.map((q, idx) => `
+              <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-800/50 text-xs sm:text-sm font-medium">
+                <strong>Q${idx + 1}.</strong> ${q}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mb-2.5 flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-du-blue"></i> Quick Exam Self-Check (1-Mark Viva / MCQs)
+          </h4>
+          <div class="space-y-1.5">
+            ${note.quickCheck.map(item => `
+              <div class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                • ${item}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('reader-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReaderModal() {
+      const modal = document.getElementById('reader-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 5. Real Client-Side Watermarked PDF Generator using pdf-lib
+    function sanitizeForWinAnsi(str) {
+      return String(str)
+        .replace(/✓/g, '[OK]')
+        .replace(/•/g, '-')
+        .replace(/×/g, 'x')
+        .replace(/₹/g, 'Rs.')
+        .replace(/[^\x20-\x7E\xA0-\xFF]/g, '');
+    }
+
+    async function createLogoWatermarkPng() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" fill="none">
+        <polygon points="60,8 22,24 60,40 98,24" fill="#0B2447"/>
+        <rect x="43" y="34" width="34" height="10" rx="2" fill="#0B2447"/>
+        <line x1="87" y1="28" x2="87" y2="48" stroke="#FF6B00" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="84,48 90,48 92,58 82,58" fill="#FF6B00"/>
+        <rect x="38" y="48" width="44" height="6" rx="3" fill="#0066B2"/>
+        <rect x="46" y="57" width="5" height="34" rx="2" fill="#0066B2"/>
+        <rect x="57.5" y="57" width="5" height="34" rx="2" fill="#0066B2"/>
+        <rect x="69" y="57" width="5" height="34" rx="2" fill="#0066B2"/>
+        <path d="M18 44 C34 44, 46 49, 46 49" stroke="#0B2447" stroke-width="4" stroke-linecap="round"/>
+        <path d="M102 44 C86 44, 74 49, 74 49" stroke="#0B2447" stroke-width="4" stroke-linecap="round"/>
+        <path d="M12 52 L12 92 C32 92, 48 96, 60 103 C72 96, 88 92, 108 92 L108 52" stroke="#0066B2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 45 L21 84 C36 84, 49 88, 60 95 C71 88, 84 84, 99 84 L99 45" stroke="#0B2447" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+
+      return new Promise((resolve, reject) => {
+        const svgUrl = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+        const image = new Image();
+        image.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 480;
+          canvas.height = 440;
+          const context = canvas.getContext('2d');
+          if (!context) {
+            URL.revokeObjectURL(svgUrl);
+            reject(new Error('Could not create watermark canvas.'));
+            return;
+          }
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(svgUrl);
+          canvas.toBlob(async blob => {
+            if (!blob) {
+              reject(new Error('Could not encode logo watermark.'));
+              return;
+            }
+            try {
+              resolve(new Uint8Array(await blob.arrayBuffer()));
+            } catch (error) {
+              reject(error);
+            }
+          }, 'image/png');
+        };
+        image.onerror = () => {
+          URL.revokeObjectURL(svgUrl);
+          reject(new Error('Could not load FreeDU logo.'));
+        };
+        image.src = svgUrl;
+      });
+    }
+
+    async function downloadWatermarkedPDF(noteId) {
+      const note = bomNotesData.find(n => n.id === noteId);
+      if (!note) return;
+
+      showToast(`Preparing ${note.lesson} PDF for download...`, 'info');
+
+      try {
+        const { PDFDocument, rgb, StandardFonts, degrees } = PDFLib;
+        let pdfDoc;
+
+        // If the user uploaded an actual PDF file in this session, stamp it directly!
+        if (uploadedPdfBuffers[noteId]) {
+          pdfDoc = await PDFDocument.load(uploadedPdfBuffers[noteId]);
+        } else if (note.pdfUrl) {
+          const response = await fetch(note.pdfUrl);
+          if (!response.ok) throw new Error(`Could not load source PDF (${response.status}).`);
+          pdfDoc = await PDFDocument.load(await response.arrayBuffer());
+        } else {
+          // Otherwise generate a clean, structured, exam-ready revision sheet PDF
+          pdfDoc = await PDFDocument.create();
+          const page = pdfDoc.addPage([595.28, 841.89]); // A4
+          const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+          const regularFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+          // Top Brand Header Bar
+          page.drawRectangle({ x: 0, y: 785, width: 595.28, height: 57, color: rgb(0.043, 0.141, 0.278) });
+          page.drawText('FreeDU', { x: 40, y: 806, size: 22, font: boldFont, color: rgb(1, 1, 1) });
+          page.drawText('DU B.Com (Prog.) Sem-1 | Subject Code: 2412091101', {
+            x: 135, y: 810, size: 11, font: boldFont, color: rgb(1, 0.42, 0)
+          });
+          page.drawText('Instagram: @Alphamale_krish_018', {
+            x: 40, y: 791, size: 9, font: regularFont, color: rgb(0.8, 0.9, 1)
+          });
+
+          // Lesson Heading
+          page.drawText(sanitizeForWinAnsi(`${note.lesson} (${note.unit})`), {
+            x: 40, y: 748, size: 12, font: boldFont, color: rgb(0, 0.4, 0.7)
+          });
+          page.drawText(sanitizeForWinAnsi(note.title), {
+            x: 40, y: 726, size: 18, font: boldFont, color: rgb(0.043, 0.141, 0.278)
+          });
+
+          // Summary Box
+          let yPos = 690;
+          page.drawText('Revision Summary:', { x: 40, y: yPos, size: 12, font: boldFont, color: rgb(0.1, 0.1, 0.1) });
+          yPos -= 18;
+
+          const words = sanitizeForWinAnsi(note.summary).split(' ');
+          let line = '';
+          for (const w of words) {
+            if ((line + w).length > 82) {
+              page.drawText(line.trim(), { x: 40, y: yPos, size: 10.5, font: regularFont, color: rgb(0.2, 0.2, 0.2) });
+              yPos -= 15;
+              line = w + ' ';
+            } else {
+              line += w + ' ';
+            }
+          }
+          if (line.trim()) {
+            page.drawText(line.trim(), { x: 40, y: yPos, size: 10.5, font: regularFont, color: rgb(0.2, 0.2, 0.2) });
+            yPos -= 24;
+          }
+
+          // Key Topics
+          page.drawText('Key Syllabus Topics:', { x: 40, y: yPos, size: 12, font: boldFont, color: rgb(0, 0.4, 0.7) });
+          yPos -= 18;
+          note.topics.forEach(topic => {
+            page.drawText(sanitizeForWinAnsi(`• ${topic}`), { x: 48, y: yPos, size: 10.5, font: regularFont, color: rgb(0.15, 0.15, 0.15) });
+            yPos -= 16;
+          });
+
+          // High-Frequency Exam Questions
+          yPos -= 12;
+          page.drawText('High-Frequency DU Exam Questions:', { x: 40, y: yPos, size: 12, font: boldFont, color: rgb(1, 0.42, 0) });
+          yPos -= 18;
+          note.examQuestions.forEach((q, i) => {
+            const qText = sanitizeForWinAnsi(`Q${i + 1}. ${q}`);
+            const qWords = qText.split(' ');
+            let qLine = '';
+            for (const qw of qWords) {
+              if ((qLine + qw).length > 82) {
+                page.drawText(qLine.trim(), { x: 44, y: yPos, size: 10, font: regularFont, color: rgb(0.15, 0.15, 0.15) });
+                yPos -= 14;
+                qLine = qw + ' ';
+              } else {
+                qLine += qw + ' ';
+              }
+            }
+            if (qLine.trim()) {
+              page.drawText(qLine.trim(), { x: 44, y: yPos, size: 10, font: regularFont, color: rgb(0.15, 0.15, 0.15) });
+              yPos -= 18;
+            }
+          });
+
+          // Quick Exam Self-Check
+          yPos -= 10;
+          page.drawText('Quick Exam Self-Check:', { x: 40, y: yPos, size: 12, font: boldFont, color: rgb(0.043, 0.141, 0.278) });
+          yPos -= 18;
+          note.quickCheck.forEach(qc => {
+            page.drawText(sanitizeForWinAnsi(`-> ${qc}`), { x: 48, y: yPos, size: 10, font: regularFont, color: rgb(0.2, 0.2, 0.2) });
+            yPos -= 15;
+          });
+        }
+
+        if (!note.pdfAlreadyWatermarked || uploadedPdfBuffers[noteId]) {
+          const watermarkFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+          const logoWatermark = await pdfDoc.embedPng(await createLogoWatermarkPng());
+          pdfDoc.getPages().forEach(p => {
+            const { width, height } = p.getSize();
+            const logoWidth = width * 0.48;
+            const logoHeight = logoWidth * (110 / 120);
+            p.drawImage(logoWatermark, {
+              x: (width - logoWidth) / 2,
+              y: (height - logoHeight) / 2,
+              width: logoWidth,
+              height: logoHeight,
+              opacity: 0.16,
+              rotate: degrees(32),
+            });
+            p.drawText('FreeDU • @Alphamale_krish_018 • Code 2412091101', {
+              x: 40,
+              y: 22,
+              size: 9,
+              font: watermarkFont,
+              color: rgb(0.4, 0.4, 0.4),
+              opacity: 0.85,
+            });
+          });
+        }
+
+        const pdfBytes = await pdfDoc.save();
+        const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `FreeDU_${note.lesson.replace(/\s+/g, '_')}_BOM_2412091101.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        showToast(`Downloaded PDF for ${note.lesson} with the FreeDU logo!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not generate PDF. Please try again.', 'error');
+      }
+    }
+
+    // 6. Download Master Summary Pack of All Active Lessons
+    async function downloadFullSyllabusBundle() {
+      showToast('Generating Complete BOM (2412091101) Master Revision PDF...', 'info');
+      try {
+        const { PDFDocument, rgb, StandardFonts, degrees } = PDFLib;
+        const pdfDoc = await PDFDocument.create();
+        const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+        const regularFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+        bomNotesData.forEach(note => {
+          const page = pdfDoc.addPage([595.28, 841.89]);
+          const { width, height } = page.getSize();
+
+          page.drawRectangle({ x: 0, y: 790, width, height: 52, color: rgb(0.043, 0.141, 0.278) });
+          page.drawText('FreeDU | DU B.Com (Prog) Sem-1 BOM (2412091101)', {
+            x: 36, y: 810, size: 14, font: boldFont, color: rgb(1, 1, 1)
+          });
+
+          page.drawText(sanitizeForWinAnsi(`${note.lesson} (${note.unit}): ${note.title}`), {
+            x: 36, y: 755, size: 15, font: boldFont, color: rgb(0, 0.4, 0.7)
+          });
+
+          let y = 725;
+          note.topics.forEach(t => {
+            page.drawText(sanitizeForWinAnsi(`• ${t}`), { x: 42, y, size: 11, font: regularFont, color: rgb(0.15, 0.15, 0.15) });
+            y -= 18;
+          });
+
+          y -= 12;
+          page.drawText('Key Exam Questions:', { x: 36, y, size: 12, font: boldFont, color: rgb(1, 0.42, 0) });
+          y -= 18;
+          note.examQuestions.forEach((q, idx) => {
+            page.drawText(sanitizeForWinAnsi(`${idx + 1}. ${q.slice(0, 88)}`), { x: 42, y, size: 10, font: regularFont, color: rgb(0.2, 0.2, 0.2) });
+            y -= 16;
+          });
+
+          // Diagonal Watermark
+          page.drawText('FreeDU', {
+            x: width * 0.22,
+            y: height * 0.42,
+            size: 76,
+            font: boldFont,
+            color: rgb(0, 0.4, 0.7),
+            opacity: 0.13,
+            rotate: degrees(32),
+          });
+          page.drawText('FreeDU Official Notes • Follow @Alphamale_krish_018 on Instagram', {
+            x: 36, y: 24, size: 9, font: boldFont, color: rgb(0.45, 0.45, 0.45)
+          });
+        });
+
+        const bytes = await pdfDoc.save();
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'FreeDU_Complete_BOM_2412091101_Master_Notes.pdf';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        showToast('Master FreeDU BOM Pack downloaded!', 'success');
+      } catch (e) {
+        console.error(e);
+        showToast('Error creating Master Pack.', 'error');
+      }
+    }
+
+    // 7. Handle Adding New PDFs (Lessons 8, 9 or Future Courses)
+    document.getElementById('add-note-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const lessonNum = document.getElementById('new-lesson-num').value.trim();
+      const unit = document.getElementById('new-unit').value;
+      const title = document.getElementById('new-title').value.trim();
+      const topicsRaw = document.getElementById('new-topics').value.trim();
+      const fileInput = document.getElementById('new-pdf-file');
+      const urlInput = document.getElementById('new-pdf-url').value.trim();
+
+      const newId = 'lesson-' + Date.now();
+      let pageCount = 5;
+
+      if (fileInput.files && fileInput.files[0]) {
+        try {
+          const arrayBuffer = await fileInput.files[0].arrayBuffer();
+          uploadedPdfBuffers[newId] = arrayBuffer;
+          const loaded = await PDFLib.PDFDocument.load(arrayBuffer);
+          pageCount = loaded.getPageCount();
+        } catch (err) {
+          console.error(err);
+          showToast('Invalid PDF file selected.', 'error');
+          return;
+        }
+      }
+
+      bomNotesData.push({
+        id: newId,
+        lesson: lessonNum,
+        unit: unit,
+        pages: pageCount,
+        title: title,
+        topics: topicsRaw.split(',').map(s => s.trim()).filter(Boolean),
+        summary: `Newly added DU B.Com (Prog.) Sem-1 BOM study notes for ${lessonNum}: ${title}. Stamped with the official FreeDU watermark.`,
+        examQuestions: [
+          `Explain the core concepts and significance of ${title} in modern business organizations. (15 Marks)`
+        ],
+        quickCheck: [
+          `Subject Code: 2412091101 • ${lessonNum} (${unit})`,
+          'Curated on FreeDU by @Alphamale_krish_018'
+        ],
+        externalUrl: urlInput || null
+      });
+
+      renderNotes(
+        document.getElementById('search-input').value,
+        document.getElementById('unit-filter').value
+      );
+
+      this.reset();
+      showToast(`${lessonNum}: "${title}" published with FreeDU watermark!`, 'success');
+      document.getElementById('notes-library').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 8. Theme Toggle (Light / Dark Mode) & Mobile Menu
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+      }
+    }
+
+    const savedTheme = localStorage.getItem('freedu-theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      applyTheme(true);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+      localStorage.setItem('freedu-theme', isDark ? 'dark' : 'light');
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Search & Filter Listeners
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      renderNotes(e.target.value, document.getElementById('unit-filter').value);
+    });
+    document.getElementById('unit-filter').addEventListener('change', (e) => {
+      renderNotes(document.getElementById('search-input').value, e.target.value);
+    });
+
+    // Close modal on outside click or Escape key
+    document.getElementById('reader-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'reader-modal') closeReaderModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeReaderModal();
+    });
+
+    // Initialize Library on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNotes();
+    });
+  </script>
+</body>
+</html>
