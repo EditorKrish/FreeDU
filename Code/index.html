@@ -149,6 +149,7 @@
           <a href="#home" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Home</a>
           <a href="#notes-library" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">B.Com Notes</a>
           <a href="#preparation" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Preparation</a>
+          <a href="#test-section" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Practice Test</a>
           <a href="#roadmap" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Courses</a>
           <a href="#upload-studio" class="px-3 py-2 rounded-xl bg-du-orange/10 text-du-orange dark:text-orange-300 hover:bg-du-orange/20 transition-colors">Upload & Cloud Guide</a>
         </nav>
@@ -182,6 +183,7 @@
         <a href="#home" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
         <a href="#notes-library" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">B.Com Sem 1 BOM Notes</a>
         <a href="#preparation" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Preparation</a>
+        <a href="#test-section" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Practice Test</a>
         <a href="#roadmap" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Upcoming Courses</a>
         <a href="#upload-studio" class="block px-3 py-2 rounded-lg font-medium bg-du-orange/10 text-du-orange dark:text-orange-300 hover:bg-du-orange/20 transition-colors">Upload & Cloud Guide</a>
       </div>
@@ -371,6 +373,111 @@
 
       <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Solved Previous Year Questions (PYQs)</h3>
       <div id="preparation-pyq-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PRACTICE TESTS ==================== -->
+  <section id="test-section" class="py-16 bg-white/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-du-blue dark:text-sky-400">Practice and review</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Test Your Knowledge</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Build a quick test from a lesson, unit, or the full subject. Results are marked instantly from answer-keyed topic questions and published exam-mark values.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <form id="test-config-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label for="test-student-name" class="block text-xs font-semibold mb-1.5">Your name</label>
+              <input id="test-student-name" type="text" maxlength="60" required autocomplete="name" placeholder="Enter your name"
+                     class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none" />
+            </div>
+            <div>
+              <label for="test-scope-type" class="block text-xs font-semibold mb-1.5">Test scope</label>
+              <select id="test-scope-type" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none">
+                <option value="subject">Full subject</option>
+                <option value="unit">One unit</option>
+                <option value="lesson">One lesson</option>
+              </select>
+            </div>
+            <div id="test-scope-value-wrap" class="hidden">
+              <label id="test-scope-value-label" for="test-scope-value" class="block text-xs font-semibold mb-1.5">Choose</label>
+              <select id="test-scope-value" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none"></select>
+            </div>
+            <div>
+              <label for="test-type" class="block text-xs font-semibold mb-1.5">Question type</label>
+              <select id="test-type" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none">
+                <option value="all">All question types (topics + exam mark values)</option>
+                <option value="knowledge">Topic knowledge MCQs only</option>
+              </select>
+            </div>
+            <div>
+              <label for="test-question-count" class="block text-xs font-semibold mb-1.5">Test length</label>
+              <select id="test-question-count" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-du-blue outline-none">
+                <option value="all">All available questions</option>
+                <option value="10">10 questions</option>
+                <option value="20">20 questions</option>
+              </select>
+            </div>
+            <p class="sm:col-span-2 text-xs text-slate-500 dark:text-slate-400">Each quiz item is worth 1 point. “All question types” adds objective questions about the published 10/12/15-mark allocations. Essay answers themselves aren't automatically scored.</p>
+            <button type="submit" class="sm:col-span-2 w-full py-3 rounded-xl font-bold text-sm text-white bg-du-orange hover:bg-orange-600 shadow-lg shadow-du-orange/20 transition active:scale-[0.99]">
+              <i class="fa-solid fa-play mr-2"></i>Prepare my test
+            </button>
+          </form>
+
+          <div id="test-session-panel" class="hidden mt-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+              <div>
+                <h3 id="test-session-heading" class="font-display font-bold text-xl text-slate-900 dark:text-white">Practice test</h3>
+                <p id="test-session-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+              </div>
+              <p class="text-xs font-bold text-du-blue dark:text-sky-400">1 mark per question</p>
+            </div>
+            <form id="test-answer-form" class="space-y-4"></form>
+          </div>
+
+          <section id="test-result-panel" class="hidden mt-8 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700" aria-live="polite">
+            <div id="test-result-content"></div>
+            <div class="flex flex-wrap gap-3 mt-5">
+              <button id="download-test-result-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-du-blue text-white text-xs font-bold hover:bg-du-navy transition">
+                <i class="fa-solid fa-file-arrow-down"></i>Download performance
+              </button>
+              <button id="retry-test-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold hover:bg-white dark:hover:bg-slate-700 transition">
+                <i class="fa-solid fa-rotate-right"></i>Prepare another test
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-5">
+          <section class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-du-orange">Practice activity</span>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1">Demo leaderboard</h3>
+              </div>
+              <i class="fa-solid fa-ranking-star text-du-orange text-xl"></i>
+            </div>
+            <p class="text-[11px] leading-relaxed text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 rounded-xl p-3 mt-3">
+              <i class="fa-solid fa-circle-info mr-1"></i>Sample scores and names only — not real students or live results. Refreshes every 10 minutes.
+            </p>
+            <ol id="demo-leaderboard-list" class="mt-4 space-y-2" aria-label="Sample leaderboard"></ol>
+          </section>
+
+          <section class="p-5 rounded-3xl bg-gradient-to-br from-du-navy to-du-blue text-white shadow-lg">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-200">Demo activity only</span>
+                <h3 class="font-display font-bold text-lg mt-1">Practice visits</h3>
+              </div>
+              <i class="fa-solid fa-users text-2xl text-sky-200"></i>
+            </div>
+            <p id="demo-student-counter" class="font-display font-extrabold text-4xl mt-4" aria-live="polite">—</p>
+            <p class="text-xs text-sky-100 mt-1">Simulated counter; not a live student or enrollment count. Increases by 5–10 every 5 minutes while this page is open.</p>
+          </section>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -1296,6 +1403,280 @@
       `).join('');
     }
 
+    let activeTestSession = null;
+
+    function shuffled(items) {
+      const result = [...items];
+      for (let index = result.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+      }
+      return result;
+    }
+
+    function randomInteger(minimum, maximum) {
+      return Math.floor(Math.random() * (maximum - minimum + 1)) + minimum;
+    }
+
+    function buildAutoGradedQuestionBank() {
+      const knowledgeQuestions = bomNotesData.flatMap(note =>
+        note.quickCheck.map((item, index) => {
+          const separator = item.indexOf(':');
+          if (separator < 0) return null;
+          return {
+            id: `${note.id}-knowledge-${index}`,
+            lesson: note.lesson,
+            unit: note.unit,
+            kind: 'knowledge',
+            prompt: item.slice(0, separator).trim(),
+            answer: item.slice(separator + 1).trim()
+          };
+        })
+      ).filter(Boolean);
+
+      const markQuestions = bomNotesData.flatMap(note =>
+        note.examQuestions.map((item, index) => {
+          const match = item.match(/\((\d+)\s*Marks?\)\s*$/i);
+          if (!match) return null;
+          const examPrompt = item.replace(/\s*\(\d+\s*Marks?\)\s*$/i, '').trim();
+          return {
+            id: `${note.id}-marks-${index}`,
+            lesson: note.lesson,
+            unit: note.unit,
+            kind: 'marks',
+            prompt: `How many marks is this exam question worth? “${examPrompt}”`,
+            answer: `${match[1]} marks`
+          };
+        })
+      ).filter(Boolean);
+
+      return [...knowledgeQuestions, ...markQuestions];
+    }
+
+    function updateTestScopeOptions() {
+      const scopeType = document.getElementById('test-scope-type').value;
+      const scopeWrap = document.getElementById('test-scope-value-wrap');
+      const scopeLabel = document.getElementById('test-scope-value-label');
+      const scopeValue = document.getElementById('test-scope-value');
+      if (scopeType === 'subject') {
+        scopeWrap.classList.add('hidden');
+        return;
+      }
+
+      scopeLabel.textContent = scopeType === 'unit' ? 'Choose a unit' : 'Choose a lesson';
+      const options = scopeType === 'unit'
+        ? [...new Set(bomNotesData.map(note => note.unit))].map(unit => ({
+            value: unit,
+            label: unit.replace('UNIT-', 'Unit ')
+          }))
+        : bomNotesData.map(note => ({
+            value: note.id,
+            label: `${note.lesson} — ${note.title}`
+          }));
+      scopeValue.innerHTML = options.map(option =>
+        `<option value="${escapeHtml(option.value)}">${escapeHtml(option.label)}</option>`
+      ).join('');
+      scopeWrap.classList.remove('hidden');
+    }
+
+    function getSelectedTestScope() {
+      const type = document.getElementById('test-scope-type').value;
+      if (type === 'subject') return { type, value: 'subject', label: 'Full subject' };
+      const select = document.getElementById('test-scope-value');
+      const option = select.options[select.selectedIndex];
+      return { type, value: select.value, label: option ? option.textContent : '' };
+    }
+
+    function renderTestQuestions(questions) {
+      const form = document.getElementById('test-answer-form');
+      form.innerHTML = questions.map((question, questionIndex) => `
+        <fieldset class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <legend class="px-1 text-sm font-bold text-slate-900 dark:text-white">
+            <span class="text-du-blue dark:text-sky-400">Q${questionIndex + 1}.</span> ${escapeHtml(question.prompt)}
+          </legend>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(question.lesson)} • ${escapeHtml(question.unit)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+            ${question.options.map((option, optionIndex) => `
+              <label class="flex items-start gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-du-blue transition">
+                <input type="radio" name="test-answer-${questionIndex}" value="${escapeHtml(option)}" required class="mt-0.5 accent-du-blue" />
+                <span class="text-xs text-slate-700 dark:text-slate-200">${escapeHtml(option)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </fieldset>
+      `).join('') + `
+        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm text-white bg-du-navy hover:bg-du-blue transition active:scale-[0.99]">
+          <i class="fa-solid fa-check mr-2"></i>Submit and see results
+        </button>
+      `;
+    }
+
+    function prepareTest(event) {
+      event.preventDefault();
+      const scope = getSelectedTestScope();
+      const testType = document.getElementById('test-type').value;
+      const requestedCount = document.getElementById('test-question-count').value;
+      let bank = buildAutoGradedQuestionBank();
+      if (scope.type === 'unit') bank = bank.filter(question => question.unit === scope.value);
+      if (scope.type === 'lesson') bank = bank.filter(question => question.id.startsWith(`${scope.value}-`));
+      if (testType === 'knowledge') bank = bank.filter(question => question.kind === 'knowledge');
+
+      if (bank.length === 0) {
+        showToast('No answer-keyed questions are available for this selection yet.', 'error');
+        return;
+      }
+
+      const questionBank = buildAutoGradedQuestionBank();
+      const questions = shuffled(bank).slice(0, requestedCount === 'all' ? bank.length : Number(requestedCount))
+        .map(question => {
+          const answerPool = [...new Set(questionBank
+            .filter(candidate => candidate.kind === question.kind)
+            .map(candidate => candidate.answer))];
+          const distractors = shuffled(answerPool.filter(answer => answer !== question.answer)).slice(0, 3);
+          return { ...question, options: shuffled([question.answer, ...distractors]) };
+        });
+
+      activeTestSession = {
+        name: document.getElementById('test-student-name').value.trim(),
+        scope,
+        questions,
+        results: null
+      };
+      document.getElementById('test-session-heading').textContent = `${scope.label} practice test`;
+      document.getElementById('test-session-meta').textContent =
+        `${questions.length} questions • ${questions.length} total points • Auto-graded`;
+      document.getElementById('test-result-panel').classList.add('hidden');
+      renderTestQuestions(questions);
+      const panel = document.getElementById('test-session-panel');
+      panel.classList.remove('hidden');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function submitTest(event) {
+      event.preventDefault();
+      if (!activeTestSession) return;
+      const formData = new FormData(event.currentTarget);
+      const results = activeTestSession.questions.map((question, index) => ({
+        ...question,
+        selectedAnswer: formData.get(`test-answer-${index}`)
+      }));
+      const correctCount = results.filter(result => result.selectedAnswer === result.answer).length;
+      activeTestSession.results = {
+        correctCount,
+        total: results.length,
+        percentage: Math.round((correctCount / results.length) * 100),
+        answers: results,
+        completedAt: new Date()
+      };
+      renderTestResult();
+    }
+
+    function renderTestResult() {
+      const { name, scope, results } = activeTestSession;
+      const mistakes = results.answers.filter(answer => answer.selectedAnswer !== answer.answer);
+      const resultPanel = document.getElementById('test-result-panel');
+      document.getElementById('test-result-content').innerHTML = `
+        <p class="text-xs font-bold uppercase tracking-wider text-du-orange">Test result</p>
+        <h3 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-1">${escapeHtml(name)}</h3>
+        <div class="flex flex-wrap items-end gap-x-4 gap-y-1 mt-3">
+          <p class="font-display font-extrabold text-4xl text-du-blue dark:text-sky-400">${results.correctCount}<span class="text-lg text-slate-400">/${results.total}</span></p>
+          <p class="text-sm font-bold text-slate-600 dark:text-slate-300 pb-1">${results.percentage}% • ${escapeHtml(scope.label)}</p>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">${mistakes.length === 0 ? 'Excellent work — every answer is correct.' : `${mistakes.length} answer${mistakes.length === 1 ? '' : 's'} to review below.`}</p>
+        ${mistakes.length ? `
+          <div class="mt-5 space-y-3">
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">Corrections</h4>
+            ${mistakes.map((mistake, index) => `
+              <article class="p-3 rounded-xl bg-red-50 dark:bg-red-950/25 border border-red-200 dark:border-red-900/60">
+                <p class="text-xs font-bold text-slate-800 dark:text-slate-100">${index + 1}. ${escapeHtml(mistake.prompt)}</p>
+                <p class="text-xs text-red-700 dark:text-red-300 mt-2">Your answer: ${escapeHtml(mistake.selectedAnswer || 'No answer')}</p>
+                <p class="text-xs text-emerald-700 dark:text-emerald-300 mt-1">Correct answer: ${escapeHtml(mistake.answer)}</p>
+              </article>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+      resultPanel.classList.remove('hidden');
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function downloadTestPerformance() {
+      if (!activeTestSession || !activeTestSession.results) return;
+      const result = activeTestSession.results;
+      const lines = [
+        'FreeDU Practice Test Performance',
+        `Student: ${activeTestSession.name}`,
+        `Scope: ${activeTestSession.scope.label}`,
+        `Score: ${result.correctCount}/${result.total} (${result.percentage}%)`,
+        `Completed: ${result.completedAt.toLocaleString()}`,
+        '',
+        'Answers and corrections:',
+        ...result.answers.flatMap((answer, index) => [
+          `${index + 1}. ${answer.prompt}`,
+          `Your answer: ${answer.selectedAnswer}`,
+          `Correct answer: ${answer.answer}`,
+          ''
+        ])
+      ];
+      const slug = activeTestSession.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'student';
+      const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `FreeDU_Test_Performance_${slug}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+      showToast('Your test performance has been downloaded.', 'success');
+    }
+
+    function resetTestSession() {
+      activeTestSession = null;
+      document.getElementById('test-session-panel').classList.add('hidden');
+      document.getElementById('test-result-panel').classList.add('hidden');
+      document.getElementById('test-config-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderDemoLeaderboard() {
+      const names = ['Demo Learner 01', 'Demo Learner 02', 'Demo Learner 03', 'Demo Learner 04', 'Demo Learner 05'];
+      const entries = names.map(name => ({ name, score: randomInteger(64, 100) }))
+        .sort((left, right) => right.score - left.score);
+      document.getElementById('demo-leaderboard-list').innerHTML = entries.map((entry, index) => `
+        <li class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="w-6 h-6 shrink-0 rounded-lg ${index === 0 ? 'bg-amber-400 text-du-navy' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'} text-[10px] font-extrabold flex items-center justify-center">${index + 1}</span>
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">${entry.name}</span>
+          </span>
+          <span class="text-xs font-extrabold text-du-blue dark:text-sky-400">${entry.score}/100</span>
+        </li>
+      `).join('');
+    }
+
+    function initializeDemoStudentCounter() {
+      const interval = 5 * 60 * 1000;
+      let count = 1248;
+      function renderCount() {
+        document.getElementById('demo-student-counter').textContent = count.toLocaleString();
+      }
+      renderCount();
+      window.setInterval(() => {
+        count += randomInteger(5, 10);
+        renderCount();
+      }, interval);
+    }
+
+    function initializeTestSection() {
+      document.getElementById('test-scope-type').addEventListener('change', updateTestScopeOptions);
+      document.getElementById('test-config-form').addEventListener('submit', prepareTest);
+      document.getElementById('test-answer-form').addEventListener('submit', submitTest);
+      document.getElementById('download-test-result-btn').addEventListener('click', downloadTestPerformance);
+      document.getElementById('retry-test-btn').addEventListener('click', resetTestSession);
+      updateTestScopeOptions();
+      renderDemoLeaderboard();
+      initializeDemoStudentCounter();
+      window.setInterval(renderDemoLeaderboard, 10 * 60 * 1000);
+    }
+
     // 4. Open Reader Modal with Watermarked Preview
     function openReaderModal(noteId) {
       const note = bomNotesData.find(n => n.id === noteId);
@@ -1800,6 +2181,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderNotes();
       renderPreparationResources();
+      initializeTestSection();
     });
   </script>
 </body>

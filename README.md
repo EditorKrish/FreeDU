@@ -8,3 +8,5 @@ FreeDU hosts Delhi University B.Com Semester 1 notes and exam preparation PDFs.
 - `pdf/BOM (Sem 1)/Master_Marking_Scheme/` contains the course marking scheme.
 
 Use the site's download buttons to add the FreeDU logo to PDFs and view transfer progress.
+
+The Practice Test section generates instant-score quizzes from answer-keyed topic questions and published exam-mark allocations. Its leaderboard and activity counter are simulated demo data, not live student statistics.
