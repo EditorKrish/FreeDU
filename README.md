@@ -9,4 +9,6 @@ FreeDU hosts Delhi University B.Com Semester 1 notes and exam preparation PDFs.
 
 Use the site's download buttons to add the FreeDU logo to PDFs and view transfer progress.
 
+The Visits panel displays simulated demo counts stored in the current browser; it is not site-wide analytics or actual visitor data.
+
 The Practice Test section generates instant-score quizzes from answer-keyed topic questions and published exam-mark allocations. Quiz questions open in a dedicated test view. A shared leaderboard requires a configured results service; public names and scores require student opt-in.

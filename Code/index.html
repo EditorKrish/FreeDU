@@ -103,6 +103,32 @@
     .note-card:hover {
       transform: translateY(-5px);
     }
+
+    .cursor-trail-dot {
+      position: fixed;
+      z-index: 9999;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: var(--trail-color);
+      box-shadow: 0 0 10px var(--trail-color);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: cursor-trail-fade 650ms ease-out forwards;
+    }
+
+    @keyframes cursor-trail-fade {
+      to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.15);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor-trail-dot {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-du-dark dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-du-orange selection:text-white">
@@ -147,7 +173,7 @@
         <!-- Desktop Navigation Links -->
         <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
           <a href="#home" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Home</a>
-          <a href="#notes-library" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">B.Com Notes</a>
+          <a href="#notes-library" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Notes</a>
           <a href="#preparation" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Preparation</a>
           <a href="#test-section" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Practice Test</a>
           <a href="#roadmap" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Courses</a>
@@ -181,7 +207,7 @@
       <!-- Mobile Dropdown Menu -->
       <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
         <a href="#home" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
-        <a href="#notes-library" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">B.Com Sem 1 BOM Notes</a>
+        <a href="#notes-library" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Notes</a>
         <a href="#preparation" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Preparation</a>
         <a href="#test-section" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Practice Test</a>
         <a href="#roadmap" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Upcoming Courses</a>
@@ -300,6 +326,37 @@
                 Follow <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
               </a>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SIMULATED VISIT COUNTERS ==================== -->
+  <section id="visit-counters" class="py-10 sm:py-12" aria-labelledby="visit-counters-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-du-orange">FreeDU activity</p>
+            <h2 id="visit-counters-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Visits</h2>
+          </div>
+          <p id="visit-counter-status" class="text-xs text-slate-500 dark:text-slate-400" role="status">
+            Simulated demo counts · saved only in this browser
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-5">
+            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Today's Visits</p>
+            <p id="visits-today" class="mt-2 font-display font-extrabold text-3xl text-du-navy dark:text-white" aria-live="polite">—</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-5">
+            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Last 30 Days</p>
+            <p id="visits-last-30-days" class="mt-2 font-display font-extrabold text-3xl text-du-blue dark:text-sky-400" aria-live="polite">—</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-5">
+            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Visits</p>
+            <p id="visits-total" class="mt-2 font-display font-extrabold text-3xl text-du-orange" aria-live="polite">—</p>
           </div>
         </div>
       </div>
@@ -2124,6 +2181,133 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     });
 
+    function initializeDemoVisitCounters() {
+      const storageKey = 'freedu-visit-counters-demo-v1';
+      const minute = 60 * 1000;
+      const day = 24 * 60 * minute;
+      const status = document.getElementById('visit-counter-status');
+      const numberFormat = new Intl.NumberFormat();
+      const now = Date.now();
+      const todayDate = new Date(now).toLocaleDateString('en-CA');
+      const initialStats = {
+        today: 26,
+        last30Days: 1842,
+        total: 12480,
+        todayDate,
+        lastTodayUpdate: now,
+        lastDailyUpdate: now
+      };
+      let stats = null;
+      let storageAvailable = true;
+      let storedValue = null;
+
+      try {
+        storedValue = localStorage.getItem(storageKey);
+      } catch (error) {
+        storageAvailable = false;
+        status.textContent = 'Simulated demo counts · temporary in this browser (storage unavailable)';
+      }
+
+      if (storageAvailable && storedValue) {
+        try {
+          const savedStats = JSON.parse(storedValue);
+          const validStats =
+            Number.isSafeInteger(savedStats.today) && savedStats.today >= 0 &&
+            Number.isSafeInteger(savedStats.last30Days) && savedStats.last30Days >= 0 &&
+            Number.isSafeInteger(savedStats.total) && savedStats.total >= 0 &&
+            Number.isSafeInteger(savedStats.lastTodayUpdate) &&
+            Number.isSafeInteger(savedStats.lastDailyUpdate) &&
+            typeof savedStats.todayDate === 'string';
+
+          if (!validStats) throw new Error('Invalid saved demo counters');
+          stats = {
+            ...savedStats,
+            total: Math.max(savedStats.total, savedStats.last30Days)
+          };
+        } catch (error) {
+          status.textContent = 'Saved demo counts could not be read; starting a new simulated count.';
+        }
+      }
+
+      if (!stats) stats = initialStats;
+
+      function saveStats() {
+        if (!storageAvailable) return;
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(stats));
+        } catch (error) {
+          storageAvailable = false;
+          status.textContent = 'Simulated demo counts · temporary in this browser (storage unavailable)';
+        }
+      }
+
+      function renderStats() {
+        document.getElementById('visits-today').textContent = numberFormat.format(stats.today);
+        document.getElementById('visits-last-30-days').textContent = numberFormat.format(stats.last30Days);
+        document.getElementById('visits-total').textContent = numberFormat.format(stats.total);
+      }
+
+      function updateStats() {
+        const currentTime = Date.now();
+        const currentDate = new Date(currentTime).toLocaleDateString('en-CA');
+
+        if (stats.todayDate !== currentDate) {
+          stats.today = 0;
+          stats.todayDate = currentDate;
+          stats.lastTodayUpdate = currentTime;
+        }
+
+        const tenMinutePeriods = Math.floor((currentTime - stats.lastTodayUpdate) / (10 * minute));
+        if (tenMinutePeriods > 0) {
+          stats.today += tenMinutePeriods;
+          stats.lastTodayUpdate += tenMinutePeriods * 10 * minute;
+        }
+
+        const fullDays = Math.floor((currentTime - stats.lastDailyUpdate) / day);
+        if (fullDays > 0) {
+          stats.last30Days += fullDays;
+          stats.total += fullDays;
+          stats.lastDailyUpdate += fullDays * day;
+        }
+
+        stats.total = Math.max(stats.total, stats.last30Days);
+        saveStats();
+        renderStats();
+      }
+
+      updateStats();
+      window.setInterval(updateStats, 10 * minute);
+      window.setInterval(updateStats, day);
+    }
+
+    function initializeCursorTrail() {
+      const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!supportsHover || prefersReducedMotion) return;
+
+      const colors = ['#FF6B00', '#F59E0B', '#FB923C', '#FDBA74'];
+      let lastDotTime = 0;
+      let colorIndex = 0;
+
+      document.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+
+        const now = performance.now();
+        if (now - lastDotTime < 28) return;
+        lastDotTime = now;
+
+        const dot = document.createElement('span');
+        dot.className = 'cursor-trail-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        dot.style.left = `${event.clientX}px`;
+        dot.style.top = `${event.clientY}px`;
+        dot.style.setProperty('--trail-color', colors[colorIndex % colors.length]);
+        colorIndex += 1;
+        document.body.appendChild(dot);
+        dot.addEventListener('animationend', () => dot.remove(), { once: true });
+      }, { passive: true });
+    }
+
     // Search & Filter Listeners
     document.getElementById('search-input').addEventListener('input', (e) => {
       renderNotes(e.target.value, document.getElementById('unit-filter').value);
@@ -2155,6 +2339,8 @@
       renderNotes();
       renderPreparationResources();
       initializeTestSection();
+      initializeDemoVisitCounters();
+      initializeCursorTrail();
     });
   </script>
 </body>
