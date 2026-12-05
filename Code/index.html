@@ -201,6 +201,551 @@
       }
     }
 
+    #reading-progress-track {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.18);
+      pointer-events: none;
+    }
+
+    #reading-progress-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: linear-gradient(90deg, #0066b2, #38bdf8, #ff6b00);
+      will-change: transform;
+    }
+
+    #reading-progress-indicator {
+      position: fixed;
+      left: max(1rem, env(safe-area-inset-left));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0b2447;
+      box-shadow: 0 8px 26px rgba(11, 36, 71, 0.14);
+      backdrop-filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .dark #reading-progress-indicator {
+      background: rgba(6, 17, 33, 0.92);
+      color: #e2e8f0;
+    }
+
+    #reading-progress-indicator svg {
+      position: absolute;
+      inset: 3px;
+      width: 42px;
+      height: 42px;
+      transform: rotate(-90deg);
+    }
+
+    #reading-progress-ring {
+      fill: none;
+      stroke: #0066b2;
+      stroke-width: 3;
+      stroke-dasharray: 113.1;
+      stroke-dashoffset: 113.1;
+      stroke-linecap: round;
+    }
+
+    #reading-progress-value {
+      position: relative;
+      font-size: 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-parallax-layer] {
+      transform: translate3d(0, var(--parallax-y, 0px), 0);
+      will-change: transform;
+    }
+
+    [data-depth-card] {
+      transform: perspective(1200px) rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translate3d(0, var(--parallax-y, 0px), 0);
+      transform-style: preserve-3d;
+      transition: transform 180ms ease-out;
+      will-change: transform;
+    }
+
+    .study-journey {
+      position: relative;
+      overflow: clip;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(56, 189, 248, 0.1), transparent 30rem),
+        radial-gradient(circle at 92% 78%, rgba(255, 107, 0, 0.09), transparent 28rem);
+    }
+
+    .journey-scroll-track {
+      position: relative;
+      height: 180vh;
+      min-height: 1120px;
+    }
+
+    .journey-stage {
+      position: sticky;
+      top: 5.5rem;
+      min-height: min(680px, calc(100vh - 6.5rem));
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding: 1.5rem 0;
+    }
+
+    .journey-visual {
+      position: relative;
+      width: min(100%, 520px);
+      aspect-ratio: 1 / 0.9;
+      min-height: 340px;
+      margin-inline: auto;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 2rem;
+      background: linear-gradient(145deg, rgba(219, 234, 254, 0.8), rgba(255, 247, 237, 0.9));
+      box-shadow: 0 28px 80px rgba(11, 36, 71, 0.14);
+      perspective: 1100px;
+      isolation: isolate;
+    }
+
+    .dark .journey-visual {
+      background: linear-gradient(145deg, rgba(15, 41, 74, 0.95), rgba(30, 41, 59, 0.95));
+    }
+
+    .journey-grid-layer {
+      position: absolute;
+      inset: -18%;
+      opacity: 0.3;
+      background-image: linear-gradient(rgba(0, 102, 178, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 102, 178, 0.12) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+    }
+
+    .journey-morph-shape {
+      position: absolute;
+      width: 58%;
+      aspect-ratio: 1;
+      left: 20%;
+      top: 16%;
+      z-index: 0;
+      border-radius: 62% 38% 51% 49% / 42% 42% 58% 58%;
+      background: rgba(56, 189, 248, 0.28);
+      filter: blur(2px);
+      transition: border-radius 700ms cubic-bezier(0.22, 1, 0.36, 1), background-color 700ms ease, transform 180ms ease-out;
+    }
+
+    #study-sequence {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(11, 36, 71, 0.9), rgba(0, 102, 178, 0.88) 58%, rgba(14, 116, 144, 0.88));
+      clip-path: circle(var(--sequence-mask, 18%) at 50% 50%);
+      transition: clip-path 120ms linear;
+      will-change: clip-path;
+    }
+
+    .journey-frame {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      padding: 2rem;
+      color: #fff;
+      text-align: center;
+      opacity: 0;
+      transform: translate3d(0, 26px, -90px) scale(0.94);
+      transition: opacity 380ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .journey-frame.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .journey-frame-number {
+      position: absolute;
+      top: 1.2rem;
+      left: 1.3rem;
+      color: rgba(255, 255, 255, 0.62);
+      font: 800 0.75rem/1 "Inter", sans-serif;
+      letter-spacing: 0.18em;
+    }
+
+    .journey-frame-icon {
+      display: grid;
+      place-items: center;
+      width: 84px;
+      height: 84px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 1.7rem;
+      background: rgba(255, 255, 255, 0.13);
+      color: #fde68a;
+      font-size: 2rem;
+      box-shadow: 0 18px 36px rgba(2, 6, 23, 0.18);
+    }
+
+    .journey-frame-kicker {
+      color: #bae6fd;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .journey-frame-title {
+      margin-top: 0.45rem;
+      font: 800 clamp(1.7rem, 4vw, 2.6rem)/1.05 "Plus Jakarta Sans", sans-serif;
+    }
+
+    .journey-frame-copy {
+      max-width: 18rem;
+      margin-top: 0.65rem;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .journey-depth-object {
+      position: absolute;
+      right: 9%;
+      bottom: 9%;
+      z-index: 2;
+      width: 112px;
+      height: 74px;
+      transform: perspective(900px) translateZ(var(--camera-z, 0px)) rotateX(var(--camera-x, -12deg)) rotateY(var(--camera-y, -18deg));
+      transform-style: preserve-3d;
+      transition: transform 160ms linear;
+      filter: drop-shadow(0 16px 14px rgba(2, 6, 23, 0.24));
+    }
+
+    .journey-book-page {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(219, 234, 254, 0.8);
+      border-radius: 12px 12px 16px 8px;
+      background: linear-gradient(135deg, #fff, #dbeafe);
+      color: #0b2447;
+      transform: translateZ(0);
+    }
+
+    .journey-book-page svg {
+      width: 72px;
+      height: 48px;
+    }
+
+    .journey-frame-status {
+      min-height: 1.5rem;
+      color: #0066b2;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .dark .journey-frame-status {
+      color: #7dd3fc;
+    }
+
+    .journey-sequence-progress {
+      height: 5px;
+      overflow: hidden;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+
+    .journey-sequence-progress span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: scaleX(var(--journey-progress, 0));
+      transform-origin: left center;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #0066b2, #38bdf8, #ff6b00);
+    }
+
+    .journey-scroll-copy {
+      color: #94a3b8;
+    }
+
+    .journey-scroll-copy .scroll-word {
+      display: inline-block;
+      margin-right: 0.24em;
+      color: #94a3b8;
+      opacity: 0.24;
+      transition: color 180ms linear, opacity 180ms linear;
+    }
+
+    .journey-scroll-copy .scroll-word.is-lit {
+      color: #0b2447;
+      opacity: 1;
+    }
+
+    .dark .journey-scroll-copy .scroll-word.is-lit {
+      color: #f8fafc;
+    }
+
+    .unit-rail {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem 1rem;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #94a3b8 #e2e8f0;
+    }
+
+    .unit-rail::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .unit-rail::-webkit-scrollbar:vertical {
+      display: none;
+      width: 0;
+    }
+
+    .unit-rail::-webkit-scrollbar-track {
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+
+    .unit-rail::-webkit-scrollbar-thumb {
+      border: 1px solid #e2e8f0;
+      border-radius: 9999px;
+      background: #94a3b8;
+    }
+
+    .dark .unit-rail {
+      scrollbar-color: #64748b #1e293b;
+    }
+
+    .dark .unit-rail::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+
+    .dark .unit-rail::-webkit-scrollbar-thumb {
+      border-color: #1e293b;
+      background: #64748b;
+    }
+
+    .unit-rail-card {
+      flex: 0 0 min(78vw, 260px);
+      min-height: 190px;
+      scroll-snap-align: start;
+      transition: transform 260ms ease, box-shadow 260ms ease;
+    }
+
+    .unit-rail-card:hover,
+    .unit-rail-card:focus-visible {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(11, 36, 71, 0.14);
+    }
+
+    .revision-deal-countdown {
+      transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .revision-deal-countdown-value {
+      color: #d1fae5;
+    }
+
+    .revision-deal-countdown.is-urgent {
+      border-color: #fb7185;
+      background: rgba(127, 29, 29, 0.38);
+      animation: revision-deal-pulse 1.15s ease-in-out infinite;
+    }
+
+    .revision-deal-countdown.is-urgent .revision-deal-countdown-value {
+      color: #fecdd3;
+    }
+
+    .revision-deal-countdown.is-expired {
+      border-color: #f87171;
+      background: rgba(127, 29, 29, 0.5);
+    }
+
+    .revision-deal-countdown.is-expired .revision-deal-countdown-value {
+      color: #fecaca;
+    }
+
+    #revision-sheet-controls button:disabled {
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+      opacity: 0.55;
+    }
+
+    @keyframes revision-deal-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.25); }
+      50% { box-shadow: 0 0 0 7px rgba(251, 113, 133, 0); }
+    }
+
+    .velocity-marquee {
+      overflow: hidden;
+      border-block: 1px solid rgba(148, 163, 184, 0.2);
+      background: linear-gradient(90deg, #0b2447, #0066b2);
+      color: #fff;
+    }
+
+    .velocity-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: velocity-marquee 30s linear infinite;
+      will-change: transform;
+    }
+
+    .velocity-marquee-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    @keyframes velocity-marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    .study-stack-card {
+      position: sticky;
+      top: calc(6rem + var(--stack-index, 0) * 14px);
+      z-index: calc(1 + var(--stack-index, 0));
+      min-height: 250px;
+      margin-bottom: 3rem;
+      transform: scale(calc(1 - var(--stack-index, 0) * 0.012));
+      transform-origin: center top;
+      transition: transform 300ms ease, box-shadow 300ms ease;
+    }
+
+    .study-stack-card:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 767px) {
+      #reading-progress-indicator {
+        width: 42px;
+        height: 42px;
+        left: max(0.75rem, env(safe-area-inset-left));
+        bottom: max(0.75rem, env(safe-area-inset-bottom));
+      }
+
+      #reading-progress-indicator svg {
+        inset: 2px;
+        width: 38px;
+        height: 38px;
+      }
+
+      .journey-scroll-track {
+        height: 150vh;
+        min-height: 1080px;
+      }
+
+      .journey-stage {
+        top: 4.75rem;
+        min-height: min(760px, calc(100vh - 5.25rem));
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        gap: 1.25rem;
+      }
+
+      .journey-visual {
+        width: min(100%, 410px);
+        min-height: 0;
+      }
+
+      .journey-copy {
+        width: min(100%, 620px);
+        margin-inline: auto;
+      }
+
+      .journey-frame {
+        padding: 1.25rem;
+      }
+
+      .journey-depth-object {
+        width: 82px;
+        height: 56px;
+      }
+
+      .journey-book-page svg {
+        width: 56px;
+        height: 38px;
+      }
+
+      .study-stack-card {
+        position: relative;
+        top: auto;
+        margin-bottom: 1rem;
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+
+      [data-parallax-layer],
+      [data-depth-card],
+      .journey-depth-object,
+      .velocity-marquee {
+        transform: none !important;
+        transition: none !important;
+      }
+
+      #study-sequence {
+        clip-path: none;
+        transition: none;
+      }
+
+      .journey-frame {
+        transition: none;
+      }
+
+      .journey-frame:not(.is-active) {
+        display: none;
+      }
+
+      .journey-scroll-copy .scroll-word {
+        color: inherit;
+        opacity: 1;
+        transition: none;
+      }
+
+      .velocity-marquee-track {
+        animation: none;
+      }
+
+      .revision-deal-countdown.is-urgent {
+        animation: none;
+      }
+
+      .study-stack-card,
+      .unit-rail-card {
+        transition: none;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .cursor-trail-dot {
         display: none;
@@ -212,6 +757,11 @@
 
   <!-- Toast Notification Container (Replaces alert()) -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+  <div id="reading-progress-track" aria-hidden="true"><span id="reading-progress-fill"></span></div>
+  <div id="reading-progress-indicator" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% of page read">
+    <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="18" stroke="rgba(148,163,184,0.28)" stroke-width="3" fill="none"></circle><circle id="reading-progress-ring" cx="21" cy="21" r="18"></circle></svg>
+    <span id="reading-progress-value" aria-hidden="true">0%</span>
+  </div>
 
   <!-- ==================== NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-50 glass-nav bg-white/85 dark:bg-du-dark/85 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
@@ -296,8 +846,8 @@
   <!-- ==================== HERO SECTION ==================== -->
   <section id="home" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
     <!-- Decorative Background Blobs -->
-    <div class="absolute -top-24 -left-24 w-80 h-80 bg-du-blue/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-20 -right-24 w-96 h-96 bg-du-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div data-parallax-layer data-parallax-speed="0.08" class="absolute -top-24 -left-24 w-80 h-80 bg-du-blue/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div data-parallax-layer data-parallax-speed="-0.12" class="absolute top-20 -right-24 w-96 h-96 bg-du-orange/15 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -350,7 +900,7 @@
 
         <!-- Right Interactive Brand Card -->
         <div class="lg:col-span-5">
-          <div class="relative bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800 shadow-2xl shadow-du-navy/10 animate-float">
+          <div data-depth-card data-parallax-layer data-parallax-speed="0.03" class="relative bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800 shadow-2xl shadow-du-navy/10">
             <!-- Top Badge -->
             <div class="flex items-center justify-between mb-6">
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
@@ -405,6 +955,154 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCROLL-DRIVEN STUDY JOURNEY ==================== -->
+  <section id="study-journey" class="study-journey py-14 sm:py-20" aria-labelledby="study-journey-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-5">
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-du-orange">A more immersive way to revise</span>
+        <h2 id="study-journey-title" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Your BOM study journey</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3">Scroll through the learning sequence. The scene, text, and 3D study stack move with your progress.</p>
+      </div>
+
+      <div id="journey-scroll-track" class="journey-scroll-track">
+        <div class="journey-stage">
+          <div id="journey-visual" class="journey-visual" role="img" aria-label="A scroll-scrubbed study sequence from learning to exam success">
+            <div class="journey-grid-layer" data-parallax-layer data-parallax-speed="0.04"></div>
+            <div id="journey-morph-shape" class="journey-morph-shape" data-parallax-layer data-parallax-speed="-0.1"></div>
+            <div id="study-sequence" style="--sequence-mask: 18%">
+              <div class="journey-frame is-active" data-journey-frame>
+                <span class="journey-frame-number">01 / 04</span>
+                <span class="journey-frame-icon"><i class="fa-solid fa-book-open"></i></span>
+                <span class="journey-frame-kicker">Step one</span>
+                <span class="journey-frame-title">Learn</span>
+                <span class="journey-frame-copy">Build a clear foundation with concise lesson notes.</span>
+              </div>
+              <div class="journey-frame" data-journey-frame>
+                <span class="journey-frame-number">02 / 04</span>
+                <span class="journey-frame-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+                <span class="journey-frame-kicker">Step two</span>
+                <span class="journey-frame-title">Practice</span>
+                <span class="journey-frame-copy">Use solved questions to learn the shape of strong answers.</span>
+              </div>
+              <div class="journey-frame" data-journey-frame>
+                <span class="journey-frame-number">03 / 04</span>
+                <span class="journey-frame-icon"><i class="fa-solid fa-layer-group"></i></span>
+                <span class="journey-frame-kicker">Step three</span>
+                <span class="journey-frame-title">Revise</span>
+                <span class="journey-frame-copy">Bring the full syllabus together before exam day.</span>
+              </div>
+              <div class="journey-frame" data-journey-frame>
+                <span class="journey-frame-number">04 / 04</span>
+                <span class="journey-frame-icon"><i class="fa-solid fa-award"></i></span>
+                <span class="journey-frame-kicker">Step four</span>
+                <span class="journey-frame-title">Succeed</span>
+                <span class="journey-frame-copy">Arrive prepared, focused, and ready to write.</span>
+              </div>
+              <div id="journey-depth-object" class="journey-depth-object" aria-hidden="true">
+                <div class="journey-book-page">
+                  <svg viewBox="0 0 100 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 20C38 11 22 12 10 16V52C25 48 39 50 50 59C61 50 75 48 90 52V16C78 12 62 11 50 20Z" stroke="#0066B2" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M50 20V59M18 25C27 23 35 24 42 28M58 28C65 24 73 23 82 25" stroke="#0B2447" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-copy">
+            <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-du-blue dark:text-sky-300">
+              <span class="w-2 h-2 rounded-full bg-du-orange"></span> Scroll to move through the sequence
+            </span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-3">Small steps. Serious momentum.</h3>
+            <p id="journey-reveal-copy" class="journey-scroll-copy text-base sm:text-lg leading-relaxed mt-4" aria-label="Every lesson builds understanding. Every practice paper builds confidence. Every revision brings the whole course into focus.">
+              Every lesson builds understanding. Every practice paper builds confidence. Every revision brings the whole course into focus.
+            </p>
+            <p id="journey-frame-status" class="journey-frame-status mt-5" role="status" aria-live="polite">Step 1 of 4: Learn</p>
+            <div id="journey-sequence-progress" class="journey-sequence-progress mt-2" role="progressbar" aria-label="Study journey sequence progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span></span>
+            </div>
+            <a href="#notes-library" class="inline-flex items-center gap-2 mt-6 px-4 py-2.5 rounded-xl bg-du-navy text-white text-sm font-bold shadow-md shadow-du-blue/20 hover:bg-du-blue transition">
+              Start with the notes <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mt-4 mb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-du-orange">The course at a glance</span>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mt-1">Six units. One clear path.</h3>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" class="unit-rail-control w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-white hover:border-du-blue" data-rail-direction="-1" aria-label="Scroll units left"><i class="fa-solid fa-arrow-left"></i></button>
+          <button type="button" class="unit-rail-control w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-white hover:border-du-blue" data-rail-direction="1" aria-label="Scroll units right"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div id="unit-rail" class="unit-rail" data-horizontal-rail tabindex="0" role="region" aria-label="Scrollable BOM course units">
+        <a href="#notes-library" class="unit-rail-card rounded-2xl border border-sky-200 dark:border-sky-900 bg-white dark:bg-slate-900 p-5 shadow-sm">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-300">Unit I</span><h4 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3">Foundations</h4><p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Management basics and business organisations.</p>
+        </a>
+        <a href="#notes-library" class="unit-rail-card rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-slate-900 p-5 shadow-sm">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-300">Unit II</span><h4 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3">Environment & enterprise</h4><p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Business environment, entrepreneurship, and MSMEs.</p>
+        </a>
+        <a href="#notes-library" class="unit-rail-card rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-white dark:bg-slate-900 p-5 shadow-sm">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-300">Unit III</span><h4 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3">Plan & organise</h4><p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Planning, decisions, structure, and delegation.</p>
+        </a>
+        <a href="#notes-library" class="unit-rail-card rounded-2xl border border-purple-200 dark:border-purple-900 bg-white dark:bg-slate-900 p-5 shadow-sm">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-purple-600 dark:text-purple-300">Unit IV</span><h4 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3">Lead & motivate</h4><p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Motivation, leadership, and communication.</p>
+        </a>
+        <a href="#notes-library" class="unit-rail-card rounded-2xl border border-amber-200 dark:border-amber-900 bg-white dark:bg-slate-900 p-5 shadow-sm">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-amber-300">Unit V</span><h4 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3">Direct & control</h4><p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Directing, coordination, and managerial control.</p>
+        </a>
+        <a href="#notes-library" class="unit-rail-card rounded-2xl border border-rose-200 dark:border-rose-900 bg-white dark:bg-slate-900 p-5 shadow-sm">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-rose-600 dark:text-rose-300">Unit VI</span><h4 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3">What comes next</h4><p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Recent developments and emerging concepts.</p>
+        </a>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Use the buttons, trackpad, or swipe to move sideways.</p>
+    </div>
+  </section>
+
+  <div class="velocity-marquee" role="img" aria-label="Planning, organising, leading, controlling, learn, practice, revise">
+    <div class="velocity-marquee-track" aria-hidden="true">
+      <span>Plan <i class="fa-solid fa-star text-amber-300"></i> Organise <i class="fa-solid fa-star text-amber-300"></i> Lead <i class="fa-solid fa-star text-amber-300"></i> Control <i class="fa-solid fa-star text-amber-300"></i> Learn <i class="fa-solid fa-star text-amber-300"></i> Practice <i class="fa-solid fa-star text-amber-300"></i> Revise <i class="fa-solid fa-star text-amber-300"></i></span>
+      <span>Plan <i class="fa-solid fa-star text-amber-300"></i> Organise <i class="fa-solid fa-star text-amber-300"></i> Lead <i class="fa-solid fa-star text-amber-300"></i> Control <i class="fa-solid fa-star text-amber-300"></i> Learn <i class="fa-solid fa-star text-amber-300"></i> Practice <i class="fa-solid fa-star text-amber-300"></i> Revise <i class="fa-solid fa-star text-amber-300"></i></span>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY STUDY STACK ==================== -->
+  <section id="study-stack" class="py-16 sm:py-20" aria-labelledby="study-stack-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-du-blue dark:text-sky-300">Your next best step</span>
+        <h2 id="study-stack-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">One layer at a time</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Keep moving through the course: the cards stack as you scroll, then each tool is ready when you need it.</p>
+      </div>
+      <div class="max-w-4xl mx-auto">
+        <article class="study-stack-card rounded-3xl border border-sky-200 dark:border-sky-900 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xl" style="--stack-index: 0">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-300">01 / Learn</span>
+          <div class="grid sm:grid-cols-[1fr_auto] gap-5 items-center mt-3">
+            <div><h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Start with the lesson notes</h3><p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Browse concise, watermarked notes for every available BOM lesson.</p></div>
+            <a href="#notes-library" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-du-navy text-white text-sm font-bold hover:bg-du-blue transition">Explore notes <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="study-stack-card rounded-3xl border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xl" style="--stack-index: 1">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-300">02 / Practice</span>
+          <div class="grid sm:grid-cols-[1fr_auto] gap-5 items-center mt-3">
+            <div><h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Turn knowledge into exam practice</h3><p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Try a custom test and review solved previous-year questions.</p></div>
+            <a href="#test-section" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">Build a test <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="study-stack-card rounded-3xl border border-amber-200 dark:border-amber-900 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xl" style="--stack-index: 2">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-amber-300">03 / Revise</span>
+          <div class="grid sm:grid-cols-[1fr_auto] gap-5 items-center mt-3">
+            <div><h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Finish with a focused revision</h3><p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Use the free master sheet for a final pass across all 11 lessons.</p></div>
+            <a href="#revision-sheet-offer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-bold hover:bg-amber-300 transition">Get the sheet <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -514,29 +1212,51 @@
   <section id="revision-sheet-offer" class="py-16 bg-white/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-8 rounded-3xl bg-gradient-to-br from-du-navy to-du-blue p-6 sm:p-8 text-white shadow-xl">
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-          <div class="max-w-3xl">
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.75fr)] lg:items-center gap-6 lg:gap-10">
+          <div class="min-w-0">
             <span class="inline-flex items-center gap-2 rounded-full bg-amber-300/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-200">
               <i class="fa-solid fa-bolt"></i> Limited-time deal
             </span>
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-3">MASTER LAST-MINUTE REVISION SHEET</h2>
-            <p class="text-sm sm:text-base text-sky-100 mt-2">A rapid-revision guide covering all 11 BOM lessons for B.Com Programme Semester I.</p>
-            <p class="mt-4 flex flex-wrap items-baseline gap-2">
-              <span class="text-sm text-sky-200">Regular price</span>
-              <del class="text-lg text-sky-200">Rs. 49/-</del>
-              <span class="text-3xl font-black text-emerald-300">Rs. 0/-</span>
-              <span class="text-sm font-bold text-emerald-200">Free during this limited deal</span>
-            </p>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl leading-tight mt-4 break-words">MASTER LAST-MINUTE REVISION SHEET</h2>
+            <p class="max-w-2xl text-sm sm:text-base text-sky-100 mt-3">A rapid-revision guide covering all 11 BOM lessons for B.Com Programme Semester I.</p>
           </div>
-          <div id="revision-sheet-controls" class="flex flex-col sm:flex-row flex-wrap gap-2">
-            <button type="button" onclick="printRevisionSheet()"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-300 px-4 py-2 text-sm font-extrabold text-slate-950 hover:bg-amber-200 transition">
-              <i class="fa-solid fa-print"></i> Print
-            </button>
-            <button id="downloadPdfBtn" type="button" onclick="downloadRevisionPDF()"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-300 px-4 py-2 text-sm font-extrabold text-slate-950 hover:bg-emerald-200 transition">
-              <i class="fa-solid fa-file-arrow-down"></i> Download PDF
-            </button>
+          <div class="min-w-0 rounded-2xl border border-white/15 bg-slate-950/20 p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sky-200">Limited-time price</p>
+                <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span class="text-3xl sm:text-4xl font-black text-emerald-300">Rs. 0/-</span>
+                  <del class="text-base text-sky-200">Rs. 49/-</del>
+                </div>
+              </div>
+              <span class="shrink-0 rounded-full bg-emerald-300/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-emerald-200">Free</span>
+            </div>
+
+            <div id="revision-deal-countdown" class="revision-deal-countdown mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-sky-300/40 bg-slate-950/25 px-4 py-3"
+                 role="timer" aria-label="Time remaining in the limited-time deal">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-100">Deal ends in</span>
+              <time id="revision-deal-countdown-value" class="revision-deal-countdown-value text-xl sm:text-2xl font-black tabular-nums">36 Hr 00 Min</time>
+            </div>
+            <p id="revision-deal-countdown-urgent-note" class="mt-2 text-sm font-bold text-rose-100" role="status" hidden>
+              Less than one hour remains. Print or download the revision sheet before the deal ends.
+            </p>
+            <p id="revision-deal-countdown-expired-note" class="mt-2 text-sm font-extrabold text-rose-200" role="status" hidden>
+              Too late — this deal has ended. Printing and downloading are locked.
+            </p>
+
+            <div id="revision-sheet-controls" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <p id="revision-sheet-cta" class="sm:col-span-2 text-xs sm:text-sm font-bold text-sky-100">
+                Free revision sheet — download now while the deal is active.
+              </p>
+              <button id="printRevisionSheetBtn" type="button" onclick="printRevisionSheet()"
+                      class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-amber-300 px-4 py-2 text-sm font-extrabold text-slate-950 hover:bg-amber-200 transition">
+                <i class="fa-solid fa-print"></i> Print
+              </button>
+              <button id="downloadPdfBtn" type="button" onclick="downloadRevisionPDF()"
+                      class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-300 px-4 py-2 text-sm font-extrabold text-slate-950 hover:bg-emerald-200 transition">
+                <i class="fa-solid fa-file-arrow-down"></i> Download PDF
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1818,6 +2538,9 @@
           </div>
         </article>
       `).join('');
+      if (document.documentElement.classList.contains('scroll-reveals-ready')) {
+        initializeScrollReveals();
+      }
     }
 
     function renderPreparationResources() {
@@ -2722,27 +3445,193 @@
       }, { passive: true });
     }
 
+    function initializeScrollExperience() {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const progressFill = document.getElementById('reading-progress-fill');
+      const progressIndicator = document.getElementById('reading-progress-indicator');
+      const progressRing = document.getElementById('reading-progress-ring');
+      const progressValue = document.getElementById('reading-progress-value');
+      const journeyTrack = document.getElementById('journey-scroll-track');
+      const sequence = document.getElementById('study-sequence');
+      const sequenceFrames = Array.from(document.querySelectorAll('[data-journey-frame]'));
+      const sequenceStatus = document.getElementById('journey-frame-status');
+      const sequenceProgress = document.getElementById('journey-sequence-progress');
+      const depthObject = document.getElementById('journey-depth-object');
+      const morphShape = document.getElementById('journey-morph-shape');
+      const scrollCopy = document.getElementById('journey-reveal-copy');
+      const horizontalRail = document.querySelector('[data-horizontal-rail]');
+      const depthCard = document.querySelector('[data-depth-card]');
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+      const scrollWords = [];
+      const parallaxLayers = Array.from(document.querySelectorAll('[data-parallax-layer]'));
+
+      if (scrollCopy) {
+        const sentence = scrollCopy.textContent.trim();
+        scrollCopy.setAttribute('aria-label', sentence);
+        scrollCopy.textContent = '';
+        sentence.split(/\s+/).forEach((word, index, words) => {
+          const span = document.createElement('span');
+          span.className = 'scroll-word';
+          span.textContent = word;
+          span.setAttribute('aria-hidden', 'true');
+          scrollCopy.appendChild(span);
+          scrollWords.push(span);
+          if (index < words.length - 1) scrollCopy.appendChild(document.createTextNode(' '));
+        });
+      }
+
+      function updateScrollEffects() {
+        const pageRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pageProgress = clamp(window.scrollY / pageRange, 0, 1);
+        let journeyProgress = 0;
+        let frameIndex = 0;
+        if (journeyTrack && sequence) {
+          const travel = Math.max(1, journeyTrack.offsetHeight - window.innerHeight);
+          const rect = journeyTrack.getBoundingClientRect();
+          journeyProgress = reducedMotion.matches ? 0 : clamp(-rect.top / travel, 0, 1);
+          frameIndex = reducedMotion.matches
+            ? 0
+            : Math.min(sequenceFrames.length - 1, Math.floor(journeyProgress * sequenceFrames.length));
+        }
+        const parallaxUpdates = parallaxLayers.map(layer => {
+          if (reducedMotion.matches) return { layer, value: '0px' };
+          const rect = layer.getBoundingClientRect();
+          const speed = Number(layer.dataset.parallaxSpeed) || 0;
+          const offset = clamp((window.innerHeight / 2 - (rect.top + rect.height / 2)) * speed, -70, 70);
+          return { layer, value: `${offset}px` };
+        });
+
+        const percentage = Math.round(pageProgress * 100);
+        if (progressFill) progressFill.style.transform = `scaleX(${pageProgress})`;
+        if (progressRing) progressRing.style.strokeDashoffset = String(113.1 * (1 - pageProgress));
+        if (progressValue) progressValue.textContent = `${percentage}%`;
+        if (progressIndicator) {
+          progressIndicator.setAttribute('aria-valuenow', String(percentage));
+          progressIndicator.setAttribute('aria-valuetext', `${percentage}% of page read`);
+        }
+
+        parallaxUpdates.forEach(({ layer, value }) => {
+          if (layer.style.getPropertyValue('--parallax-y') !== value) {
+            layer.style.setProperty('--parallax-y', value);
+          }
+        });
+
+        if (!journeyTrack || !sequence) return;
+        sequence.style.setProperty('--sequence-mask', reducedMotion.matches ? '150%' : `${18 + journeyProgress * 142}%`);
+
+        sequenceFrames.forEach((frame, index) => {
+          frame.classList.toggle('is-active', index === frameIndex);
+        });
+        if (sequenceStatus && sequenceFrames.length) {
+          const stepNames = ['Learn', 'Practice', 'Revise', 'Succeed'];
+          sequenceStatus.textContent = `Step ${frameIndex + 1} of ${sequenceFrames.length}: ${stepNames[frameIndex] || 'Continue'}`;
+        }
+        if (sequenceProgress) {
+          const sequencePercent = Math.round(journeyProgress * 100);
+          sequenceProgress.setAttribute('aria-valuenow', String(sequencePercent));
+          sequenceProgress.style.setProperty('--journey-progress', String(journeyProgress));
+        }
+
+        scrollWords.forEach((word, index) => {
+          const revealAt = index / Math.max(1, scrollWords.length - 1);
+          word.classList.toggle('is-lit', reducedMotion.matches || journeyProgress >= revealAt);
+        });
+
+        if (depthObject) {
+          depthObject.style.setProperty('--camera-x', `${-12 + journeyProgress * 24}deg`);
+          depthObject.style.setProperty('--camera-y', `${-24 + journeyProgress * 52}deg`);
+          depthObject.style.setProperty('--camera-z', `${journeyProgress * 90}px`);
+        }
+
+        if (morphShape) {
+          const morphStates = [
+            { radius: '62% 38% 51% 49% / 42% 42% 58% 58%', color: 'rgba(56, 189, 248, 0.28)' },
+            { radius: '38% 62% 44% 56% / 57% 35% 65% 43%', color: 'rgba(251, 146, 60, 0.3)' },
+            { radius: '54% 46% 35% 65% / 43% 61% 39% 57%', color: 'rgba(99, 102, 241, 0.28)' },
+            { radius: '44% 56% 63% 37% / 58% 44% 56% 42%', color: 'rgba(52, 211, 153, 0.26)' }
+          ];
+          const morph = morphStates[frameIndex] || morphStates[0];
+          morphShape.style.borderRadius = morph.radius;
+          morphShape.style.backgroundColor = morph.color;
+        }
+      }
+
+      let scrollFrame = 0;
+      const scheduleScrollEffects = () => {
+        if (scrollFrame) return;
+        scrollFrame = window.requestAnimationFrame(() => {
+          scrollFrame = 0;
+          updateScrollEffects();
+        });
+      };
+      window.addEventListener('scroll', scheduleScrollEffects, { passive: true });
+      window.addEventListener('resize', scheduleScrollEffects, { passive: true });
+
+      document.querySelectorAll('.unit-rail-control').forEach(button => {
+        button.addEventListener('click', () => {
+          const direction = Number(button.dataset.railDirection) || 1;
+          const distance = horizontalRail ? Math.max(240, horizontalRail.clientWidth * 0.8) : 280;
+          if (horizontalRail) {
+            horizontalRail.scrollBy({ left: direction * distance, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+          }
+        });
+      });
+
+      if (horizontalRail) {
+        horizontalRail.addEventListener('wheel', event => {
+          if (reducedMotion.matches || !finePointer.matches || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+          const maxScroll = horizontalRail.scrollWidth - horizontalRail.clientWidth;
+          const nextScroll = horizontalRail.scrollLeft + event.deltaY;
+          if (nextScroll < 0 || nextScroll > maxScroll) return;
+          event.preventDefault();
+          horizontalRail.scrollTo({ left: nextScroll, behavior: 'smooth' });
+        }, { passive: false });
+      }
+
+      if (depthCard && finePointer.matches && !reducedMotion.matches) {
+        depthCard.addEventListener('pointermove', event => {
+          if (event.pointerType !== 'mouse') return;
+          const rect = depthCard.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          depthCard.style.setProperty('--card-rotate-x', `${clamp(y * -8, -5, 5)}deg`);
+          depthCard.style.setProperty('--card-rotate-y', `${clamp(x * 10, -7, 7)}deg`);
+        });
+        depthCard.addEventListener('pointerleave', () => {
+          depthCard.style.setProperty('--card-rotate-x', '0deg');
+          depthCard.style.setProperty('--card-rotate-y', '0deg');
+        });
+      }
+
+      updateScrollEffects();
+    }
+
+    let scrollRevealObserver;
+
     function initializeScrollReveals() {
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       const targets = Array.from(document.querySelectorAll(
-        'body > section, body > footer, #notes-grid .note-card, #preparation-pyq-grid article, #test-section .grid > *'
+        'body > section, body > footer, #notes-grid .note-card, #preparation-pyq-grid article, #test-section .grid > *, .unit-rail-card, .study-stack-card'
       ));
       if (!targets.length) return;
 
       document.documentElement.classList.add('scroll-reveals-ready');
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+      if (!scrollRevealObserver) {
+        scrollRevealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            scrollRevealObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+      }
 
       targets.forEach((element, index) => {
         element.classList.add('scroll-reveal');
         element.style.setProperty('--reveal-delay', `${(index % 5) * 70}ms`);
-        observer.observe(element);
+        scrollRevealObserver.observe(element);
       });
     }
 
@@ -2779,6 +3668,7 @@
       initializeTestSection();
       initializeDemoVisitCounters();
       initializeCursorTrail();
+      initializeScrollExperience();
       initializeScrollReveals();
     });
   </script>
@@ -2801,7 +3691,44 @@
       return { container, sheet };
     }
 
+    const REVISION_DEAL_DURATION_MS = 36 * 60 * 60 * 1000;
+    const REVISION_DEAL_STORAGE_KEY = 'freedu-revision-sheet-deal-deadline-v1';
+    let revisionDealDeadline = null;
+
+    function isRevisionDealExpired() {
+      return !Number.isFinite(revisionDealDeadline) || Date.now() >= revisionDealDeadline;
+    }
+
+    function lockRevisionSheetControls() {
+      ['printRevisionSheetBtn', 'downloadPdfBtn'].forEach(id => {
+        const button = document.getElementById(id);
+        if (!button) return;
+        button.disabled = true;
+        button.setAttribute('aria-disabled', 'true');
+      });
+
+      const countdown = document.getElementById('revision-deal-countdown');
+      const countdownValue = document.getElementById('revision-deal-countdown-value');
+      const urgentNote = document.getElementById('revision-deal-countdown-urgent-note');
+      const expiredNote = document.getElementById('revision-deal-countdown-expired-note');
+      const callToAction = document.getElementById('revision-sheet-cta');
+      if (countdown) {
+        countdown.classList.remove('is-urgent');
+        countdown.classList.add('is-expired');
+      }
+      if (countdownValue) countdownValue.textContent = 'Too late';
+      if (urgentNote) urgentNote.hidden = true;
+      if (expiredNote) expiredNote.hidden = false;
+      if (callToAction) callToAction.textContent = 'This limited-time offer has ended.';
+    }
+
     function printRevisionSheet() {
+      if (isRevisionDealExpired()) {
+        lockRevisionSheetControls();
+        showToast('Too late — the limited-time deal has ended.', 'error');
+        return;
+      }
+
       let exportState;
       try {
         exportState = createRevisionSheetExportContainer();
@@ -2816,6 +3743,12 @@
 
     async function downloadRevisionPDF() {
       const button = document.getElementById('downloadPdfBtn');
+      if (isRevisionDealExpired()) {
+        lockRevisionSheetControls();
+        showToast('Too late — the limited-time deal has ended.', 'error');
+        return;
+      }
+
       const originalButtonContent = button.innerHTML;
       let exportState;
       button.disabled = true;
@@ -2841,16 +3774,128 @@
           author: 'FreeDU Educational Initiative',
           creator: 'FreeDU'
         });
+        if (isRevisionDealExpired()) {
+          lockRevisionSheetControls();
+          showToast('Too late — the limited-time deal has ended.', 'error');
+          return;
+        }
         pdf.save('FreeDU_MASTER_LAST_MINUTE_REVISION_SHEET.pdf');
       } catch (error) {
         console.error('Revision sheet PDF export failed:', error);
         showToast('PDF download failed. Please use Print and choose Save as PDF.', 'error');
       } finally {
         if (exportState) exportState.container.remove();
-        button.disabled = false;
+        if (isRevisionDealExpired()) {
+          lockRevisionSheetControls();
+        } else {
+          button.disabled = false;
+        }
         button.innerHTML = originalButtonContent;
       }
     }
+
+    function initializeRevisionDealCountdown() {
+      const countdown = document.getElementById('revision-deal-countdown');
+      const countdownValue = document.getElementById('revision-deal-countdown-value');
+      const urgentNote = document.getElementById('revision-deal-countdown-urgent-note');
+      const urgentNoticeKey = `${REVISION_DEAL_STORAGE_KEY}:urgent`;
+      const expiredNoticeKey = `${REVISION_DEAL_STORAGE_KEY}:expired`;
+      let storageAvailable = true;
+      let storedDeadline = null;
+
+      try {
+        storedDeadline = localStorage.getItem(REVISION_DEAL_STORAGE_KEY);
+      } catch (error) {
+        storageAvailable = false;
+        console.error('Revision deal countdown storage could not be read:', error);
+      }
+
+      if (storedDeadline !== null) {
+        const parsedDeadline = Number(storedDeadline);
+        if (Number.isSafeInteger(parsedDeadline) && parsedDeadline > 0) {
+          revisionDealDeadline = parsedDeadline;
+        } else {
+          console.error('Revision deal countdown data is invalid.');
+          revisionDealDeadline = Date.now();
+        }
+      } else {
+        revisionDealDeadline = Date.now() + REVISION_DEAL_DURATION_MS;
+        if (storageAvailable) {
+          try {
+            localStorage.setItem(REVISION_DEAL_STORAGE_KEY, String(revisionDealDeadline));
+          } catch (error) {
+            storageAvailable = false;
+            console.error('Revision deal countdown storage could not be written:', error);
+          }
+        }
+        if (!storageAvailable) {
+          showToast('This browser could not save the deal deadline. The countdown may restart if you return later.', 'error');
+        }
+      }
+
+      let urgentNotified = false;
+      let expiredNotified = false;
+      if (storageAvailable) {
+        try {
+          urgentNotified = localStorage.getItem(urgentNoticeKey) === String(revisionDealDeadline);
+          expiredNotified = localStorage.getItem(expiredNoticeKey) === String(revisionDealDeadline);
+        } catch (error) {
+          storageAvailable = false;
+          console.error('Revision deal countdown notices could not be read:', error);
+          showToast('Countdown alerts could not be saved in this browser.', 'error');
+        }
+      }
+
+      const saveNotice = (key, errorMessage) => {
+        if (!storageAvailable) return;
+        try {
+          localStorage.setItem(key, String(revisionDealDeadline));
+        } catch (error) {
+          storageAvailable = false;
+          console.error(errorMessage, error);
+          showToast('Countdown alerts could not be saved in this browser.', 'error');
+        }
+      };
+
+      let countdownInterval = null;
+      const updateCountdown = () => {
+        const remainingMs = revisionDealDeadline - Date.now();
+        if (remainingMs <= 0) {
+          lockRevisionSheetControls();
+          if (!expiredNotified) {
+            expiredNotified = true;
+            saveNotice(expiredNoticeKey, 'Revision deal expiry notice could not be saved:');
+            showToast('Too late — the limited-time deal has ended.', 'error');
+          }
+          if (countdownInterval !== null) {
+            window.clearInterval(countdownInterval);
+            countdownInterval = null;
+          }
+          return;
+        }
+
+        const totalMinutes = Math.ceil(remainingMs / 60000);
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
+        countdownValue.textContent = `${String(hours).padStart(2, '0')} Hr ${String(minutes).padStart(2, '0')} Min`;
+
+        const urgent = remainingMs <= 60 * 60 * 1000;
+        countdown.classList.toggle('is-urgent', urgent);
+        urgentNote.hidden = !urgent;
+        if (urgent && !urgentNotified) {
+          urgentNotified = true;
+          saveNotice(urgentNoticeKey, 'Revision deal warning notice could not be saved:');
+          showToast('Less than one hour remains on the revision sheet deal.', 'info');
+        }
+      };
+
+      updateCountdown();
+      if (!isRevisionDealExpired()) {
+        countdownInterval = window.setInterval(updateCountdown, 1000);
+      }
+    }
+
+    initializeRevisionDealCountdown();
   </script>
 </body>
 </html>
