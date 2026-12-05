@@ -426,16 +426,49 @@
             </button>
           </form>
 
-          <div id="test-session-panel" class="hidden mt-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        </div>
+
+        <aside class="lg:col-span-4 space-y-5">
+          <section class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
               <div>
-                <h3 id="test-session-heading" class="font-display font-bold text-xl text-slate-900 dark:text-white">Practice test</h3>
-                <p id="test-session-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+                <span class="text-xs font-bold uppercase tracking-wider text-du-orange">Practice results</span>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1">Leaderboard</h3>
               </div>
-              <p class="text-xs font-bold text-du-blue dark:text-sky-400">1 mark per question</p>
+              <i class="fa-solid fa-ranking-star text-du-orange text-xl"></i>
             </div>
-            <form id="test-answer-form" class="space-y-4"></form>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mt-3">
+              Scores will appear here once a shared results service is connected. Students will be asked to opt in before their display name and score are published.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="test-session-dialog" aria-labelledby="test-session-heading"
+          class="fixed inset-0 w-full max-w-none h-full max-h-none m-0 p-0 border-0 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 backdrop:bg-black/70">
+    <div class="min-h-full px-4 py-5 sm:px-6 sm:py-8">
+      <div class="max-w-3xl mx-auto">
+        <header class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-du-orange">FreeDU Practice</span>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Your questions and results are shown in this test view.</p>
           </div>
+          <button id="test-exit-btn" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-white dark:hover:bg-slate-900 transition">
+            <i class="fa-solid fa-arrow-left"></i>Back to setup
+          </button>
+        </header>
+
+        <div id="test-session-panel" class="p-5 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <div>
+              <h2 id="test-session-heading" class="font-display font-bold text-xl text-slate-900 dark:text-white">Practice test</h2>
+              <p id="test-session-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+            </div>
+            <p class="text-xs font-bold text-du-blue dark:text-sky-400">1 point per question</p>
+          </div>
+          <form id="test-answer-form" class="space-y-4"></form>
 
           <section id="test-result-panel" class="hidden mt-8 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700" aria-live="polite">
             <div id="test-result-content"></div>
@@ -449,37 +482,9 @@
             </div>
           </section>
         </div>
-
-        <aside class="lg:col-span-4 space-y-5">
-          <section class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-du-orange">Practice activity</span>
-                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1">Demo leaderboard</h3>
-              </div>
-              <i class="fa-solid fa-ranking-star text-du-orange text-xl"></i>
-            </div>
-            <p class="text-[11px] leading-relaxed text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 rounded-xl p-3 mt-3">
-              <i class="fa-solid fa-circle-info mr-1"></i>Sample scores and names only — not real students or live results. Refreshes every 10 minutes.
-            </p>
-            <ol id="demo-leaderboard-list" class="mt-4 space-y-2" aria-label="Sample leaderboard"></ol>
-          </section>
-
-          <section class="p-5 rounded-3xl bg-gradient-to-br from-du-navy to-du-blue text-white shadow-lg">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-sky-200">Demo activity only</span>
-                <h3 class="font-display font-bold text-lg mt-1">Practice visits</h3>
-              </div>
-              <i class="fa-solid fa-users text-2xl text-sky-200"></i>
-            </div>
-            <p id="demo-student-counter" class="font-display font-extrabold text-4xl mt-4" aria-live="polite">—</p>
-            <p class="text-xs text-sky-100 mt-1">Simulated counter; not a live student or enrollment count. Increases by 5–10 every 5 minutes while this page is open.</p>
-          </section>
-        </aside>
       </div>
     </div>
-  </section>
+  </dialog>
 
   <!-- ==================== PDF HOSTING & LINKING GUIDE ==================== -->
   <section id="upload-studio" class="py-16">
@@ -1414,10 +1419,6 @@
       return result;
     }
 
-    function randomInteger(minimum, maximum) {
-      return Math.floor(Math.random() * (maximum - minimum + 1)) + minimum;
-    }
-
     function buildAutoGradedQuestionBank() {
       const knowledgeQuestions = bomNotesData.flatMap(note =>
         note.quickCheck.map((item, index) => {
@@ -1547,9 +1548,7 @@
         `${questions.length} questions • ${questions.length} total points • Auto-graded`;
       document.getElementById('test-result-panel').classList.add('hidden');
       renderTestQuestions(questions);
-      const panel = document.getElementById('test-session-panel');
-      panel.classList.remove('hidden');
-      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('test-session-dialog').showModal();
     }
 
     function submitTest(event) {
@@ -1632,37 +1631,9 @@
 
     function resetTestSession() {
       activeTestSession = null;
-      document.getElementById('test-session-panel').classList.add('hidden');
       document.getElementById('test-result-panel').classList.add('hidden');
-      document.getElementById('test-config-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function renderDemoLeaderboard() {
-      const names = ['Demo Learner 01', 'Demo Learner 02', 'Demo Learner 03', 'Demo Learner 04', 'Demo Learner 05'];
-      const entries = names.map(name => ({ name, score: randomInteger(64, 100) }))
-        .sort((left, right) => right.score - left.score);
-      document.getElementById('demo-leaderboard-list').innerHTML = entries.map((entry, index) => `
-        <li class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-          <span class="flex items-center gap-2 min-w-0">
-            <span class="w-6 h-6 shrink-0 rounded-lg ${index === 0 ? 'bg-amber-400 text-du-navy' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'} text-[10px] font-extrabold flex items-center justify-center">${index + 1}</span>
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">${entry.name}</span>
-          </span>
-          <span class="text-xs font-extrabold text-du-blue dark:text-sky-400">${entry.score}/100</span>
-        </li>
-      `).join('');
-    }
-
-    function initializeDemoStudentCounter() {
-      const interval = 5 * 60 * 1000;
-      let count = 1248;
-      function renderCount() {
-        document.getElementById('demo-student-counter').textContent = count.toLocaleString();
-      }
-      renderCount();
-      window.setInterval(() => {
-        count += randomInteger(5, 10);
-        renderCount();
-      }, interval);
+      const dialog = document.getElementById('test-session-dialog');
+      if (dialog.open) dialog.close();
     }
 
     function initializeTestSection() {
@@ -1671,10 +1642,12 @@
       document.getElementById('test-answer-form').addEventListener('submit', submitTest);
       document.getElementById('download-test-result-btn').addEventListener('click', downloadTestPerformance);
       document.getElementById('retry-test-btn').addEventListener('click', resetTestSession);
+      document.getElementById('test-exit-btn').addEventListener('click', resetTestSession);
+      document.getElementById('test-session-dialog').addEventListener('cancel', event => {
+        event.preventDefault();
+        resetTestSession();
+      });
       updateTestScopeOptions();
-      renderDemoLeaderboard();
-      initializeDemoStudentCounter();
-      window.setInterval(renderDemoLeaderboard, 10 * 60 * 1000);
     }
 
     // 4. Open Reader Modal with Watermarked Preview
