@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <!-- pdf-lib for Client-Side Real Watermarking & PDF Generation -->
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -121,6 +122,54 @@
       to {
         opacity: 0;
         transform: translate(-50%, -50%) scale(0.15);
+      }
+    }
+
+    #revisionSheet {
+      position: relative;
+      isolation: isolate;
+    }
+
+    #revisionSheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      background: url("../logo/favicon.png") repeat center / 180px;
+    }
+
+    #revisionSheet > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+
+      #revisionSheet,
+      #revisionSheet * {
+        visibility: visible !important;
+      }
+
+      #revisionSheet {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+      }
+
+      #revisionSheet .lesson-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
     }
 
@@ -430,6 +479,284 @@
 
       <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Solved Previous Year Questions (PYQs)</h3>
       <div id="preparation-pyq-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MASTER LAST-MINUTE REVISION SHEET ==================== -->
+  <section id="revision-sheet-offer" class="py-16 bg-white/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 rounded-3xl bg-gradient-to-br from-du-navy to-du-blue p-6 sm:p-8 text-white shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 rounded-full bg-amber-300/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-200">
+              <i class="fa-solid fa-bolt"></i> Limited-time deal
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-3">MASTER LAST-MINUTE REVISION SHEET</h2>
+            <p class="text-sm sm:text-base text-sky-100 mt-2">A rapid-revision guide covering all 11 BOM lessons for B.Com Programme Semester I.</p>
+            <p class="mt-4 flex flex-wrap items-baseline gap-2">
+              <span class="text-sm text-sky-200">Regular price</span>
+              <del class="text-lg text-sky-200">Rs. 49/-</del>
+              <span class="text-3xl font-black text-emerald-300">Rs. 0/-</span>
+              <span class="text-sm font-bold text-emerald-200">Free during this limited deal</span>
+            </p>
+          </div>
+          <div id="revision-sheet-controls" class="flex flex-col sm:flex-row flex-wrap gap-2">
+            <label class="sr-only" for="quickFilter">Filter revision sheet</label>
+            <input id="quickFilter" type="search" oninput="filterSheet()" placeholder="Filter topics (e.g. Fayol, BPR)"
+                   class="min-w-48 rounded-xl border border-white/20 bg-slate-900/30 px-3 py-2 text-sm text-white placeholder:text-sky-100 focus:outline-none focus:ring-2 focus:ring-amber-300">
+            <button type="button" onclick="printRevisionSheet()"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-300 px-4 py-2 text-sm font-extrabold text-slate-950 hover:bg-amber-200 transition">
+              <i class="fa-solid fa-print"></i> Print
+            </button>
+            <button id="downloadPdfBtn" type="button" onclick="downloadRevisionPDF()"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-300 px-4 py-2 text-sm font-extrabold text-slate-950 hover:bg-emerald-200 transition">
+              <i class="fa-solid fa-file-arrow-down"></i> Download PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded revision-sheet content -->
+      <div id="revision-sheet-embedded">
+        <!-- MAIN REVISION SHEET -->
+    <div id="revisionSheet" class="sheet-wrapper max-w-6xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-8">
+
+        <!-- HEADER BANNER -->
+        <div class="border-b-4 border-slate-900 pb-4 mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+            <div>
+                <span class="inline-block bg-blue-900 text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded mb-1.5">
+                    University of Delhi • B.Com. (Prog.) UGCF Sem-I • DSC-2412091101
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-black text-slate-900 serif-title">
+                    BUSINESS ORGANISATION & MANAGEMENT — MASTER LAST-MINUTE REVISION SHEET
+                </h1>
+            </div>
+            <div class="text-xs sm:text-right text-slate-600 bg-amber-50 border border-amber-300 px-3 py-2 rounded-xl">
+                <strong class="text-amber-950">Exam Blueprint:</strong> 5 Qs × 18 Marks = <strong>90 Marks</strong><br>
+                Each Q = <strong>9M + 9M</strong> | Target: 2.5–3 pages per 9M answer
+            </div>
+        </div>
+
+        <!-- SUPER-FAST THINKERS & PIONEERS DIRECTORY -->
+        <div class="lesson-card bg-slate-900 text-white rounded-xl p-4 mb-6">
+            <h2 class="text-xs font-extrabold uppercase tracking-widest text-amber-400 mb-2.5">
+                🏆 1-Minute Thinkers, Theories & Laws Cheat-Strip (Quote These to Score 15+ Extra Marks!)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-amber-300">F.W. Taylor:</strong> Scientific Mgmt, 4 Principles, Time Study, Functional Foremanship</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-amber-300">Henri Fayol:</strong> Administrative Theory, 5 Functions, 14 Principles (DAD U C USSR O I SEE)</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-amber-300">Elton Mayo:</strong> Hawthorne Experiments, Human Relations Approach</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-amber-300">Luther Gulick:</strong> POSDCORB (7 Functions of Management)</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-emerald-300">Joseph Schumpeter:</strong> Innovation & "Creative Destruction" in Entrepreneurship</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-emerald-300">Clarence Danhof:</strong> 4 Entrepreneur Types (Innovative, Imitative, Fabian, Drone)</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-emerald-300">Gifford Pinchot:</strong> Coined "Intrapreneur" | <strong>McClelland:</strong> Need for Achievement (n-Ach)</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-emerald-300">Peter Drucker:</strong> MBO (1954), Knowledge Worker, Opportunity-Seeking Entrepreneur</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-sky-300">Abraham Maslow:</strong> 5-Level Need Hierarchy (Physiological ➔ Self-Actualization)</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-sky-300">Frederick Herzberg:</strong> Two-Factor Theory (Hygiene vs. Motivators)</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-sky-300">McGregor & Ouchi:</strong> Theory X & Y (McGregor) | Theory Z Japanese Mgmt (Ouchi)</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-sky-300">Blake & Mouton:</strong> Managerial Grid (9,9 Team Mgmt = Ideal Style)</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-pink-300">Hammer & Champy:</strong> BPR (Radical Redesign) | <strong>Deming/Juran:</strong> TQM</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-pink-300">Peter Senge:</strong> Learning Organization (5 Disciplines; 5th = Systems Thinking)</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-pink-300">C.K. Prahalad:</strong> Fortune at the Bottom of the Pyramid (BoP)</div>
+                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700"><strong class="text-pink-300">Companies Act 2013:</strong> Sec. 135 CSR (2% Net Profit) | Sec. 177 Vigil/Whistleblowing</div>
+            </div>
+        </div>
+
+        <!-- UNIT-WISE & LESSON-WISE RAPID REVISION CARDS -->
+        <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- LESSON 1 -->
+            <div class="lesson-card border-2 border-blue-900/20 bg-blue-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-blue-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-blue-900 bg-blue-100 px-2 py-0.5 rounded">Unit I • Lesson 1</span>
+                    <span class="text-xs font-bold text-slate-500">High Weightage</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">1. Management: An Overview</h3>
+                <ul class="text-xs space-y-1.5 text-slate-800 leading-relaxed">
+                    <li><strong>Core Essence:</strong> Getting things done <em>efficiently</em> (min cost) & <em>effectively</em> (on time) by integrating <strong>5 M's</strong> (Men, Money, Machine, Materials, Minute).</li>
+                    <li><strong>Nature:</strong> Both <strong>Science</strong> (systematic principles) & <strong>Art</strong> (personalized skill); Social & Continuous Process; Pervasive across Top, Middle & Lower levels.</li>
+                    <li><strong>Coordination ("Binding Force"):</strong> Synchronizes all functions & departments. <em>Importance:</em> Growth in size, functional differentiation, specialization. <em>Limitations:</em> Dynamic environment, ego clashes, poor communication.</li>
+                    <li><strong>Fayol's 14 Principles Mnemonic (DAD U C USSR O I SEE):</strong> Division of work, Authority-Responsibility, Discipline, Unity of Command (1 boss), Unity of Direction (1 plan), Subordination of individual interest, Remuneration, Centralization, Scalar Chain (Gang Plank), Order, Equity, Stability of tenure, Initiative, Esprit de Corps (Union is strength).</li>
+                    <li><strong>Saint Kabir's Model:</strong> Action-oriented (<em>Kaal kare so aaj kar</em>), Humble speech (<em>Aisee vani boliye</em>), Self-analysis (<em>Bura jo dekhan</em>), Stress control (<em>Chinta aisee dakini</em>), Stakeholder welfare (<em>Mange sabki khair</em>).</li>
+                </ul>
+            </div>
+
+            <!-- LESSON 2 -->
+            <div class="lesson-card border-2 border-blue-900/20 bg-blue-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-blue-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-blue-900 bg-blue-100 px-2 py-0.5 rounded">Unit I • Lesson 2</span>
+                    <span class="text-xs font-bold text-slate-500">High Weightage</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">2. Organisations & Business Formats</h3>
+                <ul class="text-xs space-y-1.5 text-slate-800 leading-relaxed">
+                    <li><strong>Brick & Mortar vs. Brick & Click:</strong> Physical store (touch-and-feel, instant delivery, high rent, local reach) vs. Hybrid physical + online presence.</li>
+                    <li><strong>Choosing Form of Organisation (8 Factors):</strong> Nature of business, Scale & capital needed, Control desired, Liability/risk, Continuity, Legal compliance, Flexibility, Tax burden.</li>
+                    <li><strong>Formal vs. Informal Organisation:</strong> Formal = deliberately created by rules, scalar chain, official authority. Informal = spontaneous social groups, grapevine communication, satisfies social needs. <em>Handling informal groups:</em> Accept them, win over informal leaders, align norms with firm goals.</li>
+                    <li><strong>5 Structures:</strong> (1) <em>Line</em> (direct vertical command); (2) <em>Line & Staff</em> (line authority + specialist advisors); (3) <em>Functional</em> (grouped by function—violates Unity of Command); (4) <em>Divisional</em> (grouped by Product/Region—high cost due to duplication, clear profit accountability); (5) <em>Matrix</em> (Functional + Project grid—dual command).</li>
+                </ul>
+            </div>
+
+            <!-- LESSON 3 -->
+            <div class="lesson-card border-2 border-emerald-900/20 bg-emerald-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-emerald-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded">Unit II • Lesson 3</span>
+                    <span class="text-xs font-bold text-slate-500">PYQ Favourite</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">3. Business Environment</h3>
+                <ul class="text-xs space-y-1.5 text-slate-800 leading-relaxed">
+                    <li><strong>Features:</strong> Totality of external forces, Specific & General, Inter-related, Dynamic, Uncertain, Complex, Relative (varies by country).</li>
+                    <li><strong>Layers:</strong> <em>Internal</em> (Values, Mission, Structure, HR—controllable) | <em>Micro/Task</em> (Customers, Suppliers, Competitors, Intermediaries, Publics—direct impact) | <em>Macro</em> (<strong>PESTLE:</strong> Political, Economic, Social, Technological, Legal, Ecological).</li>
+                    <li><strong>Social & Political Impact:</strong> <em>Social:</em> Health trends boost organic food; festivals spike retail. <em>Political:</em> Stable governance & Make in India/PLI schemes attract FDI.</li>
+                    <li><strong>SWOT Analysis:</strong> Internal <strong>S</strong>trengths & <strong>W</strong>eaknesses + External <strong>O</strong>pportunities & <strong>T</strong>hreats.</li>
+                    <li><strong>Stakeholder Obligations:</strong> Shareholders (fair dividend), Employees (fair wage, safety), Consumers (quality, honest ads), Govt (timely tax, compliance), Society (green norms, CSR).</li>
+                </ul>
+            </div>
+
+            <!-- LESSON 4 -->
+            <div class="lesson-card border-2 border-emerald-900/20 bg-emerald-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-emerald-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded">Unit II • Lesson 4</span>
+                    <span class="text-xs font-bold text-slate-500">PYQ Favourite</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">4. Entrepreneurship & MSME Sector</h3>
+                <ul class="text-xs space-y-1.5 text-slate-800 leading-relaxed">
+                    <li><strong>Entrepreneur vs. Intrapreneur vs. Manager:</strong> Entrepreneur = independent owner & risk-bearer; Intrapreneur = employee innovating inside firm (no financial risk); Manager = salaried executive running routine operations.</li>
+                    <li><strong>Clarence Danhof's 4 Types:</strong> Innovative (pioneers), Imitative (copy & adapt), Fabian (cautious, adopt only to avoid loss), Drone (rigid, refuse change even at a loss).</li>
+                    <li><strong>Opportunity Identification:</strong> Spotting unmet pain points, demographic shifts, tech breakthroughs, import gaps. Ensures first-mover edge & lower failure risk.</li>
+                    <li><strong>MSME Problems & Govt Remedies:</strong> <em>Problems:</em> Credit crunch, outdated tech, raw material cost, weak marketing, delayed buyer payments. <em>Govt Steps:</em> <strong>PM MUDRA</strong> (loans up to ₹10L: Shishu/Kishore/Tarun), <strong>CGTMSE</strong> (credit guarantee), <strong>25% Public Procurement</strong> mandate, <strong>TReDS / MSME Samadhaan</strong>, <strong>Make in India</strong> (4 pillars: New Processes, Infrastructure, Sectors, Mindset) & <strong>Startup India</strong>.</li>
+                </ul>
+            </div>
+
+            <!-- LESSON 5 -->
+            <div class="lesson-card border-2 border-indigo-900/20 bg-indigo-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-indigo-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-indigo-900 bg-indigo-100 px-2 py-0.5 rounded">Unit III • Lesson 5</span>
+                    <span class="text-xs font-bold text-slate-500">Core Function</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">5. Planning & Decision Making</h3>
+                <ul class="text-xs space-y-1.5 text-slate-800 leading-relaxed">
+                    <li><strong>7-Step Planning Process:</strong> (1) Setting Objectives ➔ (2) Developing Premises (assumptions) ➔ (3) Identifying Alternatives ➔ (4) Evaluating Alternatives ➔ (5) Selecting Best Plan ➔ (6) Implementation ➔ (7) Follow-up.</li>
+                    <li><strong>Strategic Planning Formulation Steps:</strong> Vision/Mission ➔ External Scan (PESTLE) ➔ Internal Appraisal (SWOT) ➔ Strategic Alternatives (Growth/Stability/Retrenchment) ➔ Selection ➔ Resource Allocation & Control.</li>
+                    <li><strong>Standing vs. Single-Use Plans:</strong> <em>Standing (repeated):</em> Policy (general guide), Procedure (chronological steps), Method (1 step), Rule (strict, zero discretion, penalty). <em>Single-Use (one-time):</em> Programme (comprehensive project plan), Budget (numerical plan).</li>
+                    <li><strong>MBO (Peter Drucker):</strong> Joint goal setting between superior & subordinate based on Key Result Areas (KRAs).</li>
+                    <li><strong>Qualitative Decision-Making Techniques:</strong> <em>Brainstorming</em> (deferred criticism), <em>Delphi Technique</em> (anonymous expert rounds), <em>Nominal Group Technique</em> (silent writing + rank voting), <em>Devil's Advocacy</em>.</li>
+                </ul>
+            </div>
+
+            <!-- LESSON 6 -->
+            <div class="lesson-card border-2 border-indigo-900/20 bg-indigo-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-indigo-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-indigo-900 bg-indigo-100 px-2 py-0.5 rounded">Unit III • Lesson 6</span>
+                    <span class="text-xs font-bold text-slate-500">Core Function</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">6. Organizing, Delegation & Decentralization</h3>
+                <ul class="text-xs space-y-1.5 text-slate-800 leading-relaxed">
+                    <li><strong>4-Step Organizing Process:</strong> (1) Identification & Division of Work ➔ (2) Departmentalization (Function/Product/Territory/Customer) ➔ (3) Assignment of Duties ➔ (4) Establishing Reporting Relationships.</li>
+                    <li><strong>Span of Management:</strong> Number of subordinates directly supervised. <em>Narrow Span</em> = Tall Structure (close control, high cost). <em>Wide Span</em> = Flat Structure (fast communication, high autonomy).</li>
+                    <li><strong>3 Elements of Delegation:</strong> (1) <em>Authority</em> (right to command — flows <strong>Downward</strong>); (2) <em>Responsibility</em> (obligation — flows <strong>Upward</strong>); (3) <em>Accountability</em> (final answerability — flows <strong>Upward</strong>, <strong>CANNOT be delegated</strong>).</li>
+                    <li><strong>Delegation vs. Decentralization:</strong> Delegation is compulsory, interpersonal (2 people), a process, with less freedom. Decentralization is an optional top-level policy, organization-wide, an end-result, giving wide autonomy.</li>
+                </ul>
+            </div>
+
+            <!-- LESSON 7 -->
+            <div class="lesson-card border-2 border-purple-900/20 bg-purple-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-purple-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-purple-900 bg-purple-100 px-2 py-0.5 rounded">Unit IV • Lesson 7</span>
+                    <span class="text-xs font-bold text-slate-500">Guaranteed Q4</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">7. Motivation</h3>
+                <ul class="text-xs space-y-1.5 text-slate-800 leading-relaxed">
+                    <li><strong>Equation & Cycle:</strong> <em>Performance = Ability × Motivation</em>. Cycle: Unsatisfied Need ➔ Tension ➔ Drive ➔ Search Behavior ➔ Satisfied Need ➔ Tension Reduction.</li>
+                    <li><strong>Maslow's 5-Level Hierarchy (Bottom to Top):</strong> (1) Physiological (food/pay) ➔ (2) Safety/Security (job permanence, PF) ➔ (3) Social/Belongingness ➔ (4) Esteem/Status ➔ (5) Self-Actualization. <em>Critique:</em> Hierarchy isn't rigidly sequential; multiple needs act together.</li>
+                    <li><strong>Herzberg's Two-Factor Theory:</strong> <em>Hygiene Factors</em> (Salary, Policy, Working Conditions, Supervision—absence causes dissatisfaction; presence only prevents dissatisfaction). <em>Motivators</em> (Achievement, Recognition, Challenging Work, Growth—presence creates true satisfaction).</li>
+                    <li><strong>Theory X vs. Y vs. Z:</strong> <em>Theory X</em> (workers dislike work, autocratic control); <em>Theory Y</em> (work is natural, self-directed, participative); <em>Ouchi's Theory Z</em> (Japanese long-term employment, consensual decisions, holistic care).</li>
+                    <li><strong>Incentives:</strong> <em>Financial</em> (Bonus, Profit-sharing, ESOPs, PF) vs. <em>Non-Financial</em> (Status, Recognition, Job Enrichment, Participation).</li>
+                </ul>
+            </div>
+
+            <!-- LESSON 8 -->
+            <div class="lesson-card border-2 border-purple-900/20 bg-purple-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-purple-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-purple-900 bg-purple-100 px-2 py-0.5 rounded">Unit IV • Lesson 8</span>
+                    <span class="text-xs font-bold text-slate-500">Guaranteed Q4</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">8. Leadership, Communication & Control</h3>
+                <ul class="text-xs space-y-1.5 text-slate-800 leading-relaxed">
+                    <li><strong>Leadership Styles & Theories:</strong> <em>Kurt Lewin:</em> Autocratic, Democratic, Laissez-Faire. <em>Blake & Mouton Grid:</em> (1,1) Impoverished, (1,9) Country Club, (9,1) Task, (5,5) Middle, <strong>(9,9) Team Mgmt (Ideal)</strong>.</li>
+                    <li><strong>Transformational vs. Transactional Leadership:</strong> Transformational inspires vision, intrinsic values & innovation; Transactional relies on routine supervision, contingent rewards & penalties.</li>
+                    <li><strong>Communication Process & Barriers:</strong> Sender ➔ Message ➔ Encoding ➔ Channel ➔ Decoding ➔ Receiver ➔ <strong>Feedback</strong> (distorted by <em>Noise</em>). Channels: Downward, Upward, Horizontal, Diagonal & <em>Grapevine</em> (informal). Barriers: Semantic, Psychological, Organizational, Personal.</li>
+                    <li><strong>Controlling ("Siamese Twins" with Planning):</strong> (1) Set Standards ➔ (2) Measure Actual ➔ (3) Compare ➔ (4) Analyze Deviations (<strong>CPC</strong> & <strong>MBE:</strong> report only major deviations) ➔ (5) Corrective Action. <em>Budgetary Control:</em> Compares actuals against quantitative budgets to curb waste.</li>
+                </ul>
+            </div>
+
+            <!-- LESSON 9 -->
+            <div class="lesson-card border-2 border-amber-900/20 bg-amber-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-amber-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-amber-900 bg-amber-100 px-2 py-0.5 rounded">Unit V • Lesson 9</span>
+                    <span class="text-xs font-bold text-slate-500">Guaranteed Q5</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">9. Indian Ethos in Management</h3>
+                <ul class="text-xs space-y-1.5 text-slate-800 leading-relaxed">
+                    <li><strong>Core Motto & Pillars:</strong> <em>"Atmano Mokshartham Jagat Hitaya Cha"</em>; <em>"Vasudhaiva Kutumbakam"</em>; Each soul is divine; Work is Worship; Self-management before managing others.</li>
+                    <li><strong>Bhagavad Gita Management Lessons:</strong> (1) <em>Nishkama Karma</em> (selfless duty without outcome anxiety); (2) <em>Yogah Karmasu Kaushalam</em> (perfection in work); (3) <em>Sthitaprajna</em> (calmness in profit & loss); (4) <em>Swadharma</em> (role clarity); (5) <em>Loksangraha</em> (societal good); (6) <em>Triguna</em> (Sattva = purity/wisdom, Rajas = passion, Tamas = inertia).</li>
+                    <li><strong>Indian vs. Western Management:</strong> Indian = holistic, intrinsic duty, cooperation, wisdom/intuition; Western = materialistic, extrinsic incentives, competition, pure data logic.</li>
+                    <li><strong>CSR & Stress Mgmt:</strong> <strong>Sec. 135, Companies Act 2013</strong> mandates ≥<strong>2%</strong> of avg net profit (3 yrs) for firms with Net Worth ≥₹500Cr / Turnover ≥₹1000Cr / Net Profit ≥₹5Cr. <em>Yoga (Asana, Pranayama, Dhyana)</em> reduces burnout.</li>
+                </ul>
+            </div>
+
+            <!-- LESSON 10 -->
+            <div class="lesson-card border-2 border-amber-900/20 bg-amber-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-amber-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-amber-900 bg-amber-100 px-2 py-0.5 rounded">Unit V • Lesson 10</span>
+                    <span class="text-xs font-bold text-slate-500">Short Notes (9M)</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">10. Recent Developments in Management</h3>
+                <ul class="text-xs space-y-1.5 text-slate-800 leading-relaxed">
+                    <li><strong>Workforce Diversity & Inclusion:</strong> Managing differences in gender, age, region, caste & ability while fostering an inclusive culture. Boosts creativity & market reach.</li>
+                    <li><strong>Work-Life Balance:</strong> Harmonizing career & personal life via WFH, Hybrid work, Flexi-time, and wellness programs.</li>
+                    <li><strong>Quality & Process Tools:</strong> <em>BPR</em> (Hammer & Champy — radical "clean-slate" redesign); <em>TQM</em> (Deming/Juran — organization-wide continuous quality); <em>Kaizen</em> (small daily improvements); <em>Six Sigma</em> (≤3.4 defects per million via DMAIC); <em>Lean/JIT</em> (eliminating waste).</li>
+                    <li><strong>Learning Organization (Peter Senge):</strong> 5 Disciplines — Personal Mastery, Mental Models, Shared Vision, Team Learning, and <strong>Systems Thinking</strong> (5th Discipline).</li>
+                    <li><strong>Green Mgmt & Subaltern Models:</strong> Triple Bottom Line (<em>People, Planet, Profit</em>); Grassroots Indian models like <em>Mumbai Dabbawalas</em> (Six Sigma supply chain), <em>Amul</em>, and <em>Frugal Innovation (Jugaad)</em>.</li>
+                </ul>
+            </div>
+
+            <!-- LESSON 11 (FULL WIDTH ON DESKTOP) -->
+            <div class="lesson-card md:col-span-2 border-2 border-rose-900/20 bg-rose-50/30 rounded-xl p-4">
+                <div class="flex items-center justify-between border-b border-rose-200 pb-1.5 mb-2">
+                    <span class="text-xs font-extrabold uppercase text-rose-900 bg-rose-100 px-2 py-0.5 rounded">Unit V • Lesson 11</span>
+                    <span class="text-xs font-bold text-slate-500">High-Frequency Short Notes & Q1(OR)</span>
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">11. Emerging Concepts in Business & Management</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-800 leading-relaxed">
+                    <ul class="space-y-1.5">
+                        <li><strong>Outsourcing (BPO vs. KPO):</strong> Contracting non-core work to focus on core competencies. <em>BPO</em> = routine volume tasks (customer care, payroll; cost savings). <em>KPO</em> = high-end analytical/research tasks (R&D, LPO; domain experts like CA/MBA/Lawyers). Risks: Data leaks & loss of control.</li>
+                        <li><strong>Franchising in India:</strong> Franchisor licenses brand & format to Franchisee for fee + royalty (Domino's, Lenskart). Booming in India due to rising Tier-2/3 middle-class income, lower startup risk, asset-light scaling, and youth urbanization.</li>
+                    </ul>
+                    <ul class="space-y-1.5">
+                        <li><strong>E-Commerce Models:</strong> <strong>B2B</strong> (IndiaMART), <strong>B2C</strong> (Amazon), <strong>C2C</strong> (OLX), <strong>D2C</strong> (boAt, Mamaearth — direct without middlemen).</li>
+                        <li><strong>Corporate Governance & Whistleblowing:</strong> Built on <strong>4 Pillars:</strong> <em>Accountability, Transparency, Fairness, Responsibility</em> (SEBI LODR & Companies Act 2013). Protected fraud reporting via Vigil Mechanism (Sec. 177).</li>
+                        <li><strong>Agile, Gig & BoP:</strong> <em>Agile</em> = iterative "Sprints"; <em>Design Thinking</em> = Empathize ➔ Define ➔ Ideate ➔ Prototype ➔ Test; <em>Gig Economy</em> = freelance/platform work (Zomato/Uber); <em>Bottom of Pyramid (C.K. Prahalad)</em> = affordable innovations (₹1 sachets) for 4B+ low-income consumers.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- EXAM HALL EXECUTION STRATEGY FOOTER -->
+        <div class="lesson-card mt-6 bg-slate-100 border-2 border-slate-300 rounded-xl p-4 text-xs text-slate-800">
+            <div class="font-extrabold text-slate-900 uppercase tracking-wide mb-1">
+                ✍️ 30-Second DU Exam Hall Execution Formula (For Every 9-Mark Answer):
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                <div class="bg-white p-2 rounded border border-slate-200"><strong>1. Intro (2 Marks):</strong> Define term + quote 1 thinker or statutory section (4–5 lines).</div>
+                <div class="bg-white p-2 rounded border border-slate-200"><strong>2. Diagram/Table (1.5 Marks):</strong> Draw a quick flowchart, pyramid, or comparison table.</div>
+                <div class="bg-white p-2 rounded border border-slate-200"><strong>3. Core Body (4.5 Marks):</strong> 5–6 underlined side-headings with 1 Indian corporate example.</div>
+                <div class="bg-white p-2 rounded border border-slate-200"><strong>4. Conclusion (1 Mark):</strong> 2-line balanced summary tying back to the prompt.</div>
+            </div>
+        </div>
+
+    </div>
+      </div>
     </div>
   </section>
 
@@ -1034,9 +1361,17 @@
         pages: 6,
         title: 'Leadership, Communication & Control',
         topics: ['Leadership', 'Communication', 'Control'],
-        summary: 'Original course PDF covering leadership, communication, and control.',
-        examQuestions: [],
-        quickCheck: []
+        summary: 'Rapid review of leadership styles, communication channels and barriers, and the five-step control process, including the link between planning and control.',
+        examQuestions: [
+          'Explain the major leadership styles and Blake and Mouton’s Managerial Grid. (15 Marks)',
+          'Describe the communication process, channels, and common barriers. (15 Marks)',
+          'Explain the steps in the controlling process and its relationship with planning. (10 Marks)'
+        ],
+        quickCheck: [
+          'Kurt Lewin’s leadership styles: Autocratic, Democratic, and Laissez-Faire',
+          'Blake and Mouton’s ideal style: Team Management (9,9)',
+          'Control sequence: Set standards, measure, compare, analyze, and take corrective action'
+        ]
       },
       {
         id: 'lesson-9',
@@ -1045,9 +1380,17 @@
         pages: 5,
         title: 'Indian Ethos in Management',
         topics: ['Indian Ethos', 'Values in Management', 'Management Principles'],
-        summary: 'Original course PDF covering Indian ethos and its application to management.',
-        examQuestions: [],
-        quickCheck: []
+        summary: 'Review of Indian ethos in management, lessons from the Bhagavad Gita, Indian and Western management approaches, CSR, and stress management.',
+        examQuestions: [
+          'Explain the major management lessons from the Bhagavad Gita. (15 Marks)',
+          'Discuss the core principles of Indian ethos in management. (10 Marks)',
+          'Explain the CSR provisions of Section 135 of the Companies Act, 2013. (10 Marks)'
+        ],
+        quickCheck: [
+          'Vasudhaiva Kutumbakam means: The world is one family',
+          'The Bhagavad Gita’s Nishkama Karma teaches duty without attachment to outcomes',
+          'The three Gunas are Sattva, Rajas, and Tamas'
+        ]
       }
     ];
 
@@ -1757,6 +2100,7 @@
           </ul>
         </div>
 
+        ${note.examQuestions.length ? `
         <div>
           <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mb-2.5 flex items-center gap-2">
             <i class="fa-solid fa-star text-amber-500"></i> ${note.course ? 'Course Review Question' : 'High-Frequency DU Exam Questions'}
@@ -1769,7 +2113,9 @@
             `).join('')}
           </div>
         </div>
+        ` : ''}
 
+        ${note.quickCheck.length ? `
         <div>
           <h4 class="font-display font-bold text-base text-slate-900 dark:text-white mb-2.5 flex items-center gap-2">
             <i class="fa-solid fa-bolt text-du-blue"></i> Quick Exam Self-Check (1-Mark Viva / MCQs)
@@ -1782,6 +2128,7 @@
             `).join('')}
           </div>
         </div>
+        ` : ''}
       `;
 
       const modal = document.getElementById('reader-modal');
@@ -2342,6 +2689,54 @@
       initializeDemoVisitCounters();
       initializeCursorTrail();
     });
+  </script>
+  <script>
+    function filterSheet() {
+      const query = document.getElementById('quickFilter').value.toLowerCase().trim();
+      document.querySelectorAll('#cardsContainer .lesson-card').forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(query) ? '' : 'none';
+      });
+    }
+
+    function printRevisionSheet() {
+      window.print();
+    }
+
+    async function downloadRevisionPDF() {
+      const button = document.getElementById('downloadPdfBtn');
+      const sheet = document.getElementById('revisionSheet');
+      const filterInput = document.getElementById('quickFilter');
+      const previousFilter = filterInput.value;
+      const originalButtonContent = button.innerHTML;
+
+      filterInput.value = '';
+      filterSheet();
+      button.disabled = true;
+      button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating PDF…';
+
+      try {
+        if (typeof html2pdf === 'undefined') {
+          throw new Error('The PDF export library did not load.');
+        }
+
+        await html2pdf().set({
+          margin: [8, 8, 8, 8],
+          filename: 'FreeDU_MASTER_LAST_MINUTE_REVISION_SHEET.pdf',
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'], avoid: '.lesson-card' }
+        }).from(sheet).save();
+      } catch (error) {
+        console.error('Revision sheet PDF export failed:', error);
+        showToast('PDF download failed. Please use Print and choose Save as PDF.', 'error');
+      } finally {
+        filterInput.value = previousFilter;
+        filterSheet();
+        button.disabled = false;
+        button.innerHTML = originalButtonContent;
+      }
+    }
   </script>
 </body>
 </html>
