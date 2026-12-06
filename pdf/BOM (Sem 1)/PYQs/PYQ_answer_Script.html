@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOM Complete Unit-Wise Notes (Units I–V | Strictly Separated Parts)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .serif-title {
+            font-family: 'Merriweather', serif;
+        }
+        .unit-section {
+            scroll-margin-top: 84px;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+            .main-container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+            .topic-card { break-inside: avoid; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="pb-16">
+
+    <!-- STICKY TOP NAVIGATION BAR -->
+    <nav class="no-print sticky top-0 z-50 bg-slate-900 text-white shadow-lg border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">📘</span>
+                <div>
+                    <div class="font-extrabold text-sm sm:text-base tracking-tight">BOM Complete Unit-Wise Exam Notes</div>
+                    <div class="text-xs text-slate-300">Strictly Mapped to Units I–V & Two-Part Split (Paper: 2412091101)</div>
+                </div>
+            </div>
+
+            <!-- UNIT JUMP LINKS -->
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+                <a href="#unit-1" class="px-2.5 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 transition">Unit I</a>
+                <a href="#unit-2" class="px-2.5 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 transition">Unit II</a>
+                <a href="#unit-3" class="px-2.5 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 transition">Unit III</a>
+                <a href="#unit-4" class="px-2.5 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 transition">Unit IV</a>
+                <a href="#unit-5" class="px-2.5 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 transition">Unit V</a>
+                <a href="#priority-matrix" class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 hover:bg-amber-400 transition">Priority Matrix</a>
+                <button id="pdfExportBtn" onclick="exportFullPDF()" class="ml-1 px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 hover:bg-emerald-300 transition cursor-pointer">
+                    ⬇ Save PDF
+                </button>
+                <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-white text-slate-950 hover:bg-slate-200 transition cursor-pointer">
+                    🖨️ Print
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN DOCUMENT CONTAINER -->
+    <div id="notesDocument" class="main-container max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-10">
+
+        <!-- TITLE HEADER -->
+        <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 border-t-8 border-t-indigo-900">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <img src="../../../logo/favicon.png" alt="FreeDU logo" class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-xl border border-slate-200 bg-white p-1 object-contain">
+                    <div>
+                    <span class="inline-block bg-indigo-100 text-indigo-900 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                        University of Delhi • B.Com. (Prog.) UGCF Sem-I • DSC-2412091101
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-black text-slate-900 serif-title">
+                        Business Organisation & Management: Unit-Wise Full Notes
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Organized strictly by <strong>Unit I to Unit V</strong> — each clearly divided into <strong>Part A (Frequently Asked Exam Topics - 9M)</strong> and <strong>Part B (Other High-Yield Syllabus Topics)</strong> with zero topic mixing.
+                    </p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 shrink-0">
+                    <div class="font-bold text-slate-900 mb-1">Exam Structure (90 Marks):</div>
+                    <div>• 5 Units × 18 Marks each = <strong>90 Marks</strong></div>
+                    <div>• Full 9-Mark Model Answers + Diagrams</div>
+                    <div>• Each Unit & Part kept 100% separate</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- UNIT I: INTRODUCTION TO BUSINESS ORGANISATION & MANAGEMENT            -->
+        <!-- ===================================================================== -->
+        <section id="unit-1" class="unit-section bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <!-- Unit Banner -->
+            <div class="bg-gradient-to-r from-indigo-900 to-blue-800 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold serif-title">UNIT I: Introduction to Business Organisation & Management</h2>
+                <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">Lessons 1 & 2 | Weightage: 18 Marks</span>
+            </div>
+
+            <div class="p-6 space-y-8">
+                <!-- UNIT I — PART A -->
+                <div class="bg-purple-50/60 border-2 border-purple-200 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center gap-2 border-b-2 border-purple-300 pb-2 mb-6">
+                        <span class="bg-purple-800 text-white text-xs font-extrabold uppercase px-2.5 py-1 rounded">Unit I • Part A</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-purple-950">Frequently Asked Exam Topics — Full 9-Mark Answers + Diagrams</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- TOPIC 1: BRICK & MORTAR BUSINESS [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Business Formats • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">1. Brick & Mortar Business: Concept, Advantages & Disadvantages [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Intro (2M) + Diagram (1M) + Merits (2.5M) + Demerits (2.5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Introduction & Concept (2 Marks):</strong> A <strong>Brick and Mortar business</strong> refers to a traditional, physical street-side retail store, factory, warehouse, or office building where customers visit in person to inspect, select, pay for, and carry home goods or receive face-to-face services. The term originates from the literal construction materials (<em>bricks and mortar</em>) used to build physical commercial premises. Prominent Indian examples include <em>D-Mart physical supermarkets, local kirana stores, Raymond showrooms, and traditional bank branches</em>.</p>
+
+                                <!-- SVG DIAGRAM: BRICK & MORTAR OPERATING FLOW -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 1.1: Brick & Mortar Physical Transaction Flow</div>
+                                    <svg viewBox="0 0 760 110" class="w-full max-w-3xl mx-auto h-auto">
+                                        <defs>
+                                            <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+                                            </marker>
+                                        </defs>
+                                        <rect x="10" y="25" width="150" height="58" rx="10" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2"/>
+                                        <text x="85" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Physical Storefront</text>
+                                        <text x="85" y="66" text-anchor="middle" font-size="10" fill="#334155">(Rent, Display, Staff)</text>
+                                        <line x1="160" y1="54" x2="205" y2="54" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow1)"/>
+
+                                        <rect x="210" y="25" width="155" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                                        <text x="287" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">In-Person Visit</text>
+                                        <text x="287" y="66" text-anchor="middle" font-size="10" fill="#334155">(Touch, Feel &amp; Trial)</text>
+                                        <line x1="365" y1="54" x2="410" y2="54" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow1)"/>
+
+                                        <rect x="415" y="25" width="155" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                                        <text x="492" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">POS Billing</text>
+                                        <text x="492" y="66" text-anchor="middle" font-size="10" fill="#334155">(Cash / Card / UPI)</text>
+                                        <line x1="570" y1="54" x2="615" y2="54" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow1)"/>
+
+                                        <rect x="620" y="25" width="130" height="58" rx="10" fill="#f3e8ff" stroke="#6b21a8" stroke-width="2"/>
+                                        <text x="685" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#581c87">Instant Handover</text>
+                                        <text x="685" y="66" text-anchor="middle" font-size="10" fill="#334155">(Zero Shipping Wait)</text>
+                                    </svg>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-emerald-950 mb-2">2. Advantages of Brick & Mortar (2.5 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Sensory "Touch-and-Feel" Experience:</strong> Customers can physically examine fabric, freshness, size, and quality before buying, reducing return rates.</li>
+                                            <li><strong>High Trust & Personal Relationship:</strong> Face-to-face interaction with courteous sales staff builds long-term customer loyalty and tailored recommendations.</li>
+                                            <li><strong>Immediate Gratification (Zero Wait Time):</strong> Buyers receive the product immediately upon payment without waiting days for courier delivery.</li>
+                                            <li><strong>Lower Cybersecurity & Tech Vulnerability:</strong> Less exposed to website crashes, server hacking, or online payment gateway glitches.</li>
+                                            <li><strong>Easy On-Spot Grievance Resolution:</strong> Exchanges, warranty claims, and complaints are resolved instantly across the counter.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-rose-950 mb-2">3. Disadvantages of Brick & Mortar (2.5 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Heavy Fixed Overhead Costs:</strong> High recurring expenses on commercial rent, property tax, electricity, air-conditioning, and store staff salaries.</li>
+                                            <li><strong>Geographical Reach Limitation:</strong> Customer base is restricted to people living or commuting near the physical store location.</li>
+                                            <li><strong>Restricted Operating Hours:</strong> Bound by local shop-establishment timings (typically 10 AM–9 PM), unlike 24×7 online portals.</li>
+                                            <li><strong>Capital-Intensive & Slow Expansion:</strong> Opening each new branch requires massive upfront real estate and inventory investment.</li>
+                                            <li><strong>Limited Shelf & Inventory Space:</strong> Cannot display millions of product variants simultaneously like an e-commerce catalog.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> While Brick and Mortar businesses face high fixed costs and spatial limits, their unmatched personal trust and instant delivery keep them indispensable—leading modern retailers to adopt a hybrid <em>"Brick and Click"</em> omnichannel model.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 2: COORDINATION AS A BINDING FORCE [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Nature & Functions • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">2. "Coordination is a Binding Force": Importance & Limitations [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Intro (2M) + Diagram (1M) + Importance (3M) + Limitations (2M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Meaning & Why Coordination is Called a "Binding Force" (2 Marks):</strong> According to <strong>E.F.L. Brech</strong>, <em>"Coordination is balancing and keeping together the team by ensuring suitable allocation of tasks to the various members and seeing that the tasks are performed with harmony among the members themselves."</em> Coordination is called the <strong>"Binding Force / Essence of Management"</strong> because, like a thread binding flowers into a garland, it harmonizes all five managerial functions (Planning, Organising, Staffing, Directing, Controlling) and aligns conflicting departmental efforts toward common organizational goals.</p>
+
+                                <!-- SVG DIAGRAM: COORDINATION AS BINDING FORCE -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 1.2: Coordination Binding All Management Functions & Departments</div>
+                                    <svg viewBox="0 0 720 150" class="w-full max-w-2xl mx-auto h-auto">
+                                        <!-- Center Hub -->
+                                        <circle cx="360" cy="75" r="46" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2.5"/>
+                                        <text x="360" y="71" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">COORDINATION</text>
+                                        <text x="360" y="86" text-anchor="middle" font-size="9.5" fill="#e0e7ff">(Binding Force)</text>
+
+                                        <!-- Left Nodes (Functions) -->
+                                        <rect x="25" y="14" width="150" height="32" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                                        <text x="100" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Planning &amp; Organising</text>
+                                        <line x1="175" y1="30" x2="314" y2="62" stroke="#4f46e5" stroke-width="2"/>
+
+                                        <rect x="25" y="102" width="150" height="32" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                                        <text x="100" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Staffing, Directing &amp; Control</text>
+                                        <line x1="175" y1="118" x2="314" y2="88" stroke="#4f46e5" stroke-width="2"/>
+
+                                        <!-- Right Nodes (Departments) -->
+                                        <rect x="545" y="14" width="150" height="32" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                                        <text x="620" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Production &amp; Purchase</text>
+                                        <line x1="545" y1="30" x2="406" y2="62" stroke="#4f46e5" stroke-width="2"/>
+
+                                        <rect x="545" y="102" width="150" height="32" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                                        <text x="620" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Sales, Finance &amp; HR</text>
+                                        <line x1="545" y1="118" x2="406" y2="88" stroke="#4f46e5" stroke-width="2"/>
+                                    </svg>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-emerald-950 mb-2">2. Importance of Coordination (3 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Growth in Organizational Size:</strong> As firms expand and hire thousands of employees with diverse backgrounds, coordination integrates individual goals with enterprise goals.</li>
+                                            <li><strong>Functional Differentiation:</strong> Departments often pursue conflicting aims (e.g., Sales wants heavy discounts/credit; Finance wants strict cash control). Coordination bridges these silos.</li>
+                                            <li><strong>Specialization & Interdependence:</strong> Modern firms employ narrow specialists who often judge issues only from their own lens; coordination harmonizes their viewpoints.</li>
+                                            <li><strong>Optimum Utilization of Resources:</strong> Eliminates overlapping efforts, idle time, and bottlenecks across departments.</li>
+                                            <li><strong>Unity of Action & Higher Morale:</strong> Builds team spirit (<em>Esprit de Corps</em>) and reduces workplace friction.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-rose-950 mb-2">3. Limitations of Coordination (2 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Dynamic & Uncertain Environment:</strong> Sudden shifts in government policy, technology, or market demand can disrupt pre-planned coordination schedules.</li>
+                                            <li><strong>Ego Clashes & Departmental Silos:</strong> Departmental heads often prioritize personal power and unit prestige over organization-wide harmony.</li>
+                                            <li><strong>Communication Barriers & Distortion:</strong> In tall hierarchies, delayed or filtered upward/downward messages weaken synchronization.</li>
+                                            <li><strong>Lack of Administrative Skill:</strong> Poor leadership, unclear authority lines, and lack of mutual trust hinder effective coordination.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Coordination is not a separate function of management; rather, it is the invisible force embedded in every managerial function that transforms a group of individuals into a cohesive, high-performing enterprise.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 3: FRANCHISING [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Business Formats • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">3. Franchising: Definition & Reasons for Growing Popularity in India [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Definition (2M) + Diagram (1M) + 6 Reasons in India (5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Definition & Core Parties (2 Marks):</strong> <strong>Franchising</strong> is a contractual business arrangement in which an established brand owner (<strong>Franchisor</strong>) grants an independent local entrepreneur (<strong>Franchisee</strong>) the legal right to market its products/services and operate using its registered trademark, proprietary business format, and operating manuals in exchange for an initial lump-sum <em>Franchise Fee</em> plus ongoing <em>Royalty</em> (a percentage of gross sales). Leading Indian examples include <em>Domino's Pizza (Jubilant FoodWorks), McDonald's, Lakmé Salon, Lenskart, and Kidzee</em>.</p>
+
+                                <!-- SVG DIAGRAM: FRANCHISING MODEL -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 1.3: Two-Way Contractual Relationship in Franchising</div>
+                                    <svg viewBox="0 0 700 120" class="w-full max-w-2xl mx-auto h-auto">
+                                        <rect x="20" y="25" width="180" height="70" rx="12" fill="#1e3a8a"/>
+                                        <text x="110" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">FRANCHISOR</text>
+                                        <text x="110" y="74" text-anchor="middle" font-size="10" fill="#bfdbfe">(Parent Brand Owner)</text>
+
+                                        <!-- Top Arrow -->
+                                        <line x1="205" y1="42" x2="490" y2="42" stroke="#15803d" stroke-width="2" marker-end="url(#arrow1)"/>
+                                        <text x="347" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">Trademark, Business Blueprint, Training &amp; Supply Chain ➔</text>
+
+                                        <!-- Bottom Arrow -->
+                                        <line x1="495" y1="78" x2="210" y2="78" stroke="#b45309" stroke-width="2" marker-end="url(#arrow1)"/>
+                                        <text x="347" y="96" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">⬅ Initial Franchise Fee + Ongoing Sales Royalty + Local Capital</text>
+
+                                        <rect x="500" y="25" width="180" height="70" rx="12" fill="#0f766e"/>
+                                        <text x="590" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">FRANCHISEE</text>
+                                        <text x="590" y="74" text-anchor="middle" font-size="10" fill="#ccfbf1">(Local Outlet Operator)</text>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-bold text-indigo-950 mb-2">2. Six Key Reasons for Growing Popularity of Franchising in India (5 Marks)</h5>
+                                    <ol class="list-decimal pl-5 space-y-1.5 text-xs">
+                                        <li><strong>Booming Tier-2 & Tier-3 Consumer Markets:</strong> Rising disposable incomes and brand consciousness in smaller Indian cities (Jaipur, Indore, Lucknow, Patna) have created huge demand for branded retail, QSRs, and wellness outlets.</li>
+                                        <li><strong>Lower Failure Risk for First-Generation Entrepreneurs:</strong> Over 70% of independent startups fail early, whereas franchisees start with a tested business model, ready customer loyalty, and standardized SOPs.</li>
+                                        <li><strong>Asset-Light Rapid Expansion for Brands:</strong> Domestic and global franchisors expand nationwide rapidly using franchisees' capital and local real estate without straining their own balance sheet.</li>
+                                        <li><strong>Demographic Dividend & Urbanization:</strong> India's young population (median age ~28 years) and busy nuclear families drive surging demand for Quick Service Restaurants (QSRs), fitness gyms, preschools, and coaching centers.</li>
+                                        <li><strong>Comprehensive Training & Marketing Support:</strong> Franchisors provide staff training, centralized national advertising, bulk raw-material procurement, and POS software, bridging the skill gap for new entrepreneurs.</li>
+                                        <li><strong>Easier Bank Financing & Government Support:</strong> Banks readily sanction MSME/MUDRA loans to franchisees backed by reputed, profitable parent brands.</li>
+                                    </ol>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>3. Conclusion (1 Mark):</strong> Franchising acts as a win-win growth engine in India—combining the brand power and systems of large corporations with the local capital and entrepreneurial drive of small business owners.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 4: CHOICE OF OWNERSHIP FORM [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Ownership Forms • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">4. Choice of Ownership Form: Key Considerations [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Intro (1.5M) + Diagram (1M) + 8 Selection Factors (5.5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Introduction (1.5 Marks):</strong> Selecting an appropriate legal form of business ownership—among <em>Sole Proprietorship, Partnership, Hindu Undivided Family (HUF), Limited Liability Partnership (LLP), Cooperative Society, and Joint Stock Company (Private/Public)</em>—is a foundational strategic decision because it determines capital-raising capacity, owner liability, tax incidence, and operational autonomy.</p>
+
+                                <!-- SVG FLOWCHART: OWNERSHIP DECISION TREE -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 1.4: Ownership Selection Decision Matrix</div>
+                                    <svg viewBox="0 0 740 115" class="w-full max-w-3xl mx-auto h-auto">
+                                        <rect x="10" y="15" width="165" height="82" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+                                        <text x="92" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">Sole Proprietorship</text>
+                                        <text x="92" y="55" text-anchor="middle" font-size="9.5" fill="#334155">Small Capital + 100% Control</text>
+                                        <text x="92" y="70" text-anchor="middle" font-size="9.5" fill="#334155">+ Quick Decisions</text>
+                                        <text x="92" y="85" text-anchor="middle" font-size="9" font-weight="bold" fill="#b91c1c">(Unlimited Liability)</text>
+
+                                        <rect x="195" y="15" width="165" height="82" rx="10" fill="#e0e7ff" stroke="#1d4ed8" stroke-width="1.8"/>
+                                        <text x="277" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">Partnership / LLP</text>
+                                        <text x="277" y="55" text-anchor="middle" font-size="9.5" fill="#334155">Medium Capital + Pooled Skills</text>
+                                        <text x="277" y="70" text-anchor="middle" font-size="9.5" fill="#334155">+ Professional Firms</text>
+                                        <text x="277" y="85" text-anchor="middle" font-size="9" font-weight="bold" fill="#15803d">(LLP = Limited Liability)</text>
+
+                                        <rect x="380" y="15" width="165" height="82" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                                        <text x="462" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">Joint Stock Company</text>
+                                        <text x="462" y="55" text-anchor="middle" font-size="9.5" fill="#334155">Huge Capital + High Risk</text>
+                                        <text x="462" y="70" text-anchor="middle" font-size="9.5" fill="#334155">+ Perpetual Succession</text>
+                                        <text x="462" y="85" text-anchor="middle" font-size="9" font-weight="bold" fill="#15803d">(Limited Liability)</text>
+
+                                        <rect x="565" y="15" width="165" height="82" rx="10" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.8"/>
+                                        <text x="647" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#581c87">Cooperative Society</text>
+                                        <text x="647" y="55" text-anchor="middle" font-size="9.5" fill="#334155">Member Welfare &amp; Service</text>
+                                        <text x="647" y="70" text-anchor="middle" font-size="9.5" fill="#334155">+ Democratic (1 Man 1 Vote)</text>
+                                        <text x="647" y="85" text-anchor="middle" font-size="9" font-weight="bold" fill="#581c87">(e.g., Amul, IFFCO)</text>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-bold text-indigo-950 mb-2">2. Eight Key Considerations While Selecting an Ownership Form (5.5 Marks)</h5>
+                                    <ol class="list-decimal pl-5 space-y-1.5 text-xs">
+                                        <li><strong>Nature of Business Activity:</strong> Businesses requiring personal attention and tailor-made service (salons, clinics, local retail) suit Sole Proprietorship/Partnership; heavy industries (steel, automobiles, telecom) require a Joint Stock Company.</li>
+                                        <li><strong>Capital Requirement & Scale of Operations:</strong> If massive equity/debt funding is needed for large-scale production, a Public Limited Company is essential; small-scale ventures thrive as Sole Proprietorships or Partnerships.</li>
+                                        <li><strong>Degree of Control & Secrecy Desired:</strong> An entrepreneur unwilling to share control or publish financial accounts should opt for a Sole Proprietorship or closely held Private Limited Company.</li>
+                                        <li><strong>Degree of Risk & Owner Liability:</strong> In high-risk businesses, owners prefer <strong>Limited Liability</strong> (Company or LLP) so personal family assets are protected against business insolvency.</li>
+                                        <li><strong>Continuity & Stability of Existence:</strong> If long-term perpetual existence unaffected by death or retirement of owners is vital, a Company or LLP is superior to Sole Proprietorship/Partnership.</li>
+                                        <li><strong>Ease of Formation & Legal Formalities:</strong> Sole Proprietorship requires minimal paperwork and low setup cost, whereas Companies face strict statutory incorporation, audit, and disclosure rules under the Companies Act, 2013.</li>
+                                        <li><strong>Managerial & Technical Requirements:</strong> Complex operations needing specialized professional managers favor a Company structure that can attract top corporate talent.</li>
+                                        <li><strong>Tax Incidence:</strong> Individual slab rates (for Proprietorships) versus flat corporate tax rates (for Companies/LLPs) must be compared to optimize after-tax profits.</li>
+                                    </ol>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>3. Conclusion (1 Mark):</strong> There is no single "best" form of ownership for all businesses; an entrepreneur must balance capital needs, risk exposure, control, and compliance costs—often starting as a Proprietorship/LLP and converting into a Company as the business scales.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- UNIT I — PART B -->
+                <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center gap-2 border-b-2 border-sky-300 pb-2 mb-5">
+                        <span class="bg-sky-800 text-white text-xs font-extrabold uppercase px-2.5 py-1 rounded">Unit I • Part B</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-sky-950">Other High-Yield Syllabus Topics (Detailed Exam Notes)</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-800 leading-relaxed">
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-2">
+                            <h4 class="font-extrabold text-sm text-sky-950">1. Role & Nature of Management (Art/Science/Profession, Levels & POSDC)</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Management as an Art:</strong> Involves personalized application of knowledge, creativity, intuition, and continuous practice to achieve desired results.</li>
+                                <li><strong>Management as a Science:</strong> Possesses a systematized body of knowledge (Fayol, Taylor) with cause-and-effect principles, though it is an <em>inexact/social science</em> because human behavior is unpredictable.</li>
+                                <li><strong>Management as a Profession:</strong> Has specialized management education (MBA/BBA), professional associations (AIMA), and a service motive, though statutory bar-like licensing is not yet mandatory.</li>
+                                <li><strong>Levels of Management:</strong> <em>Top Level</em> (CEO, MD, Board — sets vision & corporate policy); <em>Middle Level</em> (Dept. Heads — executes policies & coordinates); <em>Lower/Supervisory Level</em> (Foremen, Supervisors — oversees frontline workers).</li>
+                                <li><strong>Core Functions (POSDC):</strong> <strong>P</strong>lanning (setting goals), <strong>O</strong>rganising (grouping tasks & authority), <strong>S</strong>taffing (right person for right job), <strong>D</strong>irecting (leading, motivating, communicating), and <strong>C</strong>ontrolling (comparing actuals with standards).</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-2">
+                            <h4 class="font-extrabold text-sm text-sky-950">2. Managerial Competencies (Robert L. Katz Skill Mix)</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Technical Skills:</strong> Specialized proficiency in specific methods, tools, software, or machinery (e.g., accounting, coding, machine operation). <em>Most critical at Lower/Supervisory level.</em></li>
+                                <li><strong>Conceptual Skills:</strong> Cognitive ability to view the enterprise as an integrated whole, diagnose complex environmental trends, and formulate long-term strategy. <em>Most critical at Top level.</em></li>
+                                <li><strong>Interpersonal / Human Skills:</strong> Ability to understand, motivate, mentor, and resolve conflicts among individuals and teams. <em>Equally vital across all 3 levels.</em></li>
+                                <li><strong>Communication Skills:</strong> Ability to listen empathetically and convey strategic vision, instructions, and feedback clearly across hierarchies.</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-2">
+                            <h4 class="font-extrabold text-sm text-sky-950">3. Ownership Forms Comparison</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Sole Proprietorship:</strong> Single owner, unlimited personal liability, no separate legal entity, instant formation, 100% profit retention.</li>
+                                <li><strong>Partnership (Act 1932):</strong> 2–50 partners (Companies Rule 10), mutual agency, unlimited joint & several liability, shared capital & skills.</li>
+                                <li><strong>LLP (Act 2008):</strong> Hybrid of partnership & company; separate legal entity, limited liability of partners, perpetual succession, lower compliance than a company.</li>
+                                <li><strong>Cooperative Society (Act 1912):</strong> Min 10 adult members, voluntary membership, democratic control (<em>"One Member, One Vote"</em>), service motive (e.g., Amul).</li>
+                                <li><strong>Company (Companies Act 2013):</strong> Artificial legal person, limited liability, perpetual succession, common seal/authorization, transferable shares (Pvt Ltd: 2–200; Public Ltd: 7–unlimited).</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-2">
+                            <h4 class="font-extrabold text-sm text-sky-950">4. Other Business Formats (Merits & Demerits)</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Click-Only (Pure-Play Online):</strong> Operates solely via website/app with zero physical stores (e.g., Zerodha, Netflix). <em>Merits:</em> Low rent overhead, 24×7 global reach. <em>Demerits:</em> High logistics/return costs, zero physical touch-and-feel.</li>
+                                <li><strong>Brick & Click (Omnichannel):</strong> Integrates physical stores with online ordering, home delivery, and in-store pickup (e.g., Croma, Reliance Trends).</li>
+                                <li><strong>E-Commerce:</strong> Buying/selling over internet (B2B, B2C, C2C, D2C) offering price comparison & convenience; faces cybersecurity & intense price wars.</li>
+                                <li><strong>Outsourcing:</strong> Contracting non-core tasks (BPO/KPO) to specialists to cut costs and focus on core competencies; risks data leaks & vendor dependence.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Focus Footer -->
+                <div class="bg-indigo-50 border-l-4 border-indigo-700 px-4 py-3 rounded-r-xl text-xs text-indigo-950">
+                    <strong>🎯 Unit I Exam Focus:</strong> Lesson 2 (Organisations & Business Formats) dominates Unit I. Prepare <em>Brick & Mortar, Brick & Click, Franchising, Outsourcing, Ownership Selection Criteria</em>, and <em>Coordination</em> thoroughly.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- UNIT II: BUSINESS ENVIRONMENT AND ENTREPRENEURSHIP                    -->
+        <!-- ===================================================================== -->
+        <section id="unit-2" class="unit-section bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-900 to-blue-800 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold serif-title">UNIT II: Business Environment and Entrepreneurship</h2>
+                <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">Lessons 3 & 4 | Weightage: 18 Marks (+ Short Note)</span>
+            </div>
+
+            <div class="p-6 space-y-8">
+                <!-- UNIT II — PART A -->
+                <div class="bg-purple-50/60 border-2 border-purple-200 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center gap-2 border-b-2 border-purple-300 pb-2 mb-6">
+                        <span class="bg-purple-800 text-white text-xs font-extrabold uppercase px-2.5 py-1 rounded">Unit II • Part A</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-purple-950">Frequently Asked Exam Topics — Full 9-Mark Answers + Diagrams</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- TOPIC 1: SMALL SCALE SECTOR / MSMEs [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">MSME Policy • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">1. Small Scale Sector / MSMEs: Problems & Government Remedies [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Intro (1.5M) + Diagram (1M) + Problems (3M) + Govt Steps (2.5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Introduction & Economic Role (1.5 Marks):</strong> Micro, Small, and Medium Enterprises (MSMEs) form the backbone of the Indian economy—contributing ~30% to India's GDP, ~45% to manufacturing output, over 40% to exports, and employing 11+ crore citizens across rural and urban India.</p>
+
+                                <!-- SVG FLOWCHART: MSME PROBLEMS TO GOVT SOLUTIONS -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 2.1: MSME Bottlenecks vs. Government Policy Interventions</div>
+                                    <svg viewBox="0 0 740 125" class="w-full max-w-3xl mx-auto h-auto">
+                                        <rect x="15" y="15" width="290" height="95" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+                                        <text x="160" y="36" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">Key MSME Bottlenecks</text>
+                                        <text x="160" y="54" text-anchor="middle" font-size="10" fill="#334155">1. Collateral &amp; Credit Crunch</text>
+                                        <text x="160" y="70" text-anchor="middle" font-size="10" fill="#334155">2. Delayed Corporate Receivables</text>
+                                        <text x="160" y="86" text-anchor="middle" font-size="10" fill="#334155">3. Obsolete Tech &amp; Weak Market Access</text>
+                                        <text x="160" y="102" text-anchor="middle" font-size="10" fill="#334155">4. Raw Material &amp; Compliance Burden</text>
+
+                                        <line x1="312" y1="62" x2="425" y2="62" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#arrow1)"/>
+                                        <text x="368" y="52" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Policy</text>
+                                        <text x="368" y="77" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Support</text>
+
+                                        <rect x="432" y="15" width="290" height="95" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                                        <text x="577" y="36" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">Government of India Remedies</text>
+                                        <text x="577" y="54" text-anchor="middle" font-size="10" fill="#334155">1. PM MUDRA Yojana &amp; CGTMSE</text>
+                                        <text x="577" y="70" text-anchor="middle" font-size="10" fill="#334155">2. TReDS &amp; MSME Samadhaan Portal</text>
+                                        <text x="577" y="86" text-anchor="middle" font-size="10" fill="#334155">3. 25% PSU Procurement &amp; GeM</text>
+                                        <text x="577" y="102" text-anchor="middle" font-size="10" fill="#334155">4. Udyam Registration &amp; CLCSS</text>
+                                    </svg>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-rose-950 mb-2">2. Problems Faced by Small Scale Sector (3 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Inadequate Finance & Collateral Barrier:</strong> Banks hesitate to lend to small units lacking fixed assets, forcing reliance on costly informal moneylenders.</li>
+                                            <li><strong>Delayed Payments (Working Capital Crunch):</strong> Large corporate and government buyers often delay invoice payments by 90–180 days.</li>
+                                            <li><strong>Obsolete Technology & Low R&D:</strong> Limited funds prevent adoption of modern automation, raising unit production costs.</li>
+                                            <li><strong>Weak Marketing & Branding:</strong> Inability to afford national advertising or compete with cheap imported goods and large MNCs.</li>
+                                            <li><strong>Raw Material Scarcity & Power Shortages:</strong> Small order sizes deprive MSMEs of bulk purchase discounts.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-emerald-950 mb-2">3. Government Steps to Resolve Them (2.5 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>PM MUDRA Yojana & CGTMSE:</strong> Collateral-free loans up to ₹10 lakh (Shishu, Kishore, Tarun) and credit guarantee cover up to ₹5 crore via CGTMSE.</li>
+                                            <li><strong>TReDS & MSME Samadhaan:</strong> Digital Trade Receivables Discounting System (TReDS) for instant invoice liquidity and Samadhaan portal for penalizing delayed payments beyond 45 days.</li>
+                                            <li><strong>Public Procurement Policy & GeM:</strong> Mandatory 25% annual procurement by Central Ministries/PSUs from MSEs via Government e-Marketplace (GeM).</li>
+                                            <li><strong>Technology Upgradation (CLCSS & MSME Champions):</strong> Capital subsidies for upgrading to modern machinery and Zero Defect Zero Effect (ZED) certification.</li>
+                                            <li><strong>Simplified Udyam Registration:</strong> Paperless, Aadhaar/PAN-linked online registration easing access to priority-sector bank credit.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Empowering MSMEs through timely credit, digital market access, and technology adoption is essential for achieving inclusive employment generation and India's $5 trillion economy target.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 2: BUSINESS OPPORTUNITY IDENTIFICATION [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Entrepreneurship • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">2. Business Opportunity Identification: Importance & Process [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Concept (1.5M) + Flowchart (1M) + Importance (2.5M) + Methods (3M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Concept (1.5 Marks):</strong> A <strong>business opportunity</strong> is an attractive, commercially viable market gap or unmet consumer need that an entrepreneur can profitably solve within a specific window of time. As <strong>Peter F. Drucker</strong> stated, <em>"An entrepreneur always searches for change, responds to it, and exploits it as an opportunity."</em></p>
+
+                                <!-- SVG FLOWCHART: OPPORTUNITY IDENTIFICATION -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 2.2: Entrepreneurial Opportunity Identification & Screening Funnel</div>
+                                    <svg viewBox="0 0 740 105" class="w-full max-w-3xl mx-auto h-auto">
+                                        <rect x="10" y="22" width="155" height="60" rx="10" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="1.8"/>
+                                        <text x="87" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">1. Environmental Scan</text>
+                                        <text x="87" y="64" text-anchor="middle" font-size="9.5" fill="#334155">(Trends, Pain Points)</text>
+                                        <line x1="165" y1="52" x2="200" y2="52" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow1)"/>
+
+                                        <rect x="205" y="22" width="155" height="60" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+                                        <text x="282" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">2. Idea Generation</text>
+                                        <text x="282" y="64" text-anchor="middle" font-size="9.5" fill="#334155">(Surveys, Brainstorming)</text>
+                                        <line x1="360" y1="52" x2="395" y2="52" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow1)"/>
+
+                                        <rect x="400" y="22" width="155" height="60" rx="10" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.8"/>
+                                        <text x="477" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#581c87">3. Feasibility Check</text>
+                                        <text x="477" y="64" text-anchor="middle" font-size="9.5" fill="#334155">(Market, Tech, Finance)</text>
+                                        <line x1="555" y1="52" x2="590" y2="52" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow1)"/>
+
+                                        <rect x="595" y="22" width="135" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                                        <text x="662" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">4. Viable Venture</text>
+                                        <text x="662" y="64" text-anchor="middle" font-size="9.5" fill="#334155">(Business Plan Launch)</text>
+                                    </svg>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-blue-950 mb-2">2. Importance of Opportunity Identification (2.5 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>First-Mover Advantage:</strong> Early entrants build strong brand recall and capture prime market share before competitors arrive.</li>
+                                            <li><strong>Optimal Utilization of Scarce Resources:</strong> Ensures limited capital and talent are invested only in validated, profitable ventures.</li>
+                                            <li><strong>Minimization of Venture Failure Risk:</strong> Systematic feasibility screening prevents costly mistakes on unviable ideas.</li>
+                                            <li><strong>Sustainable Competitive Advantage:</strong> Solves real customer problems uniquely, creating long-term customer loyalty.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-emerald-950 mb-2">3. How Entrepreneurs Identify Opportunities (3 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Observing Unmet Consumer Pain Points:</strong> Listening to customer complaints and daily frustrations (e.g., Zepto solving 10-minute grocery delivery).</li>
+                                            <li><strong>Tracking Demographic & Lifestyle Shifts:</strong> Adapting to rising urbanization, nuclear families, wellness trends, and women in the workforce.</li>
+                                            <li><strong>Leveraging Technological Breakthroughs:</strong> Building solutions around AI, UPI digital payments, cloud computing, and Electric Vehicles.</li>
+                                            <li><strong>Analyzing Import Substitution & Export Gaps:</strong> Identifying imported products that can be manufactured locally at lower cost under Make in India.</li>
+                                            <li><strong>Market Surveys, Brainstorming & Trade Fairs:</strong> Engaging directly with distributors, retailers, and industry exhibitions to spot emerging demand.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Every idea is not an opportunity; successful entrepreneurs systematically scan socio-economic changes and validate market demand before committing capital.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 3: SOCIAL OBLIGATIONS / CSR [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Social Responsibility • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">3. Social Obligations / CSR Towards Stakeholder Groups [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Concept (1.5M) + Diagram (1M) + 5 Stakeholder Obligations (5.5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Concept of Social Responsibility (1.5 Marks):</strong> According to <strong>Howard R. Bowen</strong>, Corporate Social Responsibility (CSR) refers to the obligation of businesspersons to pursue policies, make decisions, and follow lines of action that are desirable in terms of the objectives and values of society. A modern enterprise is a socio-economic trustee accountable to multiple stakeholder groups beyond mere shareholders.</p>
+
+                                <!-- SVG DIAGRAM: STAKEHOLDER WHEEL -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 2.3: Stakeholder Responsibility Framework of a Business</div>
+                                    <svg viewBox="0 0 740 135" class="w-full max-w-3xl mx-auto h-auto">
+                                        <rect x="285" y="45" width="170" height="46" rx="10" fill="#1e3a8a"/>
+                                        <text x="370" y="66" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">BUSINESS</text>
+                                        <text x="370" y="81" text-anchor="middle" font-size="9.5" fill="#bfdbfe">(Socio-Economic Trustee)</text>
+
+                                        <rect x="15" y="10" width="185" height="34" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                                        <text x="107" y="31" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">1. Shareholders &amp; Investors</text>
+                                        <line x1="200" y1="27" x2="285" y2="58" stroke="#1e3a8a" stroke-width="1.8"/>
+
+                                        <rect x="15" y="90" width="185" height="34" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+                                        <text x="107" y="111" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">2. Employees &amp; Workers</text>
+                                        <line x1="200" y1="107" x2="285" y2="78" stroke="#1e3a8a" stroke-width="1.8"/>
+
+                                        <rect x="540" y="10" width="185" height="34" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                                        <text x="632" y="31" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">3. Consumers &amp; Suppliers</text>
+                                        <line x1="540" y1="27" x2="455" y2="58" stroke="#1e3a8a" stroke-width="1.8"/>
+
+                                        <rect x="540" y="51" width="185" height="34" rx="8" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.5"/>
+                                        <text x="632" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#581c87">4. Government &amp; Regulators</text>
+                                        <line x1="540" y1="68" x2="455" y2="68" stroke="#1e3a8a" stroke-width="1.8"/>
+
+                                        <rect x="540" y="92" width="185" height="34" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+                                        <text x="632" y="113" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">5. Society &amp; Environment</text>
+                                        <line x1="540" y1="109" x2="455" y2="78" stroke="#1e3a8a" stroke-width="1.8"/>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-bold text-indigo-950 mb-2">2. Stakeholder Groups & Nature of Obligations (5.5 Marks)</h5>
+                                    <ol class="list-decimal pl-5 space-y-1.5 text-xs">
+                                        <li><strong>Obligations Towards Shareholders / Owners:</strong> Ensuring safety of invested capital, paying a fair and regular dividend, achieving sustainable capital appreciation, and providing transparent, audited financial disclosures.</li>
+                                        <li><strong>Obligations Towards Employees:</strong> Paying fair living wages and bonuses, providing safe and hygienic working conditions, ensuring job security, offering skill training/career growth, and respecting trade union rights.</li>
+                                        <li><strong>Obligations Towards Consumers:</strong> Supplying safe, unadulterated, quality products at fair prices; ensuring regular supply; avoiding misleading advertisements; and providing prompt after-sales service and grievance redressal.</li>
+                                        <li><strong>Obligations Towards Government:</strong> Honest and timely payment of GST, corporate taxes, and duties; strict compliance with labour, environmental, and corporate laws; and avoiding bribery or anti-competitive cartels.</li>
+                                        <li><strong>Obligations Towards Society & Environment (Statutory CSR):</strong> Controlling air/water pollution, adopting green energy, generating local employment, and fulfilling <strong>Section 135 of the Companies Act, 2013</strong> (which mandates eligible companies to spend at least <strong>2% of average net profits</strong> of the preceding 3 years on education, healthcare, rural development, and environmental sustainability).</li>
+                                    </ol>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>3. Conclusion (1 Mark):</strong> Fulfilling social obligations builds public goodwill, attracts ethical investors, and secures a company's long-term "social license to operate."</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 4: BUSINESS ENVIRONMENT (SOCIAL & POLITICAL) [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Macro Environment • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">4. Business Environment: Meaning & Impact of Social & Political Forces [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Meaning (2M) + Diagram (1M) + Social Impact (2.5M) + Political Impact (2.5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Meaning of Business Environment (2 Marks):</strong> According to <strong>Keith Davis</strong>, <em>"Business environment is the aggregate of all conditions, events, and influences that surround and affect it."</em> A business operates as an open system—constantly shaped by dynamic, uncertain, and interrelated macro forces (PESTLE) outside its direct control.</p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-amber-950 mb-2">2. Impact of Social Environment on Business (2.5 Marks)</h5>
+                                        <p class="text-xs mb-1.5">Comprises customs, traditions, values, literacy rates, demographic profile, family structure, and lifestyle trends:</p>
+                                        <ul class="list-disc pl-4 space-y-1 text-xs">
+                                            <li><strong>Consumption & Seasonal Demand:</strong> Indian festivals (Diwali, Eid, wedding seasons) generate massive spikes in jewelry, apparel, sweets, and electronics sales.</li>
+                                            <li><strong>Health & Wellness Shift:</strong> Rising health consciousness has created booming markets for organic foods, sugar-free drinks, millets, and fitness wearables.</li>
+                                            <li><strong>Demographic & Lifestyle Changes:</strong> Rising dual-income nuclear families have boosted demand for ready-to-eat meals, online grocery apps, and creche services.</li>
+                                            <li><strong>Social Values & Inclusivity:</strong> Growing awareness around gender equality and cruelty-free/vegan products forces brands to redesign packaging and HR policies.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-blue-950 mb-2">3. Impact of Political Environment on Business (2.5 Marks)</h5>
+                                        <p class="text-xs mb-1.5">Comprises political stability, ruling party ideology, industrial policies, taxation stance, and diplomatic trade relations:</p>
+                                        <ul class="list-disc pl-4 space-y-1 text-xs">
+                                            <li><strong>Investor Confidence & FDI Inflows:</strong> A stable, predictable government encourages long-term capital expenditure and Foreign Direct Investment (e.g., Apple & semiconductor investments in India).</li>
+                                            <li><strong>Sectoral Promotion & Subsidies:</strong> Pro-industry initiatives like <em>Make in India, PLI Schemes, and Digital India</em> lower production costs and boost domestic manufacturing.</li>
+                                            <li><strong>Regulatory & Taxation Shifts:</strong> Reforms such as GST unified India's indirect tax market, whereas sudden bans (e.g., single-use plastics) require rapid operational adaptation.</li>
+                                            <li><strong>Foreign Policy & Trade Agreements:</strong> Bilateral Free Trade Agreements (FTAs) open export markets, while geopolitical tensions disrupt global supply chains.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Continuous environmental scanning enables managers to spot social trends as early opportunities and adapt smoothly to political policy shifts.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 5: MAKE IN INDIA MOVEMENT [9M SHORT NOTE] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Govt. Policy • 9-Mark Short Note</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">5. Make in India Movement: Objectives, Pillars & Impact [9m Short Note]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Launch & Objectives (2.5M) + 4 Pillars Diagram & Text (3.5M) + Industrial Impact (2M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Launch & Core Objectives (2.5 Marks):</strong> Launched on <strong>25 September 2014</strong> by the Government of India, <strong>Make in India</strong> is a flagship national program designed to transform India into a global design, manufacturing, and export hub. Its core objectives are: (i) raising the manufacturing sector's growth rate to 12–14% per annum; (ii) increasing manufacturing's share in India's GDP from ~16% to <strong>25%</strong>; (iii) creating <strong>100 million+ additional jobs</strong>; and (iv) attracting global Foreign Direct Investment (FDI) and advanced technology across 25+ key sectors.</p>
+
+                                <!-- SVG DIAGRAM: 4 PILLARS OF MAKE IN INDIA -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 2.4: Four Strategic Pillars of the Make in India Initiative</div>
+                                    <svg viewBox="0 0 740 100" class="w-full max-w-3xl mx-auto h-auto">
+                                        <rect x="10" y="14" width="168" height="72" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+                                        <text x="94" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">1. New Processes</text>
+                                        <text x="94" y="55" text-anchor="middle" font-size="9.5" fill="#334155">De-licensing, Single Window</text>
+                                        <text x="94" y="70" text-anchor="middle" font-size="9.5" fill="#334155">Ease of Doing Business</text>
+
+                                        <rect x="194" y="14" width="168" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                                        <text x="278" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">2. New Infrastructure</text>
+                                        <text x="278" y="55" text-anchor="middle" font-size="9.5" fill="#334155">Industrial Corridors (DMIC)</text>
+                                        <text x="278" y="70" text-anchor="middle" font-size="9.5" fill="#334155">Smart Cities &amp; Logistics</text>
+
+                                        <rect x="378" y="14" width="168" height="72" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+                                        <text x="462" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">3. New Sectors</text>
+                                        <text x="462" y="55" text-anchor="middle" font-size="9.5" fill="#334155">FDI Opened in Defense,</text>
+                                        <text x="462" y="70" text-anchor="middle" font-size="9.5" fill="#334155">Railways, Space &amp; Insurance</text>
+
+                                        <rect x="562" y="14" width="168" height="72" rx="10" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.8"/>
+                                        <text x="646" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#581c87">4. New Mindset</text>
+                                        <text x="646" y="55" text-anchor="middle" font-size="9.5" fill="#334155">Government as Partner &amp;</text>
+                                        <text x="646" y="70" text-anchor="middle" font-size="9.5" fill="#334155">Facilitator, Not Regulator</text>
+                                    </svg>
+                                </div>
+
+                                <div class="text-xs space-y-1.5">
+                                    <p><strong>2. Four Strategic Pillars (3.5 Marks):</strong> (1) <em>New Processes:</em> Abolishing obsolete clearances, introducing single-window digital portals (NSWS), and improving Ease of Doing Business; (2) <em>New Infrastructure:</em> Developing dedicated freight corridors, industrial smart cities, and world-class ports/highways; (3) <em>New Sectors:</em> Liberalizing FDI caps up to 74–100% in defense, railways, telecom, and medical devices; (4) <em>New Mindset:</em> Shifting government's role from a licensing controller to an industry partner.</p>
+                                    <p><strong>3. Impact on Indian Industry (2 Marks):</strong> (i) Introduction of <strong>Production-Linked Incentive (PLI) Schemes</strong> across 14 strategic sectors (mobile phones, pharmaceuticals, semiconductors, EVs, solar modules); (ii) India transformed from a net importer of mobile phones into the world's 2nd-largest mobile manufacturer; (iii) Record annual FDI inflows and stronger domestic MSME supply chains.</p>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Make in India has revitalized domestic manufacturing, reduced import dependence, and positioned India as a trusted "China+1" global supply chain hub.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- UNIT II — PART B -->
+                <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center gap-2 border-b-2 border-sky-300 pb-2 mb-5">
+                        <span class="bg-sky-800 text-white text-xs font-extrabold uppercase px-2.5 py-1 rounded">Unit II • Part B</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-sky-950">Other High-Yield Syllabus Topics (Detailed Exam Notes)</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-800 leading-relaxed">
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">1. Layers of Business Environment (5 Concentric Layers)</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Internal Environment:</strong> Controllable intra-firm elements—Value System, Mission, Organizational Structure, HR Capabilities, R&D & Financial Resources.</li>
+                                <li><strong>Micro / Immediate (Task) Environment:</strong> Direct daily operational actors—Customers, Suppliers, Competitors, Marketing Intermediaries, and Publics.</li>
+                                <li><strong>Meso / Intermediate Environment:</strong> Industry-level ecosystem—Trade associations, sector regulators, regional labour unions, and industry supply chains.</li>
+                                <li><strong>Macro Environment (PESTLE):</strong> Economy-wide forces—Political, Economic, Social, Technological, Legal, and Ecological conditions.</li>
+                                <li><strong>International Environment:</strong> Global trade treaties (WTO), foreign exchange fluctuations, crude oil prices, and geopolitical conflicts.</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">2. Business Ethics & Corporate Governance Basics</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Core Principles of Business Ethics:</strong> Integrity, honesty, fairness, transparency, respect for human dignity, consumer safety, and environmental stewardship.</li>
+                                <li><strong>Ethical Dilemmas:</strong> Situations where short-term profit conflicts with moral duty (e.g., misleading advertisements, dumping toxic waste, insider trading, bribery).</li>
+                                <li><strong>Corporate Governance Basics:</strong> Framework of board accountability balancing stakeholder interests based on <strong>4 Pillars</strong>: <em>Accountability, Transparency, Fairness, and Responsibility</em> (Companies Act 2013 & SEBI LODR).</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">3. Business vs. Social Entrepreneurship</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Business Entrepreneurship:</strong> Driven primarily by commercial profit, market share, and shareholder wealth creation (e.g., Zomato, Flipkart). Success is measured via financial ROI.</li>
+                                <li><strong>Social Entrepreneurship:</strong> Driven primarily by solving deep-rooted social, healthcare, educational, or ecological problems using financially self-sustaining business models (e.g., <em>Muhammad Yunus's Grameen Bank, Aravind Eye Care, Selco Solar</em>). Success is measured via social impact (SROI).</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">4. MSME Classification & Policy (Composite Criteria)</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Micro Enterprise:</strong> Investment in Plant & Machinery/Equipment ≤ <strong>₹1 Crore</strong> AND Annual Turnover ≤ <strong>₹5 Crore</strong>.</li>
+                                <li><strong>Small Enterprise:</strong> Investment ≤ <strong>₹10 Crore</strong> AND Annual Turnover ≤ <strong>₹50 Crore</strong>.</li>
+                                <li><strong>Medium Enterprise:</strong> Investment ≤ <strong>₹50 Crore</strong> AND Annual Turnover ≤ <strong>₹250 Crore</strong>.</li>
+                                <li><strong>Startup India (2016) & Make in India:</strong> Startup India offers a 3-year income tax holiday (Sec. 80-IAC), ₹10,000 Cr Fund of Funds, self-certification under labour/environment laws, and 80% rebate on patent fees.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-700 px-4 py-3 rounded-r-xl text-xs text-indigo-950">
+                    <strong>🎯 Unit II Exam Focus:</strong> Clean lesson split: one option focuses on <em>Lesson 4 (Entrepreneurship & MSMEs)</em>, while the alternate focuses on <em>Lesson 3 (Environment & Social Responsibility)</em>. Preparing both secures full marks.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- UNIT III: PLANNING AND ORGANIZING                                     -->
+        <!-- ===================================================================== -->
+        <section id="unit-3" class="unit-section bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-900 to-blue-800 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold serif-title">UNIT III: Planning and Organizing</h2>
+                <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">Lessons 5 & 6 | Weightage: 18 Marks</span>
+            </div>
+
+            <div class="p-6 space-y-8">
+                <!-- UNIT III — PART A -->
+                <div class="bg-purple-50/60 border-2 border-purple-200 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center gap-2 border-b-2 border-purple-300 pb-2 mb-6">
+                        <span class="bg-purple-800 text-white text-xs font-extrabold uppercase px-2.5 py-1 rounded">Unit III • Part A</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-purple-950">Frequently Asked Exam Topics — Full 9-Mark Answers + Diagrams</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- TOPIC 1: STRATEGIC PLANNING [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Strategic Planning • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">1. Strategic Planning: Meaning & Steps in Strategy Formulation [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Meaning (2M) + Flowchart (1.5M) + 6 Formulation Steps (4.5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Meaning of Strategic Planning (2 Marks):</strong> <strong>Strategic Planning</strong> is a long-term, future-oriented top-management process of defining an organization's overarching vision, mission, and competitive direction by matching its internal core competencies with external environmental opportunities and threats. Unlike short-term operational planning, strategic planning covers a 3-to-10-year horizon and shapes enterprise survival and competitive advantage.</p>
+
+                                <!-- SVG FLOWCHART: STRATEGY FORMULATION STEPS -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 3.1: Six-Step Strategy Formulation Process</div>
+                                    <svg viewBox="0 0 760 110" class="w-full max-w-3xl mx-auto h-auto">
+                                        <rect x="5" y="25" width="110" height="58" rx="8" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="1.6"/>
+                                        <text x="60" y="49" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">1. Vision &amp;</text>
+                                        <text x="60" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Mission</text>
+                                        <line x1="115" y1="54" x2="132" y2="54" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="135" y="25" width="110" height="58" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+                                        <text x="190" y="49" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">2. External</text>
+                                        <text x="190" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">Scan (O &amp; T)</text>
+                                        <line x1="245" y1="54" x2="262" y2="54" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="265" y="25" width="110" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+                                        <text x="320" y="49" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">3. Internal</text>
+                                        <text x="320" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Audit (S &amp; W)</text>
+                                        <line x1="375" y1="54" x2="392" y2="54" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="395" y="25" width="110" height="58" rx="8" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.6"/>
+                                        <text x="450" y="49" text-anchor="middle" font-size="10" font-weight="bold" fill="#581c87">4. Strategic</text>
+                                        <text x="450" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#581c87">Alternatives</text>
+                                        <line x1="505" y1="54" x2="522" y2="54" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="525" y="25" width="110" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+                                        <text x="580" y="49" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">5. Strategic</text>
+                                        <text x="580" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">Choice</text>
+                                        <line x1="635" y1="54" x2="652" y2="54" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="655" y="25" width="100" height="58" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+                                        <text x="705" y="49" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">6. Execution</text>
+                                        <text x="705" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">&amp; Control</text>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-bold text-indigo-950 mb-2">2. Steps Involved in Strategy Formulation (4.5 Marks)</h5>
+                                    <ol class="list-decimal pl-5 space-y-1.5 text-xs">
+                                        <li><strong>Defining Vision, Mission & Long-Term Objectives:</strong> Clarifying the firm's core purpose (<em>Mission</em>), future aspiration (<em>Vision</em>), and measurable SMART targets (e.g., market share, ROCE).</li>
+                                        <li><strong>External Environmental Scanning:</strong> Analyzing macro forces (PESTLE) and industry rivalry (Michael Porter's Five Forces) to identify emerging <strong>Opportunities</strong> and impending <strong>Threats</strong>.</li>
+                                        <li><strong>Internal Organizational Appraisal:</strong> Auditing internal functional capabilities (Finance, R&D, HR, Marketing) to pinpoint distinctive <strong>Strengths</strong> (core competencies) and <strong>Weaknesses</strong>.</li>
+                                        <li><strong>Generating Strategic Alternatives:</strong> Formulating viable strategic paths—such as <em>Expansion/Growth</em> (diversification, mergers), <em>Stability</em> (consolidation), <em>Retrenchment</em> (turnaround/divestment), or <em>Combination</em>.</li>
+                                        <li><strong>Evaluation & Strategic Choice:</strong> Assessing alternatives on suitability, feasibility, risk, and stakeholder alignment to select the optimal competitive strategy (e.g., Cost Leadership vs. Differentiation).</li>
+                                        <li><strong>Strategy Implementation & Strategic Control:</strong> Translating strategy into annual budgets, aligned organizational structures, and continuous KPI review to handle environmental deviations.</li>
+                                    </ol>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>3. Conclusion (1 Mark):</strong> Well-formulated strategic planning acts as a compass in turbulent markets, ensuring proactive adaptation rather than reactive firefighting.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 2: DECISION MAKING [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Decision-Making • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">2. Decision Making: Meaning & Qualitative Techniques [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Meaning (2M) + Diagram (1M) + 5 Qualitative Techniques (5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Meaning of Decision Making (2 Marks):</strong> According to <strong>George R. Terry</strong>, <em>"Decision-making is the selection based on some criteria from two or more possible alternatives."</em> It is the intellectual core of management—required whenever managers face non-routine, complex problems under uncertainty.</p>
+
+                                <!-- SVG DIAGRAM: QUALITATIVE DECISION TECHNIQUES -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 3.2: Major Qualitative Techniques of Decision Making</div>
+                                    <svg viewBox="0 0 740 100" class="w-full max-w-3xl mx-auto h-auto">
+                                        <rect x="8" y="15" width="136" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+                                        <text x="76" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">1. Brainstorming</text>
+                                        <text x="76" y="60" text-anchor="middle" font-size="9.5" fill="#334155">Deferred Criticism,</text>
+                                        <text x="76" y="73" text-anchor="middle" font-size="9.5" fill="#334155">Free Idea Flow</text>
+
+                                        <rect x="155" y="15" width="136" height="70" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+                                        <text x="223" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">2. Delphi Technique</text>
+                                        <text x="223" y="60" text-anchor="middle" font-size="9.5" fill="#334155">Anonymous Expert</text>
+                                        <text x="223" y="73" text-anchor="middle" font-size="9.5" fill="#334155">Survey Rounds</text>
+
+                                        <rect x="302" y="15" width="136" height="70" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+                                        <text x="370" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">3. Nominal Group</text>
+                                        <text x="370" y="60" text-anchor="middle" font-size="9.5" fill="#334155">Silent Writing +</text>
+                                        <text x="370" y="73" text-anchor="middle" font-size="9.5" fill="#334155">Secret Rank-Voting</text>
+
+                                        <rect x="449" y="15" width="136" height="70" rx="8" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.6"/>
+                                        <text x="517" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#581c87">4. Devil's Advocacy</text>
+                                        <text x="517" y="60" text-anchor="middle" font-size="9.5" fill="#334155">Appointed Critic</text>
+                                        <text x="517" y="73" text-anchor="middle" font-size="9.5" fill="#334155">Tests Assumptions</text>
+
+                                        <rect x="596" y="15" width="136" height="70" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+                                        <text x="664" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">5. Intuition &amp; Exp.</text>
+                                        <text x="664" y="60" text-anchor="middle" font-size="9.5" fill="#334155">Executive Judgment</text>
+                                        <text x="664" y="73" text-anchor="middle" font-size="9.5" fill="#334155">Under Uncertainty</text>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-bold text-indigo-950 mb-2">2. Five Qualitative Techniques of Decision Making (5 Marks)</h5>
+                                    <ol class="list-decimal pl-5 space-y-1.5 text-xs">
+                                        <li><strong>Brainstorming (Alex Osborn):</strong> A group creativity technique (6–12 members) where participants spontaneously generate as many ideas as possible. <em>Golden Rule:</em> No criticism or evaluation is allowed during idea generation so wild, innovative ideas emerge freely.</li>
+                                        <li><strong>Delphi Technique (RAND Corporation):</strong> Used for long-term forecasting where dispersed experts never meet face-to-face. A coordinator sends anonymous questionnaires across multiple rounds, summarizing feedback after each round until expert consensus is reached without dominant-personality bias.</li>
+                                        <li><strong>Nominal Group Technique (NGT):</strong> A structured face-to-face group technique: (a) members silently write ideas on paper; (b) each shares one idea round-robin on a flipchart; (c) group discusses for clarity; (d) members privately rank-vote to pick the winning solution.</li>
+                                        <li><strong>Devil's Advocacy Approach:</strong> An individual or subgroup is deliberately assigned the role of a critic to poke holes in a proposed plan, exposing hidden risks and preventing "Groupthink" before final commitment.</li>
+                                        <li><strong>Intuition & Managerial Judgment:</strong> Relying on an experienced executive's accumulated wisdom, pattern recognition, and gut instinct when time is short or quantitative data is incomplete.</li>
+                                    </ol>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>3. Conclusion (1 Mark):</strong> Combining structured qualitative creativity (like Delphi and NGT) with quantitative financial tools yields balanced, high-quality managerial decisions.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 3: INFORMAL GROUPS / ORGANISATION [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Formal & Informal Org. • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">3. Informal Groups / Organisation: Causes & Managerial Handling [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Meaning (1.5M) + Causes (3M) + Managerial Handling (3.5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Meaning (1.5 Marks):</strong> According to <strong>Chester I. Barnard</strong>, an <strong>Informal Organisation</strong> is an aggregate of personal contacts, interactions, and associated groupings of people that arise spontaneously within a formal workplace without conscious joint purpose.</p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-amber-950 mb-2">2. Causes of Creation of Informal Groups (3 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Social & Affiliation Needs:</strong> Formal charts cannot satisfy human cravings for friendship, belongingness, and emotional support at work.</li>
+                                            <li><strong>Common Interests, Language & Background:</strong> Employees sharing the same hometown, mother tongue, age group, or hobbies naturally bond during breaks.</li>
+                                            <li><strong>Psychological Protection & Security:</strong> Workers unite informally to protect themselves against perceived unfair supervision, monotony, or job insecurity.</li>
+                                            <li><strong>Faster Information Sharing (Grapevine):</strong> When official communication is slow or secretive, employees form informal channels to share news quickly.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-emerald-950 mb-2">3. How Managers Should Handle Them (3.5 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Accept & Recognize Their Reality:</strong> Never try to abolish informal groups; hostility only drives them underground into resistance.</li>
+                                            <li><strong>Identify & Win Over Informal Leaders:</strong> Spot influential opinion leaders within groups and involve them in consultations so they champion company initiatives.</li>
+                                            <li><strong>Align Group Norms with Organizational Goals:</strong> Use team incentives and recognition so peer pressure encourages high productivity rather than restriction of output.</li>
+                                            <li><strong>Keep Formal Communication Transparent:</strong> Regularly share accurate updates via town halls/newsletters to stop false grapevine rumors from spreading.</li>
+                                            <li><strong>Use Grapevine Constructively:</strong> Gauge employee morale and pilot-test sensitive policy ideas through informal feedback channels.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Informal organisation is an inevitable shadow of the formal structure; skillful managers harness its social cohesion to boost morale and teamwork.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 4: PRODUCT-BASED STRUCTURE [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Org. Structures • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">4. Product-Based Structure: Explanation, Chart, Merits & Demerits [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Concept (1.5M) + Org Chart Diagram (2M) + Merits (2.5M) + Demerits (2M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Explanation (1.5 Marks):</strong> A <strong>Product-Based (Divisional) Structure</strong> groups organizational activities into separate, semi-autonomous divisions based on distinct product lines (e.g., ITC Ltd. having separate divisions for FMCG, Hotels, Paperboards, and Agri-Business). Each product division is headed by a Divisional Manager and contains its own dedicated functional departments (Production, Marketing, Finance, HR).</p>
+
+                                <!-- SVG ORG CHART: PRODUCT-BASED STRUCTURE -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 3.3: Product-Based Organisational Structure Chart</div>
+                                    <svg viewBox="0 0 740 195" class="w-full max-w-3xl mx-auto h-auto">
+                                        <!-- Top MD -->
+                                        <rect x="280" y="8" width="180" height="34" rx="8" fill="#1e3a8a"/>
+                                        <text x="370" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Managing Director (CEO)</text>
+                                        <line x1="370" y1="42" x2="370" y2="62" stroke="#1e3a8a" stroke-width="2"/>
+                                        <line x1="130" y1="62" x2="610" y2="62" stroke="#1e3a8a" stroke-width="2"/>
+
+                                        <!-- 3 Vertical Connectors -->
+                                        <line x1="130" y1="62" x2="130" y2="78" stroke="#1e3a8a" stroke-width="2"/>
+                                        <line x1="370" y1="62" x2="370" y2="78" stroke="#1e3a8a" stroke-width="2"/>
+                                        <line x1="610" y1="62" x2="610" y2="78" stroke="#1e3a8a" stroke-width="2"/>
+
+                                        <!-- Division 1 -->
+                                        <rect x="45" y="78" width="170" height="32" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+                                        <text x="130" y="98" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Cosmetics Division</text>
+                                        <rect x="30" y="122" width="200" height="60" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+                                        <text x="130" y="140" text-anchor="middle" font-size="9.5" fill="#334155">• Production Dept.</text>
+                                        <text x="130" y="155" text-anchor="middle" font-size="9.5" fill="#334155">• Marketing &amp; Sales Dept.</text>
+                                        <text x="130" y="170" text-anchor="middle" font-size="9.5" fill="#334155">• Finance &amp; HR Dept.</text>
+                                        <line x1="130" y1="110" x2="130" y2="122" stroke="#64748b" stroke-width="1.5"/>
+
+                                        <!-- Division 2 -->
+                                        <rect x="285" y="78" width="170" height="32" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                                        <text x="370" y="98" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">Garments Division</text>
+                                        <rect x="270" y="122" width="200" height="60" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+                                        <text x="370" y="140" text-anchor="middle" font-size="9.5" fill="#334155">• Production Dept.</text>
+                                        <text x="370" y="155" text-anchor="middle" font-size="9.5" fill="#334155">• Marketing &amp; Sales Dept.</text>
+                                        <text x="370" y="170" text-anchor="middle" font-size="9.5" fill="#334155">• Finance &amp; HR Dept.</text>
+                                        <line x1="370" y1="110" x2="370" y2="122" stroke="#64748b" stroke-width="1.5"/>
+
+                                        <!-- Division 3 -->
+                                        <rect x="525" y="78" width="170" height="32" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+                                        <text x="610" y="98" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Footwear Division</text>
+                                        <rect x="510" y="122" width="200" height="60" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+                                        <text x="610" y="140" text-anchor="middle" font-size="9.5" fill="#334155">• Production Dept.</text>
+                                        <text x="610" y="155" text-anchor="middle" font-size="9.5" fill="#334155">• Marketing &amp; Sales Dept.</text>
+                                        <text x="610" y="170" text-anchor="middle" font-size="9.5" fill="#334155">• Finance &amp; HR Dept.</text>
+                                        <line x1="610" y1="110" x2="610" y2="122" stroke="#64748b" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-emerald-950 mb-2">2. Merits of Product-Based Structure (2.5 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1 text-xs">
+                                            <li><strong>Clear Profit & Loss Accountability:</strong> Each division acts as a separate profit center, making performance evaluation transparent.</li>
+                                            <li><strong>Faster Decisions & Market Agility:</strong> All functions for a product sit under one divisional head, speeding up adaptation to customer tastes.</li>
+                                            <li><strong>Develops Well-Rounded General Managers:</strong> Divisional heads gain cross-functional experience in production, sales, and finance.</li>
+                                            <li><strong>Easy Expansion & Diversification:</strong> New product lines can be added seamlessly as new divisions without disrupting existing units.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-rose-950 mb-2">3. Demerits of Product-Based Structure (2 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1 text-xs">
+                                            <li><strong>High Operational Cost (Duplication):</strong> Repeating separate HR, finance, and marketing teams in every division increases overhead costs.</li>
+                                            <li><strong>Inter-Divisional Rivalry:</strong> Divisions may compete aggressively for corporate capital and ignore company-wide goals.</li>
+                                            <li><strong>Loss of Central Control:</strong> Excessive divisional autonomy can weaken top management oversight.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Product-based structure is ideal for large, diversified multi-product enterprises where product specialization and profit accountability outweigh duplication costs.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- UNIT III — PART B -->
+                <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center gap-2 border-b-2 border-sky-300 pb-2 mb-5">
+                        <span class="bg-sky-800 text-white text-xs font-extrabold uppercase px-2.5 py-1 rounded">Unit III • Part B</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-sky-950">Other High-Yield Syllabus Topics (Detailed Exam Notes)</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-800 leading-relaxed">
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">1. Business vs. Corporate Level Strategies</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Corporate-Level Strategy (Grand Strategies — Glueck):</strong> Defines the overall portfolio of businesses a corporation should be in: <em>Stability</em> (maintaining current market/product scope), <em>Expansion/Growth</em> (diversification, vertical integration, M&A), <em>Retrenchment</em> (turnaround, divestment, liquidation), and <em>Combination</em>.</li>
+                                <li><strong>Business-Level Strategy (Michael Porter's Generic Strategies):</strong> Defines how a strategic business unit (SBU) competes within a specific industry: <em>Cost Leadership</em> (becoming the lowest-cost producer, e.g., D-Mart), <em>Differentiation</em> (offering unique quality/brand prestige, e.g., Apple), and <em>Focus</em> (serving a narrow niche segment).</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">2. Decision-Making Process & Quantitative Tools</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>6-Step Decision-Making Process:</strong> (1) Identify & Define Problem ➔ (2) Diagnose Root Causes ➔ (3) Develop Alternative Solutions ➔ (4) Evaluate Alternatives ➔ (5) Select Best Alternative ➔ (6) Implement & Follow-up.</li>
+                                <li><strong>Quantitative Tools:</strong> <em>Break-Even Analysis</em> (calculates No-Profit No-Loss volume = Fixed Cost / Contribution per unit); <em>Decision Tree Analysis</em> (graphical probability tree calculating Expected Monetary Value [EMV] of sequential choices under risk); <em>Payoff Matrix</em>; and <em>Linear Programming</em>.</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">3. Centralisation vs. Decentralisation & Delegation</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Determinants:</strong> Size & complexity of firm, costliness of decisions, availability of competent managers, desire for uniform policies, and geographical dispersion.</li>
+                                <li><strong>Merits of Decentralisation:</strong> Relieves top executives for strategic planning, enables faster local decisions, develops managerial talent, and boosts subordinate motivation.</li>
+                                <li><strong>Delegation vs. Decentralisation:</strong> Delegation is compulsory and interpersonal (between 2 individuals); Decentralisation is an optional top-level policy extending decision-making power across the entire enterprise.</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">4. Modern Structures (Divisional, Matrix, Project & Virtual)</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Divisional Structure:</strong> Self-contained units organized by Product, Territory, or Customer group.</li>
+                                <li><strong>Matrix Structure:</strong> Two-dimensional grid superimposing Project Managers over Functional Heads (e.g., IT & Aerospace). Specialists report to <em>two bosses</em> (dual chain of command—high resource sharing, risk of power struggle).</li>
+                                <li><strong>Project Structure:</strong> Temporary dedicated cross-functional teams assembled for a specific project and disbanded upon completion.</li>
+                                <li><strong>Virtual / Network Organisation:</strong> A lean core hub that outsources manufacturing, logistics, and IT globally via digital networks (e.g., Nike, Uber).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-700 px-4 py-3 rounded-r-xl text-xs text-indigo-950">
+                    <strong>🎯 Unit III Exam Focus:</strong> Textbook lesson split: <em>Lesson 5 (Planning: Strategy & Decision-Making)</em> vs. <em>Lesson 6 (Organising: Informal Groups & Structures)</em>. Always draw neat organisation structure charts for extra marks.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- UNIT IV: DIRECTING AND CONTROLLING                                    -->
+        <!-- ===================================================================== -->
+        <section id="unit-4" class="unit-section bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-900 to-blue-800 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold serif-title">UNIT IV: Directing and Controlling</h2>
+                <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">Lessons 7 & 8 | Weightage: 18 Marks</span>
+            </div>
+
+            <div class="p-6 space-y-8">
+                <!-- UNIT IV — PART A -->
+                <div class="bg-purple-50/60 border-2 border-purple-200 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center gap-2 border-b-2 border-purple-300 pb-2 mb-6">
+                        <span class="bg-purple-800 text-white text-xs font-extrabold uppercase px-2.5 py-1 rounded">Unit IV • Part A</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-purple-950">Frequently Asked Exam Topics — Full 9-Mark Answers + Diagrams</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- TOPIC 1: MOTIVATION & HERZBERG THEORY [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Lesson 7 • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">1. Motivation & Herzberg's Two-Factor Theory [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Meaning (2M) + Diagram (1.5M) + Hygiene vs Motivators (4.5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Meaning of Motivation (2 Marks):</strong> Derived from the Latin word <em>'Movere'</em> (to move), <strong>Motivation</strong> is the internal psychological process that stimulates, directs, and sustains human effort toward achieving organizational objectives (<strong>Performance = Ability × Motivation</strong>).</p>
+
+                                <!-- SVG DIAGRAM: HERZBERG'S TWO-FACTOR CONTINUUM -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 4.1: Herzberg's Two-Factor (Motivation-Hygiene) Model</div>
+                                    <svg viewBox="0 0 740 125" class="w-full max-w-3xl mx-auto h-auto">
+                                        <!-- Hygiene Row -->
+                                        <rect x="15" y="12" width="335" height="44" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+                                        <text x="182" y="31" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">HYGIENE FACTORS ABSENT</text>
+                                        <text x="182" y="46" text-anchor="middle" font-size="9.5" fill="#7f1d1d">➔ High Job Dissatisfaction</text>
+
+                                        <line x1="350" y1="34" x2="390" y2="34" stroke="#475569" stroke-width="2" marker-end="url(#arrow1)"/>
+
+                                        <rect x="395" y="12" width="330" height="44" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+                                        <text x="560" y="31" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">HYGIENE FACTORS PRESENT</text>
+                                        <text x="560" y="46" text-anchor="middle" font-size="9.5" fill="#475569">➔ No Dissatisfaction (Neutral "Zero" State)</text>
+
+                                        <!-- Motivators Row -->
+                                        <rect x="15" y="68" width="335" height="44" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+                                        <text x="182" y="87" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">MOTIVATORS ABSENT</text>
+                                        <text x="182" y="102" text-anchor="middle" font-size="9.5" fill="#475569">➔ No Satisfaction (Neutral "Zero" State)</text>
+
+                                        <line x1="350" y1="90" x2="390" y2="90" stroke="#15803d" stroke-width="2" marker-end="url(#arrow1)"/>
+
+                                        <rect x="395" y="68" width="330" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+                                        <text x="560" y="87" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">MOTIVATORS PRESENT</text>
+                                        <text x="560" y="102" text-anchor="middle" font-size="9.5" fill="#14532d">➔ High Job Satisfaction &amp; Peak Motivation</text>
+                                    </svg>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-rose-950 mb-1.5">2. Hygiene / Maintenance Factors (Extrinsic)</h5>
+                                        <p class="text-xs mb-1">Based on interviews with 200 engineers & accountants, <strong>Frederick Herzberg (1959)</strong> found these job-context factors prevent dissatisfaction when present, but <strong>do not actively motivate</strong>:</p>
+                                        <ul class="list-disc pl-4 space-y-1 text-xs">
+                                            <li>Company policy & administrative rules</li>
+                                            <li>Quality of technical supervision</li>
+                                            <li>Basic salary, wages & fringe benefits</li>
+                                            <li>Physical working conditions & job security</li>
+                                            <li>Interpersonal relations with peers & superiors</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-emerald-950 mb-1.5">3. Motivational Factors / Satisfiers (Intrinsic)</h5>
+                                        <p class="text-xs mb-1">These job-content factors directly drive superior performance and genuine job satisfaction:</p>
+                                        <ul class="list-disc pl-4 space-y-1 text-xs">
+                                            <li>Sense of personal <strong>Achievement</strong></li>
+                                            <li>Appreciation & public <strong>Recognition</strong></li>
+                                            <li>Challenging, meaningful <strong>Work Itself</strong></li>
+                                            <li>Greater <strong>Responsibility</strong> & autonomy</li>
+                                            <li>Career <strong>Advancement</strong> & personal growth</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion & Critique (1 Mark):</strong> Herzberg proved that money alone cannot sustain motivation—managers must first fix hygiene factors to stop attrition, then apply <em>Job Enrichment</em> (adding motivators) to unlock peak effort.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 2: TRANSFORMATIONAL VS TRANSACTIONAL LEADERSHIP [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Lesson 8 • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">2. Leadership: Definition & Transformational vs. Transactional Styles [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Definition (2M) + 6-Point Comparison Table (6M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Definition of Leadership (2 Marks):</strong> According to <strong>George R. Terry</strong>, <em>"Leadership is the activity of influencing people to strive willingly for group objectives."</em> Propounded by <strong>James MacGregor Burns</strong> and <strong>Bernard Bass</strong>, leadership styles are broadly contrasted into <strong>Transactional</strong> and <strong>Transformational</strong> leadership:</p>
+
+                                <!-- COMPARISON TABLE -->
+                                <div class="overflow-x-auto rounded-xl border border-slate-300">
+                                    <table class="w-full border-collapse text-left text-xs">
+                                        <thead>
+                                            <tr class="bg-indigo-950 text-white">
+                                                <th class="px-3 py-2.5 border border-indigo-800 w-44">Basis of Distinction</th>
+                                                <th class="px-3 py-2.5 border border-indigo-800">Transformational Leadership</th>
+                                                <th class="px-3 py-2.5 border border-indigo-800">Transactional Leadership</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="bg-white">
+                                                <td class="px-3 py-2 border border-slate-300 font-bold text-indigo-950">1. Core Focus</td>
+                                                <td class="px-3 py-2 border border-slate-300">Inspires followers with a compelling long-term vision to transcend self-interest and exceed expectations.</td>
+                                                <td class="px-3 py-2 border border-slate-300">Focuses on routine supervision, task compliance, and maintaining smooth day-to-day operations.</td>
+                                            </tr>
+                                            <tr class="bg-slate-50">
+                                                <td class="px-3 py-2 border border-slate-300 font-bold text-indigo-950">2. Motivation Source</td>
+                                                <td class="px-3 py-2 border border-slate-300">Appeals to <strong>intrinsic</strong> higher-order needs—purpose, values, idealism, and personal growth.</td>
+                                                <td class="px-3 py-2 border border-slate-300">Relies on <strong>extrinsic</strong> contingent rewards (bonuses, promotions) and penalties for non-compliance.</td>
+                                            </tr>
+                                            <tr class="bg-white">
+                                                <td class="px-3 py-2 border border-slate-300 font-bold text-indigo-950">3. Attitude to Change</td>
+                                                <td class="px-3 py-2 border border-slate-300">Proactive change-agent; drives radical innovation and organizational culture transformation.</td>
+                                                <td class="px-3 py-2 border border-slate-300">Reactive; works within existing rules and systems to preserve the status quo.</td>
+                                            </tr>
+                                            <tr class="bg-slate-50">
+                                                <td class="px-3 py-2 border border-slate-300 font-bold text-indigo-950">4. Leader-Follower Bond</td>
+                                                <td class="px-3 py-2 border border-slate-300">Builds deep emotional trust, charisma, intellectual stimulation, and individualized mentorship.</td>
+                                                <td class="px-3 py-2 border border-slate-300">Based on formal positional authority and a contractual "give-and-take" exchange.</td>
+                                            </tr>
+                                            <tr class="bg-white">
+                                                <td class="px-3 py-2 border border-slate-300 font-bold text-indigo-950">5. Problem Solving</td>
+                                                <td class="px-3 py-2 border border-slate-300">Encourages employees to question old assumptions and think creatively out-of-the-box.</td>
+                                                <td class="px-3 py-2 border border-slate-300">Uses Management by Exception—intervenes only when standards are violated.</td>
+                                            </tr>
+                                            <tr class="bg-slate-50">
+                                                <td class="px-3 py-2 border border-slate-300 font-bold text-indigo-950">6. Best Suitability</td>
+                                                <td class="px-3 py-2 border border-slate-300">Turbulent industries, startups, and corporate turnarounds (e.g., Ratan Tata, Satya Nadella).</td>
+                                                <td class="px-3 py-2 border border-slate-300">Stable, routine, compliance-heavy environments (e.g., assembly lines, military drills).</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>3. Conclusion (1 Mark):</strong> Effective modern executives blend both styles—using transactional clarity for daily discipline and transformational vision to inspire breakthrough innovation.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 3: COMMUNICATION [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Lesson 8 • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">3. "Good Communication is the Foundation of Sound Management" [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Process Diagram (1.5M) + Importance/Role (4M) + Barriers (2.5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Meaning & Process (1.5 Marks):</strong> Derived from Latin <em>'Communis'</em> (common), <strong>Communication</strong> is the two-way exchange of facts, ideas, instructions, and emotions to create mutual understanding. Without effective communication, management functions remain paralyzed.</p>
+
+                                <!-- SVG DIAGRAM: COMMUNICATION PROCESS -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 4.2: Two-Way Managerial Communication Process</div>
+                                    <svg viewBox="0 0 760 115" class="w-full max-w-3xl mx-auto h-auto">
+                                        <rect x="8" y="20" width="90" height="42" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                                        <text x="53" y="45" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Sender</text>
+                                        <line x1="98" y1="41" x2="118" y2="41" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="122" y="20" width="95" height="42" rx="7" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+                                        <text x="169" y="45" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#312e81">Encoding</text>
+                                        <line x1="217" y1="41" x2="237" y2="41" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="241" y="20" width="110" height="42" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                                        <text x="296" y="45" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Channel / Media</text>
+                                        <line x1="351" y1="41" x2="371" y2="41" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="375" y="20" width="95" height="42" rx="7" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+                                        <text x="422" y="45" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#312e81">Decoding</text>
+                                        <line x1="470" y1="41" x2="490" y2="41" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="494" y="20" width="95" height="42" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                                        <text x="541" y="45" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Receiver</text>
+                                        <line x1="589" y1="41" x2="609" y2="41" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="613" y="20" width="138" height="42" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+                                        <text x="682" y="45" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">Feedback Loop</text>
+
+                                        <!-- Feedback return line -->
+                                        <path d="M 682 62 L 682 95 L 53 95 L 53 65" fill="none" stroke="#15803d" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow1)"/>
+                                        <text x="370" y="88" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b91c1c">*NOISE / BARRIERS distort clarity at every stage</text>
+                                    </svg>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-blue-950 mb-2">2. Role & Importance in Sound Management (4 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1 text-xs">
+                                            <li><strong>Basis of Planning & Decision-Making:</strong> Supplies accurate market, financial, and operational intelligence for sound decisions.</li>
+                                            <li><strong>Smooth Execution of Plans:</strong> Translates boardroom policies into clear frontline instructions and task assignments.</li>
+                                            <li><strong>Facilitates Inter-Departmental Coordination:</strong> Links Production, Sales, Finance, and HR to work in synchronization.</li>
+                                            <li><strong>Boosts Employee Morale & Motivation:</strong> Open two-way dialogue makes staff feel valued and reduces anxiety.</li>
+                                            <li><strong>Promotes Industrial Peace & Leadership:</strong> Eliminates rumors and disputes between management and trade unions.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-rose-950 mb-2">3. Major Barriers to Communication (2.5 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1 text-xs">
+                                            <li><strong>Semantic Barriers:</strong> Technical jargon, words with multiple meanings, badly expressed messages, and faulty translations.</li>
+                                            <li><strong>Psychological Barriers:</strong> Premature evaluation, lack of attention, emotional distrust, and poor retention.</li>
+                                            <li><strong>Organizational Barriers:</strong> Too many hierarchical levels causing message filtering, rigid rules, and lack of open-door policies.</li>
+                                            <li><strong>Personal Barriers:</strong> Fear of challenge to authority, unwillingness to share data, and poor listening habits.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Just as blood circulation sustains the human body, clear two-way communication sustains every function of a sound business organization.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 4: BUDGETARY CONTROL [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Lesson 8 • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">4. Budgetary Control: Meaning & Role in Large Enterprises [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Meaning (2M) + Cycle Diagram (1.5M) + 5 Control Mechanisms (4.5M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Meaning of Budgetary Control (2 Marks):</strong> According to <strong>CIMA (London)</strong>, <em>"Budgetary control is the establishment of budgets relating the responsibilities of executives to the requirements of a policy, and the continuous comparison of actual with budgeted results, either to secure by individual action the objective of that policy or to provide a basis for its revision."</em> Key functional budgets include <em>Sales, Production, Cash, Capital Expenditure, and Master Budgets</em>.</p>
+
+                                <!-- SVG DIAGRAM: BUDGETARY CONTROL LOOP -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 4.3: Budgetary Control Closed-Loop Mechanism</div>
+                                    <svg viewBox="0 0 740 95" class="w-full max-w-3xl mx-auto h-auto">
+                                        <rect x="10" y="20" width="155" height="52" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+                                        <text x="87" y="43" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">1. Set Functional</text>
+                                        <text x="87" y="58" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">&amp; Master Budgets</text>
+                                        <line x1="165" y1="46" x2="198" y2="46" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="202" y="20" width="155" height="52" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+                                        <text x="279" y="43" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">2. Record Actual</text>
+                                        <text x="279" y="58" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Performance</text>
+                                        <line x1="357" y1="46" x2="390" y2="46" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="394" y="20" width="155" height="52" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+                                        <text x="471" y="43" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">3. Variance Analysis</text>
+                                        <text x="471" y="58" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">(Budget vs Actual)</text>
+                                        <line x1="549" y1="46" x2="582" y2="46" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+
+                                        <rect x="586" y="20" width="144" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+                                        <text x="658" y="43" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">4. Corrective Action</text>
+                                        <text x="658" y="58" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">&amp; Budget Revision</text>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-bold text-indigo-950 mb-2">2. How Budgets Ensure Effective Control in Large Enterprises (4.5 Marks)</h5>
+                                    <ol class="list-decimal pl-5 space-y-1.5 text-xs">
+                                        <li><strong>Clear Quantitative Targets Across Divisions:</strong> Translates broad corporate goals into exact rupee/unit targets for hundreds of branches and departments.</li>
+                                        <li><strong>Synchronizes Complex Multi-Unit Operations:</strong> Ensures Production, Purchase, Sales, and Cash budgets align seamlessly so raw materials and liquidity never run dry.</li>
+                                        <li><strong>Cost Consciousness & Prevention of Wasteful Spending:</strong> Prohibits unauthorized expenditure beyond sanctioned limits, instilling financial discipline across hierarchies.</li>
+                                        <li><strong>Enables Management by Exception (MBE):</strong> Variance reports immediately flag adverse cost overruns or revenue shortfalls so top executives focus only on critical deviations.</li>
+                                        <li><strong>Objective Responsibility Accounting & Appraisal:</strong> Fixes clear accountability on divisional heads (Cost, Profit, and Investment centers) for objective performance evaluation.</li>
+                                    </ol>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>3. Conclusion (1 Mark):</strong> In large decentralized corporations, budgetary control bridges planning and controlling—providing top management with real-time financial visibility without micromanagement.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- UNIT IV — PART B -->
+                <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center gap-2 border-b-2 border-sky-300 pb-2 mb-5">
+                        <span class="bg-sky-800 text-white text-xs font-extrabold uppercase px-2.5 py-1 rounded">Unit IV • Part B</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-sky-950">Other High-Yield Syllabus Topics (Detailed Exam Notes)</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-800 leading-relaxed">
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">1. Other Motivation Theories & Incentives</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Maslow's Need Hierarchy (1943):</strong> 5 ascending levels—<em>Physiological ➔ Safety ➔ Social ➔ Esteem ➔ Self-Actualization</em>. A satisfied need ceases to motivate; higher needs emerge next.</li>
+                                <li><strong>J. Stacy Adams' Equity Theory (1963):</strong> Employees compare their ratio of <em>Outcomes (pay, recognition) to Inputs (effort, skill)</em> against peers. Perceived underpayment triggers demotivation, reduced effort, or turnover.</li>
+                                <li><strong>McGregor's Theory X & Theory Y:</strong> <em>Theory X</em> assumes workers dislike work and require strict autocratic control; <em>Theory Y</em> assumes work is natural and employees exercise self-direction under participative leadership.</li>
+                                <li><strong>Financial vs. Non-Financial Incentives:</strong> <em>Financial</em> (Bonus, Profit-sharing, ESOPs, PF) satisfy lower-order needs; <em>Non-Financial</em> (Recognition, Job Enrichment, Status, Career Growth) satisfy esteem & self-actualization needs.</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">2. Leadership Styles & Kelley's Followership Model</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Kurt Lewin's 3 Styles:</strong> <em>Autocratic</em> (centralized unilateral decisions), <em>Democratic/Participative</em> (consults team), and <em>Laissez-Faire/Free-Rein</em> (complete autonomy to experts).</li>
+                                <li><strong>Robert Kelley's Followership Model (5 Follower Types):</strong> Classifies followers along two axes—<em>Independent Critical Thinking</em> and <em>Active Engagement</em>:
+                                    (1) <strong>Exemplary / Star Followers:</strong> High critical thinking + high engagement (ideal partners);
+                                    (2) <strong>Conformist ("Yes-People"):</strong> Low critical thinking + high engagement (obey blindly);
+                                    (3) <strong>Passive ("Sheep"):</strong> Low on both (need constant pushing);
+                                    (4) <strong>Alienated Followers:</strong> High critical thinking + low engagement (cynical skeptics);
+                                    (5) <strong>Pragmatist / Survivor:</strong> Middle-of-the-road, plays safe.</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">3. Modern Communication & Role of IT / Social Media</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Directions of Flow:</strong> <em>Downward</em> (orders/policies), <em>Upward</em> (feedback/grievances), <em>Horizontal/Lateral</em> (peer coordination), <em>Diagonal</em> (cross-level), and informal <em>Grapevine</em>.</li>
+                                <li><strong>Role of IT & Social Media in Business Communication:</strong> Cloud collaboration tools (MS Teams, Slack, Zoom) enable real-time global remote work; corporate social media (LinkedIn, X, Instagram) powers employer branding, two-way customer service, and rapid crisis communication—requiring strict social media governance to curb misinformation.</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">4. Controlling Essentials & Non-Budgetary Techniques</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>5-Step Control Process:</strong> Set Standards ➔ Measure Actual Performance ➔ Compare Actual vs. Standards ➔ Analyze Deviations (using <em>Critical Point Control</em> & <em>Management by Exception</em>) ➔ Take Corrective Action.</li>
+                                <li><strong>Non-Budgetary Control Techniques:</strong> <em>PERT</em> (Programme Evaluation & Review Technique — probabilistic time estimates for R&D projects), <em>CPM</em> (Critical Path Method — deterministic cost-time optimization), <em>Ratio Analysis</em> (ROI, Liquidity, Debt-Equity), and <em>Management Audit</em>.</li>
+                                <li><strong>Planning-Controlling Relationship:</strong> Known as <em>"Siamese Twins"</em>—Planning looks ahead (sets standards); Controlling looks back (ensures compliance).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-700 px-4 py-3 rounded-r-xl text-xs text-indigo-950">
+                    <strong>🎯 Unit IV Exam Focus:</strong> Unit IV has rich theory content. Memorize 3 motivation theories (<em>Maslow, Herzberg, X & Y</em>), <em>Transactional vs. Transformational</em> table, <em>Kelley's Followership Model</em>, and <em>Budgetary/Non-budgetary control</em>.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- UNIT V: INDIAN ETHOS AND CONTEMPORARY ISSUES IN MANAGEMENT            -->
+        <!-- ===================================================================== -->
+        <section id="unit-5" class="unit-section bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-900 to-blue-800 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold serif-title">UNIT V: Indian Ethos and Contemporary Issues in Management</h2>
+                <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">Lessons 9, 10 & 11 | Weightage: 18 Marks (Any 2 × 9m)</span>
+            </div>
+
+            <div class="p-6 space-y-8">
+                <!-- UNIT V — PART A -->
+                <div class="bg-purple-50/60 border-2 border-purple-200 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center gap-2 border-b-2 border-purple-300 pb-2 mb-6">
+                        <span class="bg-purple-800 text-white text-xs font-extrabold uppercase px-2.5 py-1 rounded">Unit V • Part A</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-purple-950">Frequently Asked Exam Topics — Full 9-Mark Short Notes + Diagrams</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- TOPIC 1: LEARNING ORGANIZATION [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Lessons 10/11 • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">1. Learning Organization: Concept, Senge's 5 Disciplines & Benefits [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Concept (2M) + Diagram (1.5M) + 5 Disciplines (3.5M) + Benefits (1M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Concept (2 Marks):</strong> Popularized by <strong>Peter M. Senge</strong> in his landmark book <em>"The Fifth Discipline" (1990)</em>, a <strong>Learning Organization</strong> is an enterprise where people continually expand their capacity to create the results they truly desire, where new and expansive patterns of thinking are nurtured, and where collective aspiration is set free so members continuously learn how to learn together.</p>
+
+                                <!-- SVG DIAGRAM: PETER SENGE'S 5 DISCIPLINES -->
+                                <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                                    <div class="text-xs font-bold text-center text-indigo-950 uppercase mb-2">Fig 5.1: Peter Senge's Five Disciplines of a Learning Organization</div>
+                                    <svg viewBox="0 0 740 120" class="w-full max-w-3xl mx-auto h-auto">
+                                        <rect x="8" y="15" width="132" height="86" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+                                        <text x="74" y="38" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">1. Personal</text>
+                                        <text x="74" y="52" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Mastery</text>
+                                        <text x="74" y="70" text-anchor="middle" font-size="9" fill="#334155">Lifelong Individual</text>
+                                        <text x="74" y="83" text-anchor="middle" font-size="9" fill="#334155">Skill &amp; Growth</text>
+
+                                        <rect x="152" y="15" width="132" height="86" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+                                        <text x="218" y="38" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">2. Mental</text>
+                                        <text x="218" y="52" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Models</text>
+                                        <text x="218" y="70" text-anchor="middle" font-size="9" fill="#334155">Unlearning Old</text>
+                                        <text x="218" y="83" text-anchor="middle" font-size="9" fill="#334155">Biases &amp; Habits</text>
+
+                                        <rect x="296" y="15" width="132" height="86" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+                                        <text x="362" y="38" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">3. Shared</text>
+                                        <text x="362" y="52" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">Vision</text>
+                                        <text x="362" y="70" text-anchor="middle" font-size="9" fill="#334155">Genuine Collective</text>
+                                        <text x="362" y="83" text-anchor="middle" font-size="9" fill="#334155">Commitment</text>
+
+                                        <rect x="440" y="15" width="132" height="86" rx="8" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.6"/>
+                                        <text x="506" y="38" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#581c87">4. Team</text>
+                                        <text x="506" y="52" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#581c87">Learning</text>
+                                        <text x="506" y="70" text-anchor="middle" font-size="9" fill="#334155">Open Dialogue &amp;</text>
+                                        <text x="506" y="83" text-anchor="middle" font-size="9" fill="#334155">Joint Thinking</text>
+
+                                        <rect x="584" y="15" width="148" height="86" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+                                        <text x="658" y="38" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">5. Systems Thinking</text>
+                                        <text x="658" y="52" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b91c1c">(The 5th Discipline)</text>
+                                        <text x="658" y="70" text-anchor="middle" font-size="9" fill="#334155">Seeing Interconnected</text>
+                                        <text x="658" y="83" text-anchor="middle" font-size="9" fill="#334155">Whole Picture</text>
+                                    </svg>
+                                </div>
+
+                                <div class="text-xs space-y-1.5">
+                                    <p><strong>2. Peter Senge's Five Disciplines (3.5 Marks):</strong> (1) <em>Personal Mastery:</em> Employees continually clarify their personal vision and upgrade skills; (2) <em>Mental Models:</em> Challenging deeply held internal assumptions and rigid mindsets; (3) <em>Shared Vision:</em> Co-creating an inspiring future picture that commands genuine commitment rather than mere compliance; (4) <em>Team Learning:</em> Suspending ego in open dialogue so collective intelligence exceeds individual IQ; (5) <em>Systems Thinking (The Fifth Discipline):</em> Integrating the other four disciplines by understanding cause-and-effect interconnections across the entire organization.</p>
+                                    <p><strong>3. Organisational Benefits (1 Mark):</strong> Prevents strategic obsolescence, accelerates innovation, improves knowledge retention, and builds rapid adaptability during technological disruption.</p>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> In a fast-changing knowledge economy, an organization's ability to learn faster than its competitors is its only sustainable competitive advantage.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 2: WORKFORCE DIVERSITY & INCLUSION [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Lessons 10/11 • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">2. Workforce Diversity & Inclusion: Meaning, Challenges & Benefits [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Meaning (2M) + Benefits (3M) + Challenges & Remedies (3M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Meaning of Diversity vs. Inclusion (2 Marks):</strong> <strong>Workforce Diversity</strong> refers to the visible and invisible differences among employees in terms of <em>gender, age/generation, region, language, caste, religion, physical ability (PwD), and socio-economic background</em>. <strong>Inclusion</strong> goes a step further—creating an equitable, psychologically safe workplace culture where every diverse employee feels respected, valued, and empowered to participate in decisions (<em>"Diversity is being invited to the party; Inclusion is being asked to dance"</em>).</p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-emerald-950 mb-2">2. Benefits in Modern Workplaces (3 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Superior Creativity & Innovation:</strong> Varied life experiences generate fresh perspectives and prevent narrow groupthink.</li>
+                                            <li><strong>Deeper Market & Customer Insight:</strong> A diverse workforce understands regional, linguistic, and cultural nuances of diverse Indian consumers.</li>
+                                            <li><strong>Wider Talent Pool & Lower Attrition:</strong> Inclusive employers attract top talent across demographics and enjoy higher employee loyalty.</li>
+                                            <li><strong>Stronger ESG & Global Brand Reputation:</strong> Enhances corporate governance ratings and appeal to global clients and investors.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-rose-950 mb-2">3. Challenges & Managerial Remedies (3 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Unconscious Bias & Stereotyping:</strong> Prejudice in hiring or promotions. <em>Remedy:</em> Blind resume screening and diversity sensitization training.</li>
+                                            <li><strong>Communication & Linguistic Friction:</strong> Misunderstandings across regions/generations. <em>Remedy:</em> Active listening workshops and inclusive team norms.</li>
+                                            <li><strong>Tokenism Without Real Inclusion:</strong> Hiring diverse staff without giving them voice or leadership roles. <em>Remedy:</em> Employee Resource Groups (ERGs), mentorship, and equal-pay audits.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Managing Diversity, Equity, and Inclusion (DEI) is no longer just a moral duty—it is a proven strategic driver of innovation and organizational resilience.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 3: FLEXI-TIME & WORK-LIFE BALANCE [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Lessons 10/11 • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">3. Flexi-Time & Work-Life Balance: Meaning & Advantages [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Meaning (2M) + Employee Advantages (3M) + Employer Advantages (3M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Meaning (2 Marks):</strong> <strong>Flexi-Time</strong> is a flexible work-scheduling arrangement where employees complete their required daily/weekly working hours by choosing their own arrival and departure times around a fixed "core period" (e.g., 11 AM–3 PM). <strong>Work-Life Balance (WLB)</strong> refers to maintaining a healthy, sustainable equilibrium between professional career demands and personal, family, health, and social responsibilities.</p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-blue-950 mb-2">2. Advantages for Employees (3 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Reduced Stress & Burnout:</strong> Eliminates anxiety over minor traffic delays and supports better mental and physical well-being.</li>
+                                            <li><strong>Better Family & Caregiving Harmony:</strong> Enables employees to attend to child care, elderly parents, and personal commitments without sacrificing career growth.</li>
+                                            <li><strong>Time & Commute Cost Savings:</strong> Traveling during off-peak hours saves hours of daily metro/road congestion and fuel expenses.</li>
+                                            <li><strong>Higher Autonomy & Job Satisfaction:</strong> Working during personal peak energy hours boosts confidence and ownership.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-emerald-950 mb-2">3. Advantages for Employers (3 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Lower Absenteeism & Employee Turnover:</strong> Satisfied employees take fewer unscheduled leaves and stay longer, cutting recruitment/training costs.</li>
+                                            <li><strong>Higher Output & Productivity:</strong> Energized, stress-free staff deliver higher work quality and focus.</li>
+                                            <li><strong>Extended Customer Service Coverage:</strong> Staggered employee schedules allow firms to serve clients across broader hours without overtime pay.</li>
+                                            <li><strong>Attraction of Diverse Talent:</strong> Appeals strongly to skilled working parents, women professionals, and Gen-Z talent.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Flexi-time and Work-Life Balance transform workplace culture from "hours clocked at a desk" to "results delivered"—creating a healthier, more loyal workforce.</p>
+                            </div>
+                        </article>
+
+                        <!-- TOPIC 4: LEARNINGS FROM RAMAYANA & GITA [9M] -->
+                        <article class="topic-card bg-white rounded-xl p-6 border border-purple-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded">Lesson 9 • 9-Mark Answer</span>
+                                    <h4 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">4. Management Learnings from Ramayana & Bhagavad Gita [9m]</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Rubric: Intro (1.5M) + Bhagavad Gita Lessons (3.5M) + Ramayana Lessons (3M) + Conclusion (1M)</span>
+                            </div>
+
+                            <div class="text-sm text-slate-800 space-y-3 leading-relaxed">
+                                <p><strong>1. Introduction (1.5 Marks):</strong> Ancient Indian epics—the <strong>Shrimad Bhagavad Gita</strong> and <strong>Valmiki's Ramayana</strong>—serve as timeless manuals on ethical leadership, Dharma (righteous duty), emotional intelligence, and stakeholder-centric governance for modern managers.</p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-amber-950 mb-2">2. Key Learnings from the Bhagavad Gita (3.5 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Nishkama Karma (Selfless Action):</strong> <em>"Karmanye vadhikaraste ma phaleshu kadachana"</em> — Focus 100% on excellence in duty rather than anxious attachment to outcomes, eliminating performance burnout.</li>
+                                            <li><strong>Yogah Karmasu Kaushalam:</strong> Excellence, precision, and integrity in work itself is true spirituality.</li>
+                                            <li><strong>Sthitaprajna (Emotional Equanimity):</strong> A true leader stays calm and balanced amidst profit and loss, praise and criticism.</li>
+                                            <li><strong>Swadharma (Role Clarity):</strong> Performing one's assigned duty wholeheartedly according to one's core competence rather than imitating others.</li>
+                                            <li><strong>Loksangraha (Welfare of Society):</strong> Aligning business profit with public good and social harmony.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-indigo-950 mb-2">3. Key Learnings from the Ramayana (3 Marks)</h5>
+                                        <ul class="list-disc pl-4 space-y-1.5 text-xs">
+                                            <li><strong>Servant & Stakeholder Leadership (Ram Rajya):</strong> Placing public and stakeholder welfare above personal comfort and ego.</li>
+                                            <li><strong>Integrity & Honouring Commitments:</strong> <em>"Pran jaaye par vachan na jaaye"</em> — upholding contracts, trust, and ethical governance at any personal cost.</li>
+                                            <li><strong>Participative Consultation & Empathy:</strong> Lord Rama consulted his council, ministers, and allies (Vibhishana, Sugriva, Jambavan) before major strategic moves.</li>
+                                            <li><strong>Teamwork, Empowerment & Execution (Hanuman):</strong> Delegating critical missions with trust—exemplified by Hanuman's agility, resourcefulness, and ego-free execution in Lanka.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bg-slate-100 px-3.5 py-2 rounded-lg text-xs"><strong>4. Conclusion (1 Mark):</strong> Integrating Gita's inner self-mastery with Ramayana's ethical governance equips modern leaders to build sustainable, value-driven enterprises.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- UNIT V — PART B -->
+                <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center gap-2 border-b-2 border-sky-300 pb-2 mb-5">
+                        <span class="bg-sky-800 text-white text-xs font-extrabold uppercase px-2.5 py-1 rounded">Unit V • Part B</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-sky-950">Other High-Yield Syllabus Topics (Detailed Exam Notes)</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-800 leading-relaxed">
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">1. Indian Ethos & Subaltern Management Ideas</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Holistic Management:</strong> Unites mind, body, intellect & spirit; <em>"Work is Worship"</em>; <em>"Vasudhaiva Kutumbakam"</em>; self-management before managing others; <em>Triguna</em> balance (Sattva, Rajas, Tamas).</li>
+                                <li><strong>Subaltern Management Ideas from India:</strong> Indigenous grassroots wisdom from everyday Indian institutions—<em>Mumbai Dabbawalas</em> (Six Sigma-level supply chain precision without IT), <em>Amul</em> (cooperative empowerment of millions of rural farmers), <em>SEWA</em>, and <em>Jugaad / Frugal Innovation</em> (doing more with scarce resources for mass affordability).</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">2. Operations & Quality Tools (BPR, Six Sigma, SCM)</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Business Process Re-engineering (BPR — Hammer & Champy):</strong> Fundamental rethinking and radical "clean-slate" redesign of core processes to achieve dramatic leaps in cost, quality, and speed.</li>
+                                <li><strong>Six Sigma (DMAIC — Motorola):</strong> Data-driven quality methodology aiming for near-perfection (≤<strong>3.4 defects per million opportunities</strong>) via <em>Define, Measure, Analyze, Improve, Control</em>.</li>
+                                <li><strong>Supply Chain Management (SCM):</strong> End-to-end integration of raw material sourcing, manufacturing, warehousing, and logistics to deliver superior customer value at minimum cost.</li>
+                            </ul>
+                        </div>
+
+                        <div class="topic-card bg-white rounded-xl p-4 border border-sky-200 space-y-1.5">
+                            <h4 class="font-extrabold text-sm text-sky-950">3. New Work Models (Gig, WFH & Co-Working)</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong>Freelancing / Gig Economy:</strong> Labour market driven by short-term contracts, independent freelancing, and digital platform work (Zomato, Swiggy, Uber, Upwork)—offers high worker autonomy and converts fixed payroll into variable cost for firms, though lacks traditional job security.</li>
+                                <li><strong>Work From Home (WFH) / Hybrid Model:</strong> Remote digital work saving commute time & office real estate while widening talent access.</li>
+                                <li><strong>Co-sharing / Co-working Spaces:</strong> Shared plug-and-play office hubs (WeWork, Awfis) lowering overhead costs and fostering startup networking.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-700 px-4 py-3 rounded-r-xl text-xs text-indigo-950">
+                    <strong>🎯 Unit V Exam Focus:</strong> Highest ROI Unit! You only need to attempt ANY 2 short notes out of 5. Mastering 6–7 crisp 2-page frameworks from Unit V guarantees an easy 15–17/18 marks.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 3: MASTER PRIORITY MATRIX (TIER A vs TIER B)                  -->
+        <!-- ===================================================================== -->
+        <section id="priority-matrix" class="unit-section bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white px-6 py-4">
+                <h2 class="text-xl sm:text-2xl font-extrabold serif-title">3. Master Priority Matrix (What to Guarantee First)</h2>
+            </div>
+
+            <div class="p-6">
+                <div class="overflow-x-auto rounded-xl border border-slate-300">
+                    <table class="w-full border-collapse text-left text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-blue-900 text-white">
+                                <th class="px-4 py-3 border border-blue-800 w-56">Priority Tier</th>
+                                <th class="px-4 py-3 border border-blue-800">Topics Across Units I – V (Strictly Mapped)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-purple-50/70">
+                                <td class="px-4 py-4 border border-slate-300 font-extrabold text-purple-950 align-top">
+                                    Tier A (Must-Do / Core Exam Topics)
+                                </td>
+                                <td class="px-4 py-4 border border-slate-300 text-slate-800 leading-relaxed">
+                                    Brick & Mortar vs Click/Brick & Click; Franchising; Ownership Choice; Coordination; MSME Problems & Govt. Policy; Business Environment & CSR; Strategic Planning; Decision-Making Techniques; Formal/Informal Groups; Product/Matrix Structures; Herzberg & Maslow; Transactional vs Transformational Leadership; Communication; Budgetary Control; Gita/Ramayana; Learning Org; Diversity; Flexi-time & WLB.
+                                </td>
+                            </tr>
+                            <tr class="bg-sky-50/70">
+                                <td class="px-4 py-4 border border-slate-300 font-extrabold text-sky-950 align-top">
+                                    Tier B (High-Probability Next)
+                                </td>
+                                <td class="px-4 py-4 border border-slate-300 text-slate-800 leading-relaxed">
+                                    Managerial Competencies; Outsourcing; Business vs Social Entrepreneurship; Centralisation vs Decentralisation; Virtual & Project Structures; McGregor X & Y; Equity Theory; Kelley's Followership Model; Role of IT/Social Media; Planning-Controlling Link; BPR; Six Sigma; SCM; Freelancing & Co-working.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+<script>
+async function exportFullPDF() {
+    const btn = document.getElementById('pdfExportBtn');
+    const element = document.getElementById('notesDocument');
+    const originalLabel = btn.innerHTML;
+
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Saving...';
+
+    try {
+        if (typeof html2pdf !== 'undefined') {
+            const opt = {
+                margin: [8, 8, 8, 8],
+                filename: 'BOM_Complete_Unit_Wise_Notes_Units_1_to_5.pdf',
+                image: { type: 'jpeg', quality: 0.96 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+            await html2pdf().set(opt).from(element).save();
+        } else {
+            window.print();
+        }
+    } catch (err) {
+        console.error('PDF export error:', err);
+        window.print();
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalLabel;
+    }
+}
+
+window.addEventListener('load', () => {
+    const action = new URLSearchParams(window.location.search).get('action');
+    if (action === 'download') {
+        void exportFullPDF();
+    } else if (action === 'print') {
+        window.setTimeout(() => window.print(), 300);
+    }
+});
+</script>
+</body>
+</html>

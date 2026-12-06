@@ -5,6 +5,7 @@ FreeDU hosts Delhi University B.Com Semester 1 notes and exam preparation PDFs.
 - `Code/index.html` is the website entry point.
 - `pdf/BOM (Sem 1)/Lessons/` contains the 11 lesson PDFs.
 - `pdf/BOM (Sem 1)/PYQs/` contains the lesson-wise solved previous-year questions.
+- `pdf/BOM (Sem 1)/PYQs/PYQ_answer_Script.html` includes unit-wise exam answers with print and FreeDU-branded PDF export.
 - `pdf/BOM (Sem 1)/Master_Marking_Scheme/` contains the course marking scheme.
 
 Use the site's download buttons to add the FreeDU logo to PDFs and view transfer progress.
