@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 1 Handwritten Exam Notes - Indian Contract Act, 1872</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Handwritten & Clean Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-blue: #163269;
+      --ink-black: #1e293b;
+      --ink-red: #b91c1c;
+      --ink-green: #15803d;
+      --ink-purple: #6d28d9;
+      --rule-line: #cbd5e1;
+      --margin-red: #fca5a5;
+    }
+
+    body {
+      background: #e2e8f0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ruled Notebook Sheet Styling */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+        repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      background-size: 100% 100%, 100% 32px;
+      line-height: 32px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      }
+    }
+
+    /* Handwritten Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+
+    .hand-sub {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+    }
+
+    .ink-blue { color: #163269; }
+    .ink-red { color: #b91c1c; }
+    .ink-green { color: #15803d; }
+    .ink-purple { color: #6d28d9; }
+
+    /* Highlighter Pen Effects */
+    .hl-yellow {
+      background-color: #fef08a;
+      padding: 0 2px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .hl-pink {
+      background-color: #fbcfe8;
+      padding: 0 2px;
+      border-bottom: 2px solid #ec4899;
+    }
+
+    .hl-green {
+      background-color: #bbf7d0;
+      padding: 0 2px;
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .hl-blue {
+      background-color: #bfdbfe;
+      padding: 0 2px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    /* Sticky Note Card */
+    .sticky-note {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.35deg);
+    }
+
+    .case-box {
+      background: #f0fdf4;
+      border: 1.5px dashed #16a34a;
+      border-radius: 12px;
+    }
+
+    /* Handwritten Table */
+    .hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 1.02rem;
+      line-height: 1.45;
+    }
+
+    .hand-table th {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 1.5px solid #64748b;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .hand-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+
+    .hand-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Single Centered Watermark Overlay (Active during Print) */
+    .watermark-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 12mm 12mm 12mm 18mm !important;
+      }
+      .watermark-layer {
+        display: flex !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-footer { display: none; }
+    @media print {
+      .print-footer {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 2mm;
+        text-align: center;
+        font: 700 8pt Arial, sans-serif;
+        color: rgba(30, 41, 59, 0.72);
+        z-index: 10000;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200">
+
+  <!-- Single Centered Watermark Overlay (Active during Print) -->
+  <div id="watermarkOverlay" class="watermark-layer" aria-hidden="true">
+    <svg width="560" height="440" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.14; transform: rotate(-22deg);">
+      <g transform="translate(190, 12) scale(0.9)">
+        <polygon points="100,12 182,42 100,72 18,42" fill="#0A2540"/>
+        <path d="M54,58 L54,84 Q100,98 146,84 L146,58 L100,76 Z" fill="#0A2540"/>
+        <line x1="168" y1="47" x2="168" y2="76" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="78" r="5.5" fill="#F97316"/>
+        <polygon points="168,81 160,104 176,104" fill="#F97316"/>
+        <path d="M22,84 Q62,84 86,98 L86,184 Q58,172 22,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M178,84 Q138,84 114,98 L114,184 Q142,172 178,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M8,100 L8,188 Q58,188 100,206 Q142,188 192,188 L192,100" fill="none" stroke="#0B63B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="102" width="76" height="10" rx="5" fill="#0B63B8"/>
+        <rect x="70" y="115" width="60" height="8" rx="4" fill="#0B63B8"/>
+        <line x1="80" y1="126" x2="80" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="100" y1="126" x2="100" y2="190" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="126" x2="120" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <text x="280" y="268" text-anchor="middle" font-family="'Fredoka', 'Kalam', sans-serif" font-size="68" font-weight="700" fill="#0A2540" letter-spacing="4">FreeDU</text>
+      <text x="280" y="330" text-anchor="middle" font-family="'Patrick Hand', monospace" font-size="30" font-weight="700" fill="#0B63B8" letter-spacing="3">2412091102 | Business Law</text>
+    </svg>
+  </div>
+
+  <!-- MAIN HANDWRITTEN NOTEBOOK CONTAINER -->
+  <main id="notesContainer" class="max-w-5xl mx-auto my-5 sm:my-7 rounded-2xl notebook-sheet pl-9 pr-4 sm:pl-20 sm:pr-10 py-8 text-[18px] sm:text-[19.5px]">
+
+    <!-- Top Notebook Header Box -->
+    <div class="border-2 border-blue-900 rounded-xl p-4 sm:p-5 bg-blue-50/75 mb-7 avoid-break">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-blue-300 pb-2 mb-2">
+        <span class="text-sm font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-md border border-red-300">Unit I • Lesson 1</span>
+        <span class="text-sm font-bold text-blue-900 bg-yellow-200 px-3 py-0.5 rounded-md border border-amber-400">B.Com (Prog.) / B.Com (Hons.) — DU SOL</span>
+      </div>
+      <h1 class="hand-title text-3xl sm:text-4xl text-center underline decoration-wavy decoration-amber-500 my-1">
+        THE INDIAN CONTRACT ACT, 1872
+      </h1>
+      <p class="text-center text-slate-700 text-base sm:text-lg mt-1">
+        Complete Handwritten Exam Revision Notes • Sections 1 to 30 &amp; Section 56 • Case Laws, Diagrams &amp; Distinctions
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.2 - 1.4: INTRODUCTION, NATURE & ESSENTIALS      -->
+    <!-- ========================================================= -->
+    <section id="sec-intro" class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        1.1 – 1.4 Introduction, Scope &amp; Nature of Contract
+      </h2>
+
+      <ul class="list-disc pl-6 space-y-1.5">
+        <li>
+          <span class="font-bold ink-blue">Commencement &amp; Extent (Sec. 1):</span> Came into force on <span class="hl-yellow font-bold">1st September, 1872</span>. Applies to the whole of India. <em>(Exam Alert: Study material prints a typo "1972" on p. 3—always write <strong>1st September, 1872</strong>!)</em>
+        </li>
+        <li>
+          <span class="font-bold ink-blue">Nature of the Act:</span>
+          <span class="hl-blue font-bold">Neither retrospective</span> (does not affect contracts made before 1 Sept 1872) <span class="hl-blue font-bold">nor exhaustive</span> (deals only with general principles of contract; does not override special Acts like Sale of Goods Act, Partnership Act, Transfer of Property Act, Negotiable Instruments Act, or valid local trade customs/usages like <em>Hundies</em>).
+        </li>
+        <li>
+          <span class="font-bold ink-blue">Application of English Law (1.3):</span> Where the Indian Contract Act or any other Indian statute is silent on a point, Indian courts apply rules of <span class="hl-green font-bold">English Common Law</span> so far as they suit Indian conditions.
+        </li>
+      </ul>
+
+      <!-- Core Definitions Box -->
+      <div class="mt-4 bg-amber-50/90 border-2 border-amber-400 rounded-xl p-4 avoid-break">
+        <h3 class="hand-title text-xl ink-red underline mb-2">Must-Memorize Statutory Definitions (Section 2):</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[17.5px]">
+          <div class="bg-white/90 p-3 rounded-lg border border-amber-200">
+            <span class="font-bold ink-blue">1. Proposal / Offer [Sec. 2(a)]:</span> When one person signifies to another his willingness to do or to abstain from doing anything, with a view to obtaining the assent of that other to such act or abstinence.
+          </div>
+          <div class="bg-white/90 p-3 rounded-lg border border-amber-200">
+            <span class="font-bold ink-blue">2. Promise [Sec. 2(b)]:</span> When the person to whom the proposal is made signifies his assent thereto, the proposal is said to be accepted. <span class="hl-yellow font-bold">A proposal, when accepted, becomes a promise.</span>
+          </div>
+          <div class="bg-white/90 p-3 rounded-lg border border-amber-200">
+            <span class="font-bold ink-blue">3. Promisor &amp; Promisee [Sec. 2(c)]:</span> The person making the proposal is the <strong>Promisor</strong>; the person accepting it is the <strong>Promisee</strong>.
+          </div>
+          <div class="bg-white/90 p-3 rounded-lg border border-amber-200">
+            <span class="font-bold ink-blue">4. Agreement [Sec. 2(e)]:</span> Every promise and every set of promises, forming the consideration for each other. <br/><span class="ink-purple font-bold">Agreement = Offer + Acceptance</span>
+          </div>
+          <div class="bg-white/90 p-3 rounded-lg border border-amber-200 md:col-span-2">
+            <span class="font-bold ink-red">5. Contract [Sec. 2(h)]:</span> <span class="hl-green font-bold">"An agreement enforceable by law is a contract."</span> <br/>
+            <span class="ink-blue font-bold">Contract = Agreement [Sec. 2(e)] + Enforceability by Law [Sec. 10]</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hand-drawn SVG Diagram 1: Agreement vs Contract Venn Diagram -->
+      <div class="my-5 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 1.1: Relationship Between Offer, Acceptance, Agreement &amp; Contract</p>
+        <svg viewBox="0 0 780 285" width="660" height="241" class="w-full h-auto min-w-[540px]" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="265" cy="142" rx="245" ry="128" fill="#FEF08A" fill-opacity="0.55" stroke="#CA8A04" stroke-width="3" stroke-dasharray="8,5"/>
+          <text x="265" y="44" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="18" fill="#854D0E">AGREEMENTS [Sec. 2(e)]</text>
+          <text x="265" y="70" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="14.5" fill="#713F12">• Social Agreements (Dinner invite)</text>
+          <text x="265" y="92" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="14.5" fill="#713F12">• Domestic Agreements (Balfour case)</text>
+          <text x="265" y="114" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="14.5" fill="#713F12">• Moral / Religious Pledges</text>
+
+          <ellipse cx="265" cy="192" rx="168" ry="62" fill="#BBF7D0" fill-opacity="0.95" stroke="#15803D" stroke-width="3"/>
+          <text x="265" y="185" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="18" fill="#14532D">CONTRACTS [Sec. 2(h)]</text>
+          <text x="265" y="211" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="15" fill="#166534">(Agreement + Legal Obligation + Sec. 10)</text>
+
+          <line x1="510" y1="142" x2="545" y2="142" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="545,137 555,142 545,147" fill="#1E293B"/>
+
+          <rect x="560" y="34" width="205" height="216" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="662" y="64" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16" fill="#1E40AF">FORMULA BOX</text>
+          <line x1="578" y1="74" x2="746" y2="74" stroke="#93C5FD" stroke-width="1.5"/>
+          <text x="662" y="102" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="15.5" fill="#1E3A8A">Offer [2(a)] + Acceptance [2(b)]</text>
+          <text x="662" y="126" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16" fill="#0369A1">= Promise [2(b)]</text>
+          <text x="662" y="156" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="15.5" fill="#1E3A8A">Promise + Consideration [2(d)]</text>
+          <text x="662" y="180" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16" fill="#B45309">= Agreement [2(e)]</text>
+          <text x="662" y="210" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="15.5" fill="#1E3A8A">Agreement + Enforceability</text>
+          <text x="662" y="234" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="17" fill="#15803D">= CONTRACT [2(h)]</text>
+        </svg>
+      </div>
+
+      <!-- Frequently Asked Exam Question Box -->
+      <div class="sticky-note p-4 rounded-xl my-4 avoid-break">
+        <p class="hand-title text-xl ink-red mb-1">★ Exam Favorite: "All contracts are agreements, but all agreements are not contracts." Explain!</p>
+        <p class="mb-2">
+          <strong>Agreement</strong> is a wider term than <strong>Contract</strong>. To become a contract, an agreement must give rise to a <span class="hl-yellow font-bold">legal obligation</span> (duty enforceable by law). Social, domestic, moral, or religious agreements lack the intention to create legal relations and hence are NOT contracts.
+        </p>
+        <div class="case-box p-3 text-[17px]">
+          <p class="font-bold ink-green">Landmark Case Laws:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Balfour v. Balfour (1919):</strong> Mr. Balfour (working in Ceylon) promised to pay £30/month to his wife in England for maintenance. Later he defaulted. <em>Held:</em> Wife could not recover because domestic arrangements between husband and wife do not intend legal consequences.</li>
+            <li><strong>Merrit v. Merrit (1970):</strong> Where spouses are <em>separated</em> and sign a written property/maintenance agreement, legal intention IS presumed and it is a valid contract.</li>
+            <li><strong>Rose &amp; Frank Co. v. Crompton Bros. (1925):</strong> A commercial agreement containing an explicit <em>"Honour Pledge Clause"</em> (stating it is not subject to legal jurisdiction in courts) is NOT a contract.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 1.4.2 Essential Elements of a Valid Contract (Section 10) -->
+      <h3 class="hand-title text-2xl ink-purple mt-5 mb-2">1.4.2 Essential Elements of a Valid Contract (Section 10)</h3>
+      <p class="italic text-slate-700 mb-2">
+        "All agreements are contracts if they are made by the free consent of parties competent to contract, for a lawful consideration and with a lawful object, and are not hereby expressly declared to be void." — <strong>Sec. 10</strong>
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 avoid-break">
+        <div class="bg-white/90 border border-blue-200 rounded-lg p-3">
+          <p><span class="font-bold ink-blue">1. Two Parties &amp; Offer + Acceptance:</span> One person cannot contract with himself. Lawful offer by one &amp; valid acceptance by the other.</p>
+          <p class="mt-1"><span class="font-bold ink-blue">2. Intention to Create Legal Relations:</span> Commercial/legal intent must exist (not merely social).</p>
+          <p class="mt-1"><span class="font-bold ink-blue">3. Consensus ad idem (Sec. 13):</span> Meeting of minds—both parties must agree upon the same thing in the same sense at the same time.</p>
+          <p class="mt-1"><span class="font-bold ink-blue">4. Free Consent (Sec. 14):</span> Consent must NOT be caused by Coercion, Undue Influence, Fraud, Misrepresentation, or Mistake.</p>
+          <p class="mt-1"><span class="font-bold ink-blue">5. Competency of Parties (Sec. 11):</span> Major (18+), sound mind, and not disqualified by law.</p>
+        </div>
+        <div class="bg-white/90 border border-blue-200 rounded-lg p-3">
+          <p><span class="font-bold ink-blue">6. Lawful Consideration [Sec. 2(d) &amp; 23]:</span> <em>Quid pro quo</em> (something in return); must be real and lawful.</p>
+          <p class="mt-1"><span class="font-bold ink-blue">7. Lawful Object (Sec. 23):</span> Purpose must not be illegal, immoral, fraudulent, injurious, or opposed to public policy.</p>
+          <p class="mt-1"><span class="font-bold ink-blue">8. Not Expressly Declared Void:</span> Must not fall under Secs. 24–30 or 56 (e.g., restraint of marriage/trade, wager).</p>
+          <p class="mt-1"><span class="font-bold ink-blue">9. Certainty &amp; Possibility (Sec. 29 &amp; 56):</span> Meaning must be certain/capable of being made certain, and act must be possible to perform.</p>
+          <p class="mt-1"><span class="font-bold ink-blue">10. Legal Formalities:</span> Writing, attestation, or registration where required by law (e.g., sale of immovable property, Sec. 25(1) gift, Co. MOA/AOA).</p>
+        </div>
+      </div>
+
+      <!-- 1.4.3 Kinds / Classification of Contracts -->
+      <h3 class="hand-title text-2xl ink-purple mt-6 mb-2">1.4.3 Classification / Kinds of Contracts</h3>
+
+      <!-- SVG Diagram 2: Classification Mind-Map -->
+      <div class="my-3 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 1.2: Classification of Contracts (4 Bases)</p>
+        <svg viewBox="0 0 780 245" width="660" height="207" class="w-full h-auto min-w-[560px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="295" y="10" width="190" height="40" rx="10" fill="#1E3A8A"/>
+          <text x="390" y="36" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="18" fill="#FFFFFF">KINDS OF CONTRACTS</text>
+
+          <line x1="390" y1="50" x2="390" y2="72" stroke="#475569" stroke-width="2"/>
+          <line x1="105" y1="72" x2="675" y2="72" stroke="#475569" stroke-width="2"/>
+          <line x1="105" y1="72" x2="105" y2="90" stroke="#475569" stroke-width="2"/>
+          <line x1="295" y1="72" x2="295" y2="90" stroke="#475569" stroke-width="2"/>
+          <line x1="485" y1="72" x2="485" y2="90" stroke="#475569" stroke-width="2"/>
+          <line x1="675" y1="72" x2="675" y2="90" stroke="#475569" stroke-width="2"/>
+
+          <rect x="15" y="90" width="180" height="145" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="105" y="112" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#92400E">1. Validity / Enforceability</text>
+          <text x="26" y="134" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Valid Contract (Sec. 10)</text>
+          <text x="26" y="153" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Void Agreement [2(g)]</text>
+          <text x="26" y="172" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Void Contract [2(j)]</text>
+          <text x="26" y="191" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Voidable Contract [2(i)]</text>
+          <text x="26" y="210" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Illegal Agreement</text>
+          <text x="26" y="228" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Unenforceable Contract</text>
+
+          <rect x="208" y="90" width="174" height="145" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="295" y="112" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#166534">2. Mode of Creation</text>
+          <text x="218" y="138" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Express (Sec. 9):</text>
+          <text x="226" y="156" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Spoken or written words</text>
+          <text x="218" y="182" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Implied (Sec. 9):</text>
+          <text x="226" y="200" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">By conduct / circumstances</text>
+          <text x="226" y="218" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">(e.g., boarding public bus)</text>
+
+          <rect x="395" y="90" width="180" height="145" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="485" y="112" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#3730A3">3. Extent of Execution</text>
+          <text x="405" y="135" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Executed: Both performed</text>
+          <text x="405" y="155" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Executory: Future action</text>
+          <text x="405" y="177" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Unilateral: One performed,</text>
+          <text x="415" y="194" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">other's duty pending</text>
+          <text x="405" y="214" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Bilateral: Both pending</text>
+
+          <rect x="588" y="90" width="177" height="145" rx="10" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+          <text x="676" y="112" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#9D174D">4. Form (English Law)</text>
+          <text x="598" y="138" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Formal Contracts:</text>
+          <text x="606" y="156" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Under seal / of record</text>
+          <text x="606" y="173" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C">(Not recognized in India)</text>
+          <text x="598" y="198" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Simple Contracts:</text>
+          <text x="606" y="216" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Need consideration (India)</text>
+        </svg>
+      </div>
+
+      <ul class="list-disc pl-6 space-y-1 text-[18px]">
+        <li><span class="font-bold ink-blue">Void Agreement [Sec. 2(g)]:</span> Not enforceable by law from the very beginning (<em>void ab initio</em>), e.g., minor's agreement.</li>
+        <li><span class="font-bold ink-blue">Void Contract [Sec. 2(j)]:</span> Valid when made, but ceases to be enforceable later due to supervening impossibility or change in law.</li>
+        <li><span class="font-bold ink-blue">Voidable Contract [Sec. 2(i)]:</span> Enforceable at the option of one party (aggrieved party whose consent was not free), but NOT at the option of the other.</li>
+        <li><span class="font-bold ink-blue">Unenforceable Contract:</span> Good in substance, but cannot be enforced due to a technical defect (e.g., lack of proper stamp, writing, or registration).</li>
+      </ul>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.5: OFFER AND ACCEPTANCE                         -->
+    <!-- ========================================================= -->
+    <section id="sec-offer" class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        1.5 Offer (Proposal) and Acceptance (Sections 3–9)
+      </h2>
+
+      <!-- 1.5.1 Offer vs Invitation to Offer -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">1.5.1 Test of an Offer: Offer vs. Invitation to Offer</h3>
+      <p class="mb-2">
+        An <span class="hl-yellow font-bold">Offer [Sec. 2(a)]</span> is the <em>final expression of willingness</em> by the offeror to be bound if the other party accepts. An <span class="hl-pink font-bold">Invitation to Offer</span> is merely a preliminary step inviting others to make an offer (display of goods with price tags, catalogues, menus, auction notices, company prospectus, tender notices).
+      </p>
+
+      <div class="case-box p-3.5 mb-4 avoid-break">
+        <p class="font-bold ink-green underline mb-1">Key Case Laws on Offer vs. Invitation to Offer:</p>
+        <ul class="list-disc pl-5 space-y-1 text-[17.5px]">
+          <li><strong>Harvey v. Facey (1893) [Bumper Hall Pen Case]:</strong> Mere statement of lowest price ("Lowest price for Bumper Hall Pen £900") in reply to an enquiry is NOT an offer to sell; it is only supply of information.</li>
+          <li><strong>Pharmaceutical Society of Great Britain v. Boots Cash Chemists (1953):</strong> Display of goods with price tags in a self-service shop is an <em>invitation to offer</em>. The customer makes the offer at the cash counter, and the cashier accepts it.</li>
+          <li><strong>Harris v. Nickerson (1873):</strong> Advertisement of an auction sale is only a declaration of intention, not an offer; intending buyers cannot sue for travel expenses if the auction is cancelled.</li>
+          <li><strong>Carlill v. Carbolic Smoke Ball Co. (1893) [General Offer]:</strong> Company advertised £100 reward to anyone who contracted influenza after using its smoke ball as directed, and deposited £1,000 in bank to show sincerity. Mrs. Carlill used it, caught flu, and sued. <em>Held:</em> It was a valid <span class="hl-green font-bold">General Offer</span> to the world at large, accepted by performing the conditions; communication of acceptance was not required in advance.</li>
+        </ul>
+      </div>
+
+      <!-- 1.5.2 Essentials of a Valid Offer -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">1.5.2 Legal Rules / Essentials of a Valid Offer</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-white/90 border border-slate-300 rounded-xl p-3.5 mb-4 avoid-break text-[17.5px]">
+        <div><span class="font-bold ink-blue">1. Capable of Creating Legal Relations:</span> Social invites are not offers.</div>
+        <div><span class="font-bold ink-blue">2. Certain, Definite &amp; Not Vague (Sec. 29):</span> e.g., promise to buy "a horse" or pay "more if lucky" is void for uncertainty.</div>
+        <div><span class="font-bold ink-blue">3. Communicated to Offeree (Sec. 4):</span> Cannot accept an offer you don't know about! <em>(<strong>Lalman Shukla v. Gauri Dutt, 1913</strong> — servant found missing nephew before knowing of reward; cannot claim reward).</em></div>
+        <div><span class="font-bold ink-blue">4. Made with View to Obtain Assent:</span> Not mere casual enquiry or intention.</div>
+        <div><span class="font-bold ink-blue">5. Must NOT Contain Negative Condition:</span> Offeror cannot say "If you don't reply by Monday, I will presume acceptance" <em>(<strong>Felthouse v. Bindley</strong>)</em>.</div>
+        <div><span class="font-bold ink-blue">6. Special Terms Must Be Communicated:</span> Reasonable notice of printed conditions on tickets/receipts must be given at or before contract <em>(<strong>Parker v. South Eastern Railway</strong>; <strong>Olley v. Marlborough Court</strong>)</em>.</div>
+      </div>
+
+      <!-- 1.5.3 & 1.5.4 Tender, Cross Offers, Counter Offer -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 avoid-break text-[17px]">
+        <div class="bg-blue-50 border border-blue-300 rounded-xl p-3">
+          <p class="hand-title text-lg ink-blue underline">1.5.3 Tender (Standing Offer)</p>
+          <p><strong>Specific Tender:</strong> Offer to supply a definite quantity at once; accepted when order is placed.</p>
+          <p class="mt-1"><strong>Standing / Open Tender:</strong> Continuing offer to supply goods as &amp; when required over a period. Each order creates a separate contract; tender may be revoked before an order is placed.</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-300 rounded-xl p-3">
+          <p class="hand-title text-lg ink-red underline">1.5.4 Cross Offers</p>
+          <p>When two parties make <span class="hl-yellow font-bold">identical offers to each other in ignorance</span> of each other's offer (e.g., A writes to sell car for ₹2L; B writes to buy same car for ₹2L—letters cross in post).</p>
+          <p class="mt-1 font-bold ink-red">Effect: NO Contract! Two offers do not make an acceptance (Tinn v. Hoffman).</p>
+        </div>
+        <div class="bg-rose-50 border border-rose-300 rounded-xl p-3">
+          <p class="hand-title text-lg ink-purple underline">Counter Offer</p>
+          <p>When offeree accepts with <span class="hl-pink font-bold">modifications or variations</span> to original terms.</p>
+          <p class="mt-1 font-bold ink-purple">Effect: Operates as a REJECTION of the original offer + makes a fresh offer (Hyde v. Wrench).</p>
+        </div>
+      </div>
+
+      <!-- 1.5.5 Acceptance Rules -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">1.5.5 Acceptance [Sec. 2(b)] &amp; Its Essentials (Sec. 7)</h3>
+      <p class="italic text-slate-700 mb-2">Sir William Anson: <strong>"Acceptance is to an offer what a lighted match is to a train of gunpowder."</strong></p>
+      <ul class="list-disc pl-6 space-y-1 mb-4">
+        <li><span class="font-bold ink-blue">Absolute and Unqualified (Sec. 7(1)):</span> Must match the offer completely ("mirror image rule"); conditional acceptance is a counter-offer.</li>
+        <li><span class="font-bold ink-blue">Prescribed or Reasonable Mode (Sec. 7(2)):</span> Must be in the manner prescribed by offeror; if accepted otherwise, offeror must object within reasonable time or else he is deemed to have accepted it.</li>
+        <li><span class="font-bold ink-blue">Communicated to Offeror:</span> Mere mental assent or silence is NOT acceptance <em>(<strong>Brogden v. Metropolitan Railway Co.</strong>; <strong>Felthouse v. Bindley</strong>)</em>.</li>
+        <li><span class="font-bold ink-blue">By Proper Person:</span> Specific offer can be accepted ONLY by the person to whom it is made <em>(<strong>Boulton v. Jones</strong>)</em>; General offer can be accepted by anyone fulfilling its conditions.</li>
+        <li><span class="font-bold ink-blue">Within Prescribed / Reasonable Time:</span> Before the offer lapses or is revoked.</li>
+      </ul>
+
+      <!-- 1.5.6 Communication of Offer, Acceptance & Revocation (Sections 4 & 5) -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">1.5.6 Communication &amp; Revocation Rules (Sections 4 &amp; 5)</h3>
+
+      <!-- SVG Diagram 3: Timeline of Postal Communication & Revocation -->
+      <div class="my-3 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 1.3: Postal Rule — When Communication &amp; Revocation Are Complete (Secs. 4 &amp; 5)</p>
+        <svg viewBox="0 0 780 235" width="660" height="199" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="95" x2="730" y2="95" stroke="#1E3A8A" stroke-width="3.5" stroke-linecap="round"/>
+
+          <circle cx="90" cy="95" r="9" fill="#2563EB"/>
+          <text x="90" y="72" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#1E3A8A">1. A posts Offer</text>
+          <text x="90" y="122" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#475569">(10th Oct)</text>
+
+          <circle cx="275" cy="95" r="9" fill="#16A34A"/>
+          <text x="275" y="55" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#15803D">2. B receives Offer</text>
+          <text x="275" y="74" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#166534">Offer Comm. Complete (Sec. 4)</text>
+          <text x="275" y="122" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#475569">(12th Oct)</text>
+
+          <circle cx="480" cy="95" r="9" fill="#D97706"/>
+          <text x="480" y="55" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#B45309">3. B posts Acceptance</text>
+          <text x="480" y="74" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#92400E">Complete vs A (Offeror)</text>
+          <text x="480" y="122" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#475569">(14th Oct)</text>
+
+          <circle cx="685" cy="95" r="9" fill="#7C3AED"/>
+          <text x="685" y="55" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#6D28D9">4. A receives Accept.</text>
+          <text x="685" y="74" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#5B21B6">Complete vs B (Acceptor)</text>
+          <text x="685" y="122" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#475569">(16th Oct)</text>
+
+          <rect x="85" y="142" width="395" height="36" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+          <text x="282" y="165" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="14.5" fill="#991B1B">
+            A can REVOKE OFFER before B posts Acceptance (Before 14th Oct) — Sec. 5
+          </text>
+
+          <rect x="478" y="186" width="215" height="36" rx="8" fill="#F3E8FF" stroke="#7C3AED" stroke-width="1.8"/>
+          <text x="585" y="209" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="14" fill="#5B21B6">
+            B can REVOKE ACCEPTANCE before it reaches A (Before 16th)
+          </text>
+        </svg>
+      </div>
+
+      <ul class="list-disc pl-6 space-y-1 mb-3 text-[18px]">
+        <li><span class="font-bold ink-blue">Communication of Revocation (Sec. 4):</span> Complete <em>as against the person who makes it</em> when put into course of transmission; complete <em>as against the person to whom it is made</em> when it comes to his knowledge.</li>
+        <li><span class="font-bold ink-red">Contracts over Telephone / Telex / Instant Mode:</span> Postal rule does NOT apply! Contract is complete only when acceptance is <span class="hl-yellow font-bold">actually heard/received by the offeror</span>, and the contract is made at the place where acceptance is received <em>(<strong>Entores Ltd. v. Miles Far East Corp.</strong>; <strong>Bhagwandas v. Girdharilal</strong>)</em>.</li>
+      </ul>
+
+      <!-- 1.5.7 Modes of Revocation / Lapse of Offer (Sec. 6) -->
+      <div class="bg-slate-50 border-2 border-slate-400 rounded-xl p-3.5 avoid-break">
+        <p class="hand-title text-xl ink-blue mb-1">1.5.7 Modes of Revocation or Lapse of Offer (Section 6):</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[17.5px]">
+          <div><strong>1. By Notice of Revocation:</strong> Communicated by offeror before acceptance is complete against him.</div>
+          <div><strong>2. By Lapse of Time:</strong> Expiry of prescribed time, or reasonable time if none is prescribed <em>(<strong>Ramsgate Victoria Hotel v. Montefiore</strong>)</em>.</div>
+          <div><strong>3. By Non-Fulfilment of Condition Precedent:</strong> Offeree fails to satisfy a condition attached to the offer.</div>
+          <div><strong>4. By Death or Insanity of Offeror:</strong> If the fact of death/insanity comes to offeree's knowledge <em>before</em> acceptance.</div>
+          <div><strong>5. By Counter Offer:</strong> Modifies original terms and destroys original offer.</div>
+          <div><strong>6. By Failure to Accept in Prescribed Mode:</strong> And offeror gives notice of rejection.</div>
+          <div class="sm:col-span-2"><strong>7. By Subsequent Illegality or Destruction of Subject Matter:</strong> Before acceptance takes place.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.6: CAPACITY OF PARTIES (SECTIONS 11 & 12)       -->
+    <!-- ========================================================= -->
+    <section id="sec-capacity" class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        1.6 Capacity of Parties (Sections 11 &amp; 12)
+      </h2>
+
+      <p class="mb-2">
+        <strong>Section 11:</strong> Every person is competent to contract who is: <span class="hl-green font-bold">(1) of the age of majority</span> according to the law to which he is subject (<strong>18 years</strong> under Indian Majority Act, 1875), <span class="hl-green font-bold">(2) of sound mind</span>, and <span class="hl-green font-bold">(3) not disqualified from contracting</span> by any law to which he is subject (e.g., alien enemies, foreign sovereigns/ambassadors, convicts undergoing imprisonment, insolvents, statutory corporations beyond MOA).
+      </p>
+
+      <!-- 1.6.1 & 1.6.2 Law Relating to Minor's Agreements -->
+      <div class="bg-rose-50/90 border-2 border-rose-400 rounded-xl p-4 my-3">
+        <h3 class="hand-title text-2xl ink-red underline mb-2">1.6.2 Law Relating to Minor's Agreement (Very Important for Exam!)</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-[18px]">
+          <li>
+            <span class="font-bold ink-red">1. Agreement is Void Ab Initio (Void from the Very Beginning):</span>
+            <div class="case-box p-2.5 my-1 text-[17px]">
+              <strong>Leading Case — Mohori Bibee v. Dharmodas Ghose (1903) [Privy Council]:</strong> Dharmodas Ghose (a minor) mortgaged his house to Brahmo Dutt (moneylender) for ₹20,000 and received ₹8,000. Later the minor sued to cancel the mortgage. Moneylender demanded refund of ₹8,000 under Sec. 64/65. <em>Held:</em> A minor's agreement is <span class="hl-yellow font-bold">absolutely void ab initio</span>, not merely voidable; therefore Sections 64 &amp; 65 do not apply and the moneylender could NOT recover the money.
+            </div>
+          </li>
+          <li><span class="font-bold ink-blue">2. Minor Can Be a Promisee or Beneficiary:</span> Although a minor cannot incur liability, he can enforce contracts made for his benefit (e.g., payee of a promissory note/cheque, mortgage in favour of minor, contract of apprenticeship/service if beneficial).</li>
+          <li><span class="font-bold ink-blue">3. No Ratification on Attaining Majority:</span> A minor cannot ratify an agreement made during minority after turning 18 because a void agreement cannot be validated by subsequent ratification (fresh contract requires fresh consideration).</li>
+          <li><span class="font-bold ink-blue">4. No Estoppel Against a Minor:</span> Even if a minor fraudulently misrepresents his age and induces another to contract, he is NOT estopped from pleading minority as a defence.</li>
+          <li><span class="font-bold ink-blue">5. Doctrine of Restitution (Specific Relief Act, Sec. 33):</span> If a minor obtains property/goods by misrepresenting his age, he can be compelled to restore it <em>only so long as the property/goods are traceable in his possession</em> (cash spent cannot be recovered).</li>
+          <li><span class="font-bold ink-blue">6. Liability for Necessaries (Sec. 68):</span> A minor is <span class="hl-green font-bold">never personally liable</span>, but <span class="hl-yellow font-bold">his estate/property is liable</span> to reimburse a person who supplies <em>necessaries suited to his condition in life</em> (food, clothing, shelter, education, medical expenses—NOT luxuries) to the minor or his dependents.</li>
+          <li><span class="font-bold ink-blue">7. Other Rules:</span> Minor cannot be declared <strong>insolvent</strong>; can be admitted to the <strong>benefits of partnership</strong> (Sec. 30, Partnership Act) with consent of all partners without personal liability; can act as an <strong>agent</strong> (Sec. 184) without personal liability to principal; <strong>parents/guardians</strong> are NOT liable for minor's contracts unless minor acted as their agent; <strong>no specific performance</strong> of minor's agreement.</li>
+        </ul>
+      </div>
+
+      <!-- 1.6.3 Sound Mind (Sec. 12) -->
+      <div class="bg-blue-50 border border-blue-300 rounded-xl p-3.5 avoid-break">
+        <h3 class="hand-title text-xl ink-blue mb-1">1.6.3 Disqualification by Insanity — Sound Mind (Section 12)</h3>
+        <p class="text-[17.5px]">
+          A person is of <strong>sound mind</strong> if, at the time of making the contract, he is capable of <span class="hl-blue font-bold">understanding it</span> and <span class="hl-blue font-bold">forming a rational judgment</span> as to its effect upon his interests.
+        </p>
+        <ul class="list-disc pl-5 mt-1 text-[17.5px]">
+          <li><strong>Usually of Unsound Mind (e.g., Lunatic in asylum):</strong> May contract during <span class="hl-green font-bold">lucid intervals</span> when he is of sound mind.</li>
+          <li><strong>Usually of Sound Mind (e.g., Drunken / Delirious person):</strong> Cannot contract while intoxicated or delirious to the extent of losing rational judgment.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.7 & 1.8: CONSIDERATION & LAWFUL OBJECT          -->
+    <!-- ========================================================= -->
+    <section id="sec-consideration" class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        1.7 &amp; 1.8 Consideration &amp; Lawful Object (Sections 2(d), 23, 24 &amp; 25)
+      </h2>
+
+      <p class="mb-2">
+        <span class="font-bold ink-blue">Meaning:</span> <em>Quid pro quo</em> ("something in return"). Sir Frederick Pollock: <em>"Consideration is the price for which the promise of the other is bought."</em>
+      </p>
+      <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-xl mb-3 text-[17.5px]">
+        <strong>Definition [Sec. 2(d)]:</strong> "When, at the desire of the promisor, the promisee or any other person has done or abstained from doing, or does or abstains from doing, or promises to do or to abstain from doing, something, such act or abstinence or promise is called a consideration for the promise."
+      </div>
+
+      <!-- 1.7.2 Essential Elements of Consideration -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">1.7.2 Essential Elements of Valid Consideration</h3>
+      <ul class="list-disc pl-6 space-y-1 mb-4 text-[18px]">
+        <li><span class="font-bold ink-blue">1. Must Move at the Desire of the Promisor:</span> Voluntary acts or acts done at a third party's request do not form valid consideration <em>(<strong>Durga Prasad v. Baldeo, 1880</strong> — market shops built at District Collector's order; shopkeeper's promise to pay commission held void)</em>.</li>
+        <li><span class="font-bold ink-blue">2. May Move from Promisee or Any Other Person ("Stranger to Consideration"):</span> In India, consideration may be furnished by a third party <em>(<strong>Chinnaya v. Ramayya, 1882</strong> — old lady gifted estate to daughter with condition to pay annuity to maternal uncle; held valid and enforceable by uncle)</em>.</li>
+        <li><span class="font-bold ink-blue">3. May Be Past, Present (Executed), or Future (Executory):</span> In Indian law, past voluntary service at promisor's desire is valid (unlike English law where past consideration is no consideration).</li>
+        <li><span class="font-bold ink-blue">4. Need Not Be Adequate (Explanation 2 to Sec. 25):</span> Must be <em>something of value</em> in the eyes of law, even if inadequate (though inadequacy may be evidence of unfree consent).</li>
+        <li><span class="font-bold ink-blue">5. Must Be Real, Not Illusory or Impossible:</span> Doing what one is already legally bound to do (public duty or existing contract with promisor) is not valid consideration <em>(<strong>Collins v. Godefroy</strong>; <strong>Stilk v. Myrick</strong>)</em>.</li>
+        <li><span class="font-bold ink-blue">6. Must Be Lawful (Sec. 23):</span> Not illegal, immoral, or opposed to public policy.</li>
+      </ul>
+
+      <!-- 1.7.3 "No Consideration, No Contract" & Exceptions (Section 25) -->
+      <div class="bg-emerald-50/90 border-2 border-emerald-500 rounded-xl p-4 mb-4">
+        <h3 class="hand-title text-2xl ink-green underline mb-1">1.7.3 "Ex nudo pacto non oritur actio" (No Consideration, No Contract) — Sec. 25 &amp; Exceptions</h3>
+        <p class="mb-2 text-[17.5px]">General Rule (Sec. 25): An agreement made without consideration is <span class="hl-pink font-bold">void</span>, EXCEPT in the following cases:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[17px]">
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+            <span class="font-bold ink-green">1. Natural Love and Affection [Sec. 25(1)]:</span> Valid if: (i) expressed in <strong>writing</strong>, (ii) <strong>registered</strong> under law, (iii) made out of <strong>natural love &amp; affection</strong>, and (iv) between parties standing in a <strong>near relation</strong> to each other <em>(<strong>Rajlukhy Dabee v. Bhootnath Mookerjee</strong> — quarrelled spouses lacked love/affection, so void)</em>.
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+            <span class="font-bold ink-green">2. Compensation for Past Voluntary Services [Sec. 25(2)]:</span> Promise to compensate wholly or in part a person who has <strong>already voluntarily done something</strong> for the promisor (or something which the promisor was legally compellable to do).
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+            <span class="font-bold ink-green">3. Promise to Pay Time-Barred Debt [Sec. 25(3)]:</span> Valid if made in <strong>writing</strong> and <strong>signed</strong> by the debtor or his authorized agent, to pay wholly or in part a debt barred by the Law of Limitation.
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+            <span class="font-bold ink-green">4. Other Statutory Exceptions:</span><br/>
+            • <strong>Completed Gift</strong> (Explanation 1 to Sec. 25)<br/>
+            • <strong>Contract of Agency</strong> (Sec. 185 — no consideration required)<br/>
+            • <strong>Gratuitous Bailment</strong> (Sec. 148) &amp; <strong>Remission</strong> (Sec. 63)<br/>
+            • <strong>Charity:</strong> If promisee incurs liability on faith of promised subscription <em>(<strong>Kedarnath v. Gorie Mohammad</strong>)</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.7.4 Doctrine of Privity of Contract -->
+      <div class="bg-white/95 border-2 border-indigo-300 rounded-xl p-4 mb-4 avoid-break">
+        <h3 class="hand-title text-xl ink-purple mb-1">1.7.4 Stranger to Contract (Doctrine of Privity of Contract) &amp; Its Exceptions</h3>
+        <p class="mb-2 text-[17.5px]">
+          <span class="hl-yellow font-bold">Rule:</span> A <strong>Stranger to Consideration</strong> CAN sue in India (<em>Chinnaya v. Ramayya</em>), but a <span class="hl-pink font-bold">Stranger to Contract CANNOT sue</span>, even if the contract is made for his benefit <em>(<strong>Dunlop Pneumatic Tyre Co. v. Selfridge &amp; Co.</strong>; <strong>Tweddle v. Atkinson</strong>)</em>.
+        </p>
+        <p class="font-bold ink-blue text-[17.5px]">Exceptions (When a Stranger to Contract CAN Sue):</p>
+        <ol class="list-decimal pl-6 text-[17px] grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+          <li><strong>Trust or Charge:</strong> Beneficiary under a trust/charge created on property <em>(<strong>Khwaja Muhammad Khan v. Husaini Begum</strong>)</em>.</li>
+          <li><strong>Marriage Settlement, Partition or Family Arrangements:</strong> Female members/dependents for marriage or maintenance expenses.</li>
+          <li><strong>Acknowledgement or Estoppel:</strong> Where promisor by conduct acknowledges liability to third party.</li>
+          <li><strong>Assignment of a Contract:</strong> Assignee of actionable claims/insurance policy.</li>
+          <li><strong>Contracts Entered Through an Agent:</strong> Principal can enforce contracts made by agent.</li>
+          <li><strong>Covenants Running with Land:</strong> Buyer of land bound by restrictions attached to land.</li>
+        </ol>
+      </div>
+
+      <!-- 1.8 Lawful Consideration & Object (Section 23 & 24) -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">1.8 When Consideration or Object is Unlawful (Section 23 &amp; 24)</h3>
+      <p class="mb-2 text-[17.5px]">Under <strong>Section 23</strong>, consideration or object is unlawful (and agreement is <strong>void</strong>) if:</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-[17px] avoid-break">
+        <div class="bg-red-50 border border-red-200 p-2.5 rounded-lg"><strong>1. Forbidden by Law:</strong> Punishable under criminal law or prohibited by special statutes.</div>
+        <div class="bg-red-50 border border-red-200 p-2.5 rounded-lg"><strong>2. Defeats Provisions of Any Law:</strong> Indirectly frustrates legislative intent (e.g., agreeing not to plead limitation).</div>
+        <div class="bg-red-50 border border-red-200 p-2.5 rounded-lg"><strong>3. Fraudulent:</strong> Made to cheat or defraud third parties/creditors.</div>
+        <div class="bg-red-50 border border-red-200 p-2.5 rounded-lg"><strong>4. Involves Injury to Person or Property:</strong> e.g., contract to assault or publish libel.</div>
+        <div class="bg-red-50 border border-red-200 p-2.5 rounded-lg"><strong>5. Court Regards It as Immoral:</strong> Sexual immorality or promoting extra-marital relations <em>(<strong>Pearce v. Brooks</strong>)</em>.</div>
+        <div class="bg-red-50 border border-red-200 p-2.5 rounded-lg"><strong>6. Opposed to Public Policy:</strong> Trading with alien enemy, stifling prosecution, maintenance &amp; champerty, sale of public offices, marriage brokerage, restraint of parental rights/personal liberty.</div>
+      </div>
+      <p class="mt-2 text-[17.5px]"><strong>Section 24:</strong> If <em>any part</em> of a single consideration for one or more objects, or any one of several considerations for a single object, is unlawful, the <span class="hl-pink font-bold">entire agreement is void</span> (unless the lawful part is severable).</p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.9 & 1.10: FREE CONSENT (SECTIONS 13 TO 22)      -->
+    <!-- ========================================================= -->
+    <section id="sec-consent" class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        1.9 &amp; 1.10 Free Consent (Sections 13–22)
+      </h2>
+
+      <p class="mb-3">
+        <strong>Consent (Sec. 13):</strong> Agreeing upon the same thing in the same sense (<em>consensus ad idem</em>). <br/>
+        <strong>Free Consent (Sec. 14):</strong> Consent is free when it is NOT caused by:
+        <span class="hl-pink font-bold">(1) Coercion [Sec. 15]</span>,
+        <span class="hl-yellow font-bold">(2) Undue Influence [Sec. 16]</span>,
+        <span class="hl-blue font-bold">(3) Fraud [Sec. 17]</span>,
+        <span class="hl-green font-bold">(4) Misrepresentation [Sec. 18]</span>, or
+        <span class="hl-purple font-bold">(5) Mistake [Secs. 20–22]</span>.
+      </p>
+
+      <!-- SVG Diagram 4: Free Consent Flowchart -->
+      <div class="my-3 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 1.4: Vitiating Elements of Free Consent &amp; Their Legal Effect</p>
+        <svg viewBox="0 0 780 215" width="660" height="182" class="w-full h-auto min-w-[560px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="265" y="8" width="250" height="36" rx="9" fill="#6D28D9"/>
+          <text x="390" y="31" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16" fill="#FFFFFF">CONSENT NOT FREE (Sec. 14)</text>
+
+          <line x1="390" y1="44" x2="390" y2="62" stroke="#475569" stroke-width="2"/>
+          <line x1="190" y1="62" x2="590" y2="62" stroke="#475569" stroke-width="2"/>
+          <line x1="190" y1="62" x2="190" y2="80" stroke="#475569" stroke-width="2"/>
+          <line x1="590" y1="62" x2="590" y2="80" stroke="#475569" stroke-width="2"/>
+
+          <rect x="25" y="80" width="330" height="122" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+          <text x="190" y="102" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15.5" fill="#991B1B">VOIDABLE CONTRACT (Secs. 19 &amp; 19A)</text>
+          <text x="40" y="124" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Coercion (Sec. 15) — Physical/IPC threat</text>
+          <text x="40" y="143" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Undue Influence (Sec. 16) — Moral/mental dominance</text>
+          <text x="40" y="162" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Fraud (Sec. 17) — Intentional deception (+ damages)</text>
+          <text x="40" y="181" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Misrepresentation (Sec. 18) — Innocent false statement</text>
+
+          <rect x="425" y="80" width="330" height="122" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <text x="590" y="102" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15.5" fill="#1E40AF">MISTAKE (Sections 20, 21 &amp; 22)</text>
+          <text x="440" y="125" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Bilateral Mistake of Fact (Sec. 20) → VOID</text>
+          <text x="440" y="146" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Unilateral Mistake of Fact (Sec. 22) → VALID</text>
+          <text x="440" y="167" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Mistake of Indian Law (Sec. 21) → VALID</text>
+          <text x="440" y="188" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Mistake of Foreign Law (Sec. 21) → VOID (like fact)</text>
+        </svg>
+      </div>
+
+      <!-- 1.9.3 Distinction Table 1: Coercion vs Undue Influence -->
+      <h3 class="hand-title text-2xl ink-purple mt-4 mb-2">1.9.3 Distinction Between Coercion (Sec. 15) &amp; Undue Influence (Sec. 16)</h3>
+      <div class="overflow-x-auto mb-5 avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">Basis</th>
+              <th style="width: 41%;">Coercion (Section 15)</th>
+              <th style="width: 41%;">Undue Influence (Section 16)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Nature of Force</strong></td>
+              <td>Involves <span class="hl-pink">physical force or threat</span> of committing an act forbidden by the Indian Penal Code (IPC) or unlawful detention of property.</td>
+              <td>Involves <span class="hl-yellow">moral or mental pressure</span> where one party is in a position to dominate the will of the other and obtains an unfair advantage.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Relationship</strong></td>
+              <td>No prior relationship between parties is necessary; parties may be complete strangers.</td>
+              <td>Some <span class="hl-blue">fiduciary or dominant relationship</span> must exist (e.g., doctor-patient, guru-disciple, lawyer-client, parent-child).</td>
+            </tr>
+            <tr>
+              <td><strong>3. By / Against Whom</strong></td>
+              <td>May proceed from a <strong>stranger</strong> to the contract and may be directed against a third party (e.g., threatening to harm promisor's son).</td>
+              <td>Must be exercised <strong>by or against a party</strong> to the contract (not a stranger).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Criminal Liability</strong></td>
+              <td>Involves a criminal act punishable under IPC (e.g., threat to commit suicide — <em>Chikham Ammiraju v. Seshamma</em>).</td>
+              <td>No criminal act or IPC offence is involved.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Legal Effect</strong></td>
+              <td><strong>Voidable</strong> at the option of the aggrieved party (Sec. 19); benefit received must be restored (Sec. 64).</td>
+              <td><strong>Voidable</strong> (Sec. 19A); Court may set it aside absolutely or upon just terms/conditions.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Burden of Proof</strong></td>
+              <td>Lies on the aggrieved party alleging coercion.</td>
+              <td>In fiduciary/unconscionable transactions, burden shifts to the <span class="hl-green">dominant party</span> to prove absence of undue influence.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 1.10.3 Distinction Table 2: Fraud vs Misrepresentation -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">1.10.3 Distinction Between Fraud (Sec. 17) &amp; Misrepresentation (Sec. 18)</h3>
+      <div class="bg-amber-50 border border-amber-300 rounded-lg p-2.5 mb-2 text-[17px]">
+        <strong>Note on Silence as Fraud (Explanation to Sec. 17):</strong> Mere silence as to facts likely to affect willingness is <strong>NOT fraud</strong>, UNLESS: (i) circumstances make it the <span class="hl-yellow font-bold">duty of the person keeping silence to speak</span> (contracts <em>uberrimae fidei</em> — utmost good faith like insurance, fiduciary relations, family settlements, marriage), OR (ii) silence is in itself <span class="hl-yellow font-bold">equivalent to speech</span>.
+      </div>
+      <div class="overflow-x-auto avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">Basis</th>
+              <th style="width: 41%;">Fraud (Section 17)</th>
+              <th style="width: 41%;">Misrepresentation (Section 18)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Intention</strong></td>
+              <td><span class="hl-pink">Intentional deception</span> — false statement made knowingly, without belief in its truth, or recklessly.</td>
+              <td><span class="hl-green">Innocent misstatement</span> — person genuinely believes the false statement to be true without intent to deceive.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Right to Sue for Damages</strong></td>
+              <td>Aggrieved party can rescind the contract <strong>AND sue for damages</strong> (tort of deceit).</td>
+              <td>Aggrieved party can only rescind the contract or ask for restitution; <strong>NO right to damages</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Defence of Means of Discovering Truth</strong></td>
+              <td>Available (except in fraud by silence): if party had means of discovering truth with ordinary diligence, contract is NOT voidable (Exception to Sec. 19).</td>
+              <td>Always available: if the other party could have discovered the truth with ordinary diligence, contract cannot be rescinded.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Nature of Wrong</strong></td>
+              <td>Amounts to a civil wrong (tort of deceit) in addition to vitiating consent.</td>
+              <td>Not a tort; merely renders consent unfree.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.11: VOID AGREEMENTS & WAGERING (SECS 24-30, 56) -->
+    <!-- ========================================================= -->
+    <section id="sec-void" class="mb-6">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        1.11 Expressly Declared Void Agreements &amp; Wager (Sections 24–30, 56)
+      </h2>
+
+      <!-- List of Expressly Declared Void Agreements -->
+      <div class="bg-cyan-50/85 border-2 border-cyan-500 rounded-xl p-4 mb-4 avoid-break">
+        <h3 class="hand-title text-xl ink-blue underline mb-2">List of Agreements Expressly Declared Void by the Act:</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[17.5px]">
+          <div><strong>1. Sec. 11 &amp; 20:</strong> Agreements by incompetent persons (minors/unsound mind) &amp; bilateral mistake of essential fact.</div>
+          <div><strong>2. Sec. 23 &amp; 24:</strong> Agreements with unlawful consideration or object (in whole or inseparable part).</div>
+          <div><strong>3. Sec. 25:</strong> Agreements without consideration (subject to statutory exceptions).</div>
+          <div><strong>4. Sec. 26 — Restraint of Marriage:</strong> Every agreement in restraint of marriage of any person, <span class="hl-green">other than a minor</span>, is void.</div>
+          <div><strong>5. Sec. 27 — Restraint of Trade:</strong> Every agreement by which anyone is restrained from exercising a lawful profession, trade, or business is void. <em>(Exceptions: Sale of goodwill within reasonable local limits; Partnership Act Secs. 11, 36, 54, 55; Service agreements during employment).</em></div>
+          <div><strong>6. Sec. 28 — Restraint of Legal Proceedings:</strong> Agreements restricting absolute right to enforce legal rights in ordinary courts or curtailing limitation period are void. <em>(Exceptions: Referring existing/future disputes to <strong>Arbitration</strong>).</em></div>
+          <div><strong>7. Sec. 29 — Uncertain Agreements:</strong> Agreements whose meaning is not certain or capable of being made certain are void.</div>
+          <div><strong>8. Sec. 30 &amp; 56:</strong> Wagering agreements (Sec. 30); Agreements to do impossible acts (Sec. 56).</div>
+        </div>
+      </div>
+
+      <!-- 1.11.1 Difference: Void Agreement vs Void Contract -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">1.11.1 Difference Between a Void Agreement &amp; a Void Contract</h3>
+      <div class="overflow-x-auto mb-5 avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 20%;">Basis</th>
+              <th style="width: 40%;">Void Agreement [Sec. 2(g)]</th>
+              <th style="width: 40%;">Void Contract [Sec. 2(j)]</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Meaning</strong></td>
+              <td>An agreement not enforceable by law from the very beginning (<em>void ab initio</em>).</td>
+              <td>A contract valid when formed, which later ceases to be enforceable by law.</td>
+            </tr>
+            <tr>
+              <td><strong>2. When Void</strong></td>
+              <td>Void from the moment it is made (e.g., agreement with a minor).</td>
+              <td>Valid initially; becomes void subsequently due to supervening impossibility or change in law.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Restitution (Sec. 65)</strong></td>
+              <td>Generally NOT available (if parties knew it was void, e.g., minor's agreement).</td>
+              <td>Available: any person who received advantage under it must restore it or compensate.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 1.11.2 Difference: Void vs Illegal Agreements -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">1.11.2 Difference Between Void &amp; Illegal Agreements</h3>
+      <div class="overflow-x-auto mb-5 avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 20%;">Basis</th>
+              <th style="width: 40%;">Void Agreement</th>
+              <th style="width: 40%;">Illegal Agreement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Scope</strong></td>
+              <td>Wider term: <span class="hl-yellow">all illegal agreements are void</span>, but all void agreements are not illegal (e.g., wager).</td>
+              <td>Narrower term: confined to agreements forbidden by law, criminal, or opposed to public policy.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Collateral Transactions</strong></td>
+              <td>Collateral transactions to a void agreement are <span class="hl-green">NOT affected</span> and remain valid.</td>
+              <td>Collateral transactions to an illegal agreement are <span class="hl-pink">tainted with illegality and become VOID</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Punishment</strong></td>
+              <td>Not punishable by law.</td>
+              <td>Parties may be punishable under criminal/penal law.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 1.11.4 - 1.11.8 Agreements by Way of Wager (Section 30) -->
+      <div class="bg-amber-50/90 border-2 border-amber-500 rounded-xl p-4 mb-4 avoid-break">
+        <h3 class="hand-title text-2xl ink-red underline mb-1">1.11.4 – 1.11.7 Agreements by Way of Wager (Section 30)</h3>
+        <p class="mb-2 text-[17.5px]">
+          <strong>Definition (Sir William Anson):</strong> A wager is a <span class="hl-yellow font-bold">promise to give money or money's worth upon the determination or ascertainment of an uncertain event</span> <em>(<strong>Carlill v. Carbolic Smoke Ball Co.</strong> — Hawkins J.)</em>.
+        </p>
+        <ul class="list-disc pl-5 space-y-1 text-[17.5px]">
+          <li><strong>Essentials of Wager:</strong> (1) Promise to pay money/money's worth, (2) Uncertain event (past, present, or future unknown to parties), (3) <span class="hl-pink font-bold">Mutual chances of gain or loss</span> (each party may win or lose), (4) Neither party has control over the event, (5) No other interest in the event except winning/losing the bet.</li>
+          <li><strong>Legal Effect (Sec. 30):</strong> Wagering agreements are <span class="hl-pink font-bold">VOID</span> (NOT illegal across India, except in Maharashtra &amp; Gujarat where they are declared illegal). No suit lies to recover anything won on a wager.</li>
+          <li><strong>Collateral Transactions (1.11.6):</strong> Since wager is merely void (not illegal), collateral transactions (e.g., a loan taken to pay a betting debt or brokerage on wagering) are <span class="hl-green font-bold">VALID</span> (except in Maharashtra &amp; Gujarat).</li>
+          <li><strong>Exceptions (Not Wagers):</strong> Horse race prizes of ₹500 or upwards (Exception to Sec. 30), crossword/literary/athletic competitions involving skill, commercial share/commodity transactions intending actual delivery, contracts of insurance.</li>
+        </ul>
+      </div>
+
+      <!-- 1.11.8 Distinction Table: Wagering Agreement vs Contingent Contract -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">1.11.8 Distinction Between Wagering Agreement (Sec. 30) &amp; Contingent Contract (Sec. 31)</h3>
+      <div class="overflow-x-auto avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 20%;">Basis</th>
+              <th style="width: 40%;">Wagering Agreement (Section 30)</th>
+              <th style="width: 40%;">Contingent Contract (Section 31)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Validity</strong></td>
+              <td>Absolutely <span class="hl-pink font-bold">VOID</span> under Section 30.</td>
+              <td>Completely <span class="hl-green font-bold">VALID</span> and enforceable if the event happens.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Reciprocal Promises</strong></td>
+              <td>Consists of mutual/reciprocal promises where one wins and the other loses.</td>
+              <td>May or may not contain reciprocal promises.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Interest of Parties</strong></td>
+              <td>Parties have <span class="hl-yellow">NO real interest</span> in the occurrence of the event except the stake/bet amount.</td>
+              <td>Parties have a <span class="hl-blue">real/insurable interest</span> in the subject matter (e.g., fire insurance policy).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Nature of Event</strong></td>
+              <td>The uncertain event is the <strong>sole determining factor</strong> of the agreement.</td>
+              <td>The future uncertain event is merely <strong>collateral / incidental</strong> to the contract.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Scope</strong></td>
+              <td>All wagering agreements are contingent in nature (narrower).</td>
+              <td>All contingent contracts are NOT wagering agreements (wider).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom Exam Checklist Footer -->
+    <footer class="mt-6 pt-3 border-t-2 border-dashed border-slate-400 flex flex-wrap justify-between items-center text-sm text-slate-600 avoid-break">
+      <span><strong>Quick Revision Tip:</strong> Always quote Section numbers + at least 1 landmark case per 8–10 mark answer!</span>
+      <span class="font-bold ink-blue">End of Lesson 1 Notes • Unit I (Indian Contract Act, 1872)</span>
+    </footer>
+
+  </main>
+  <div class="print-footer">FreeDU 2412091102 &amp; Business Law</div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => window.print(), { once: true });
+    }
+  </script>
+</body>
+</html>

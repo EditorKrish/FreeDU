@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 7 Handwritten Exam Notes - Meaning &amp; Incorporation of LLP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Handwritten & Clean Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-blue: #163269;
+      --ink-black: #1e293b;
+      --ink-red: #b91c1c;
+      --ink-green: #15803d;
+      --ink-purple: #6d28d9;
+      --rule-line: #cbd5e1;
+      --margin-red: #fca5a5;
+    }
+
+    body {
+      background: #e2e8f0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ruled Notebook Sheet Styling */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+        repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      background-size: 100% 100%, 100% 32px;
+      line-height: 32px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      }
+    }
+
+    /* Handwritten Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+
+    .ink-blue { color: #163269; }
+    .ink-red { color: #b91c1c; }
+    .ink-green { color: #15803d; }
+    .ink-purple { color: #6d28d9; }
+
+    /* Highlighter Pen Effects */
+    .hl-yellow {
+      background-color: #fef08a;
+      padding: 0 2px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .hl-pink {
+      background-color: #fbcfe8;
+      padding: 0 2px;
+      border-bottom: 2px solid #ec4899;
+    }
+
+    .hl-green {
+      background-color: #bbf7d0;
+      padding: 0 2px;
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .hl-blue {
+      background-color: #bfdbfe;
+      padding: 0 2px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    /* Sticky Note Card */
+    .sticky-note {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.3deg);
+    }
+
+    /* Handwritten Table */
+    .hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+      line-height: 1.42;
+    }
+
+    .hand-table th {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 1.5px solid #64748b;
+      padding: 8px 9px;
+      text-align: left;
+    }
+
+    .hand-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 6px 9px;
+      vertical-align: top;
+    }
+
+    .hand-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Single Centered Watermark Overlay (Active during Print) */
+    .watermark-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 12mm 12mm 12mm 18mm !important;
+      }
+      .watermark-layer {
+        display: flex !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-footer { display: none; }
+    @media print {
+      .print-footer {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 2mm;
+        text-align: center;
+        font: 700 8pt Arial, sans-serif;
+        color: rgba(30, 41, 59, 0.72);
+        z-index: 10000;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200">
+
+  <!-- Single Centered Watermark Overlay (Active during Print) -->
+  <div id="watermarkOverlay" class="watermark-layer" aria-hidden="true">
+    <svg width="560" height="440" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.14; transform: rotate(-22deg);">
+      <g transform="translate(190, 12) scale(0.9)">
+        <polygon points="100,12 182,42 100,72 18,42" fill="#0A2540"/>
+        <path d="M54,58 L54,84 Q100,98 146,84 L146,58 L100,76 Z" fill="#0A2540"/>
+        <line x1="168" y1="47" x2="168" y2="76" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="78" r="5.5" fill="#F97316"/>
+        <polygon points="168,81 160,104 176,104" fill="#F97316"/>
+        <path d="M22,84 Q62,84 86,98 L86,184 Q58,172 22,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M178,84 Q138,84 114,98 L114,184 Q142,172 178,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M8,100 L8,188 Q58,188 100,206 Q142,188 192,188 L192,100" fill="none" stroke="#0B63B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="102" width="76" height="10" rx="5" fill="#0B63B8"/>
+        <rect x="70" y="115" width="60" height="8" rx="4" fill="#0B63B8"/>
+        <line x1="80" y1="126" x2="80" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="100" y1="126" x2="100" y2="190" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="126" x2="120" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <text x="280" y="268" text-anchor="middle" font-family="'Fredoka', 'Kalam', sans-serif" font-size="68" font-weight="700" fill="#0A2540" letter-spacing="4">FreeDU</text>
+      <text x="280" y="330" text-anchor="middle" font-family="'Patrick Hand', monospace" font-size="30" font-weight="700" fill="#0B63B8" letter-spacing="3">2412091102 | Business Law</text>
+    </svg>
+  </div>
+
+  <!-- MAIN HANDWRITTEN NOTEBOOK CONTAINER -->
+  <main id="notesContainer" class="max-w-5xl mx-auto my-5 sm:my-7 rounded-2xl notebook-sheet pl-9 pr-4 sm:pl-20 sm:pr-10 py-8 text-[18px] sm:text-[19.5px]">
+
+    <!-- Top Notebook Header Box -->
+    <div class="border-2 border-blue-900 rounded-xl p-4 sm:p-5 bg-blue-50/75 mb-7 avoid-break">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-blue-300 pb-2 mb-2">
+        <span class="text-sm font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-md border border-red-300">Unit V • Lesson 7</span>
+        <span class="text-sm font-bold text-blue-900 bg-yellow-200 px-3 py-0.5 rounded-md border border-amber-400">B.Com (Prog.) / B.Com (Hons.) — DU SOL</span>
+      </div>
+      <h1 class="hand-title text-3xl sm:text-4xl text-center underline decoration-wavy decoration-amber-500 my-1">
+        MEANING &amp; INCORPORATION OF LIMITED LIABILITY PARTNERSHIP (LLP)
+      </h1>
+      <p class="text-center text-slate-700 text-base sm:text-lg mt-1">
+        Complete Handwritten Exam Revision Notes • The LLP Act, 2008 (Sections 1 to 21) • Hybrid Structure, Incorporation &amp; Comparisons
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7.1 - 7.5: MEANING, ADMINISTRATION & FEATURES     -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        7.1 – 7.5 Meaning, Administration &amp; Salient Features of LLP
+      </h2>
+
+      <div class="bg-amber-50/90 border-2 border-amber-400 rounded-xl p-4 mb-4 avoid-break text-[17.5px]">
+        <p class="mb-1.5">
+          <strong>7.3 Meaning &amp; Definition [Sec. 2(1)(n) &amp; Sec. 3]:</strong> A <span class="hl-yellow font-bold">Limited Liability Partnership (LLP)</span> is a partnership formed and registered under the <strong>Limited Liability Partnership Act, 2008</strong>. It is a <span class="hl-green font-bold">hybrid business organization</span> that combines the <em>organizational flexibility &amp; tax status of a traditional partnership</em> with the <em>separate legal entity &amp; limited liability benefits of a Joint Stock Company</em>.
+        </p>
+        <p>
+          <strong>7.4 Administration &amp; Amendments:</strong> Enacted by Parliament in 2008; most sections came into force on <span class="hl-blue font-bold">31st March, 2009</span>. Administered by the <strong>Ministry of Corporate Affairs (MCA)</strong> through the <strong>Registrar of Companies (RoC)</strong>. The <em>Indian Partnership Act, 1932 does NOT apply</em> to an LLP (Sec. 4). Majorly amended by the <strong>LLP (Amendment) Act, 2021</strong> (introduced <em>Small LLP</em> concept, decriminalized minor offences, and allowed Accounting/Auditing Standards).
+        </p>
+      </div>
+
+      <!-- Hand-drawn SVG Diagram 7.1: Hybrid Nature & 8 Key Features of LLP -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 7.1: Hybrid Model &amp; 8 Core Features of an LLP (Secs. 3–7)</p>
+        <svg viewBox="0 0 780 230" width="660" height="195" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Source: Partnership -->
+          <rect x="18" y="25" width="185" height="65" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="110" y="52" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#92400E">PARTNERSHIP TRAITS</text>
+          <text x="110" y="73" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Internal Flexibility + Tax Ease</text>
+
+          <!-- Right Source: Company -->
+          <rect x="577" y="25" width="185" height="65" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="669" y="52" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#3730A3">COMPANY TRAITS</text>
+          <text x="669" y="73" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Body Corporate + Limited Liability</text>
+
+          <!-- Arrows to Center -->
+          <line x1="203" y1="57" x2="275" y2="57" stroke="#D97706" stroke-width="2.5"/>
+          <polygon points="275,52 284,57 275,62" fill="#D97706"/>
+          <line x1="577" y1="57" x2="505" y2="57" stroke="#4F46E5" stroke-width="2.5"/>
+          <polygon points="505,52 496,57 505,62" fill="#4F46E5"/>
+
+          <!-- Center LLP Box -->
+          <rect x="285" y="18" width="210" height="78" rx="12" fill="#1E3A8A"/>
+          <text x="390" y="48" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="18" fill="#FFFFFF">LLP (Act, 2008)</text>
+          <text x="390" y="72" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="14" fill="#FDE047">Best of Both Worlds!</text>
+
+          <!-- Bottom Features Strip -->
+          <rect x="18" y="114" width="744" height="104" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+          <text x="390" y="136" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15.5" fill="#166534">7.5 EIGHT SALIENT FEATURES OF AN LLP</text>
+          <text x="34" y="160" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">1. Body Corporate &amp; Separate Legal Entity (Sec. 3)</text>
+          <text x="34" y="182" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">2. Perpetual Succession (Sec. 3(2)) — unaffected by partner's death</text>
+          <text x="34" y="204" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">3. Limited Liability (up to agreed contribution; fraud exception)</text>
+
+          <text x="415" y="160" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">4. Artificial Legal Person (can own property, sue &amp; be sued)</text>
+          <text x="415" y="182" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">5. Minimum 2 Partners; NO Maximum Limit (Sec. 6)</text>
+          <text x="415" y="204" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">6. Min. 2 Designated Partners (Sec. 7) • 7. Business for Profit ONLY</text>
+        </svg>
+      </div>
+
+      <p class="text-[17.5px] mb-2">
+        <strong>Important Note on "Business for Profit Only":</strong> An LLP <span class="hl-pink font-bold">cannot be formed for charitable or non-profit purposes</span> (unlike a Section 8 Company). Also, <strong>no mutual agency between partners</strong>—a partner is an agent of the LLP, NOT of the other partners (Sec. 26), so one partner is NOT personally liable for another partner's independent wrongful acts!
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7.6 & 7.7: LLP AGREEMENT & 3-WAY COMPARISON       -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        7.6 – 7.7 LLP Agreement, Pros/Cons &amp; Comparison Table
+      </h2>
+
+      <!-- 7.6 LLP Agreement, Advantages & Disadvantages -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5 text-[17px] avoid-break">
+        <div class="bg-white/95 border border-blue-300 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-blue underline mb-1">7.6 LLP Agreement [Sec. 2(1)(o) &amp; Sec. 23]</h3>
+          <p class="mb-1">Written agreement between partners (or between LLP and its partners) determining mutual rights &amp; duties. Must be filed with RoC in <strong>Form 3</strong> within <span class="hl-yellow font-bold">30 days</span> of incorporation. <em>(If no LLP Agreement exists, <strong>First Schedule</strong> to the LLP Act applies automatically).</em></p>
+          <p><strong>7.6.1 Contents:</strong> Name &amp; business of LLP, capital contribution of each partner, profit-sharing ratio, rights/duties of partners &amp; designated partners, admission/retirement/expulsion rules, dispute resolution (arbitration).</p>
+        </div>
+
+        <div class="bg-emerald-50/90 border border-emerald-400 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-green underline mb-1">7.6.2 Advantages &amp; 7.6.3 Disadvantages</h3>
+          <p><strong>Advantages:</strong> (1) Limited liability protects personal assets; (2) Separate legal entity &amp; perpetual succession; (3) Easy &amp; low-cost formation compared to company; (4) No compulsory audit unless turnover &gt; ₹40 lakhs OR contribution &gt; ₹25 lakhs; (5) No Dividend Distribution Tax (DDT) / Minimum Alternate Tax complications like companies.</p>
+          <p class="mt-1"><strong>Disadvantages:</strong> (1) Cannot raise equity funds from the public (no IPO); (2) Heavy penalties for non-filing of annual returns; (3) Cannot be formed for non-profit/charitable objects.</p>
+        </div>
+      </div>
+
+      <!-- 7.7 Distinction Table: Partnership vs LLP vs Company -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">7.7 Distinction Between Partnership, LLP &amp; Company (Exam Favorite!)</h3>
+      <div class="overflow-x-auto avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 19%;">Basis</th>
+              <th style="width: 27%;">Partnership Firm</th>
+              <th style="width: 27%;">Limited Liability Partnership (LLP)</th>
+              <th style="width: 27%;">Joint Stock Company</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Governing Act</strong></td>
+              <td>Indian Partnership Act, 1932.</td>
+              <td>Limited Liability Partnership Act, 2008.</td>
+              <td>Companies Act, 2013.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Registration</strong></td>
+              <td><strong>Optional</strong> (though non-registration has disabilities under Sec. 69).</td>
+              <td><span class="hl-yellow">Compulsory</span> with Registrar of Companies (RoC).</td>
+              <td><strong>Compulsory</strong> with Registrar of Companies (RoC).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Legal Entity</strong></td>
+              <td><strong>No</strong> separate legal entity (firm &amp; partners are same).</td>
+              <td><span class="hl-green">Separate legal entity</span> (Body Corporate).</td>
+              <td><strong>Separate legal entity</strong> (Body Corporate).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Liability of Members</strong></td>
+              <td><strong>Unlimited</strong> (joint and several; personal assets at risk).</td>
+              <td><span class="hl-blue">Limited</span> to agreed contribution (except fraud).</td>
+              <td><strong>Limited</strong> to unpaid value of shares / guarantee.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Number of Members</strong></td>
+              <td>Min: 2 | Max: <strong>50</strong> (Sec. 464, Companies Act).</td>
+              <td>Min: 2 | Max: <span class="hl-yellow">No upper limit</span>.</td>
+              <td>Pvt: Min 2, Max 200 | Pub: Min 7, Max Unlimited.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Mutual Agency</strong></td>
+              <td>Each partner is an agent of the firm <strong>AND other partners</strong>.</td>
+              <td>Partner is agent of the <span class="hl-pink">LLP ONLY</span> (not of other partners).</td>
+              <td>Members/shareholders are <strong>not agents</strong> of the company.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Perpetual Succession</strong></td>
+              <td><strong>No</strong> (dissolved on death/insolvency unless agreed).</td>
+              <td><strong>Yes</strong> (death/insolvency of partner does not affect LLP).</td>
+              <td><strong>Yes</strong> (perpetual existence).</td>
+            </tr>
+            <tr>
+              <td><strong>8. Ownership &amp; Management</strong></td>
+              <td>Partners own and manage the business directly.</td>
+              <td>Partners manage via LLP Agreement; <strong>Designated Partners</strong> handle compliance.</td>
+              <td>Ownership (Shareholders) is separated from Management (Board of Directors).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7.8 - 7.10: INCORPORATION, OFFICE & NAME RULES    -->
+    <!-- ========================================================= -->
+    <section class="mb-6">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        7.8 – 7.10 Incorporation, Registered Office &amp; Name Provisions (Secs. 11–21)
+      </h2>
+
+      <!-- Hand-drawn SVG Diagram 7.2: Step-by-Step Incorporation Process (Sec 11 & 12) -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 7.2: Step-by-Step Incorporation Procedure of an LLP (Sections 11 &amp; 12)</p>
+        <svg viewBox="0 0 780 155" width="660" height="131" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="20" width="136" height="115" rx="9" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="82" y="42" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#92400E">Step 1: DSC &amp; DPIN</text>
+          <text x="82" y="64" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Obtain Digital</text>
+          <text x="82" y="80" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Signature (DSC) &amp;</text>
+          <text x="82" y="96" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Designated Partner</text>
+          <text x="82" y="112" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">ID Number (DPIN)</text>
+
+          <line x1="150" y1="77" x2="166" y2="77" stroke="#475569" stroke-width="2"/>
+          <polygon points="166,73 172,77 166,81" fill="#475569"/>
+
+          <rect x="172" y="20" width="136" height="115" rx="9" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="240" y="42" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#3730A3">Step 2: Name (Sec. 16)</text>
+          <text x="240" y="64" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Apply via RUN-LLP</text>
+          <text x="240" y="80" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">with "LLP" suffix;</text>
+          <text x="240" y="96" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">Reserved for 3 months</text>
+          <text x="240" y="112" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">from intimation</text>
+
+          <line x1="308" y1="77" x2="324" y2="77" stroke="#475569" stroke-width="2"/>
+          <polygon points="324,73 330,77 324,81" fill="#475569"/>
+
+          <rect x="330" y="20" width="145" height="115" rx="9" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+          <text x="402" y="42" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#9D174D">Step 3: FiLLiP (Sec. 11)</text>
+          <text x="402" y="64" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">File Incorporation Doc</text>
+          <text x="402" y="80" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">(Form FiLLiP) +</text>
+          <text x="402" y="96" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Compliance Statement</text>
+          <text x="402" y="112" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">by CA/CS/CMA/Adv.</text>
+
+          <line x1="475" y1="77" x2="491" y2="77" stroke="#475569" stroke-width="2"/>
+          <polygon points="491,73 497,77 491,81" fill="#475569"/>
+
+          <rect x="497" y="20" width="136" height="115" rx="9" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="565" y="42" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#166534">Step 4: Reg. (Sec. 12)</text>
+          <text x="565" y="64" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">RoC registers within</text>
+          <text x="565" y="80" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">14 days &amp; issues</text>
+          <text x="565" y="96" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Certificate of Incorp.</text>
+          <text x="565" y="112" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">(Conclusive evidence)</text>
+
+          <line x1="633" y1="77" x2="649" y2="77" stroke="#475569" stroke-width="2"/>
+          <polygon points="649,73 655,77 649,81" fill="#475569"/>
+
+          <rect x="655" y="20" width="112" height="115" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <text x="711" y="42" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#1E40AF">Step 5: Form 3</text>
+          <text x="711" y="64" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">File LLP</text>
+          <text x="711" y="80" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Agreement with</text>
+          <text x="711" y="96" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E40AF" font-weight="700">RoC within</text>
+          <text x="711" y="112" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E40AF" font-weight="700">30 days</text>
+        </svg>
+      </div>
+
+      <!-- Detailed Legal Provisions: Secs 11-21 -->
+      <div class="space-y-3 text-[17.5px]">
+        <div class="bg-white/95 border border-slate-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">7.8 Incorporation Document &amp; Effect of Registration (Sections 11, 12 &amp; 14):</p>
+          <p>
+            <strong>Sec. 11:</strong> Two or more persons associated for carrying on a lawful business with a view to profit must subscribe their names to an <em>Incorporation Document</em> (stating name, proposed business, registered office address, details of partners &amp; designated partners). A statement by an Advocate/CS/CA/CMA engaged in formation (and by a subscriber) confirming compliance must be filed. <em>(False statement knowingly made → punishable with imprisonment up to 2 years + fine ₹10,000 to ₹5 lakhs).</em> <br/>
+            <strong>Sec. 12 &amp; 14:</strong> RoC retains incorporation document and within <strong>14 days</strong> issues a <strong>Certificate of Incorporation</strong> (signed &amp; sealed by RoC), which is <span class="hl-green font-bold">conclusive evidence</span> that the LLP is incorporated by the name specified therein. Upon registration, LLP can sue/be sued, acquire/hold property, have a common seal (optional), and do all acts a body corporate may do.
+          </p>
+        </div>
+
+        <div class="bg-white/95 border border-blue-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">7.9 Registered Office of LLP (Section 13):</p>
+          <p>
+            Every LLP must have a <strong>Registered Office</strong> to which all communications and notices may be addressed (served by post, registered post, or prescribed electronic mode). An LLP may <span class="hl-yellow font-bold">change its registered office</span> by filing notice with the RoC in the prescribed manner (within same state or shifting to another state with consent of partners &amp; secured creditors).
+          </p>
+        </div>
+
+        <div class="sticky-note p-4 rounded-xl avoid-break">
+          <h3 class="hand-title text-xl ink-red underline mb-1">7.10 Provisions Relating to Name &amp; Change of Name (Sections 15 to 21)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-[17px]">
+            <li><strong>Name Suffix &amp; Restrictions (Sec. 15):</strong> Every LLP must have either the words <span class="hl-yellow font-bold">"Limited Liability Partnership"</span> or the acronym <span class="hl-yellow font-bold">"LLP"</span> as the last words of its name. Must NOT be undesirable in Central Govt.'s opinion or identical/too nearly resembling any existing LLP, company, or registered trademark.</li>
+            <li><strong>Reservation of Name (Sec. 16):</strong> Applicant may apply to RoC to reserve a proposed name (or changed name). If acceptable, RoC reserves the name for <span class="hl-green font-bold">3 months</span> from the date of intimation.</li>
+            <li><strong>Rectification of Name by Central Govt. (Sec. 17):</strong> If an LLP is registered with an undesirable or identical name, Central Govt. may direct it to change its name within <strong>3 months</strong> (if identical to a registered trademark, proprietor may apply within <strong>3 years</strong> of incorporation).</li>
+            <li><strong>Change of Name on Request by Another Entity (Sec. 18):</strong> Any entity registered later with a name similar to an existing LLP/company may be directed to change it on application.</li>
+            <li><strong>Voluntary Change of Name by LLP (Sec. 19):</strong> An LLP may change its name voluntarily in accordance with its LLP Agreement and file notice of such change with the RoC within <strong>30 days</strong> (Form 5) to obtain a fresh Certificate of Incorporation.</li>
+            <li><strong>Publication of Name &amp; Limited Liability (Sec. 21):</strong> Every LLP must ensure that its <span class="hl-pink font-bold">name, address of registered office, registration number (LLPIN)</span>, and a statement that it is registered with limited liability appear on all its <strong>invoices, official correspondence, and publications</strong>. <em>(Sec. 20: Improper use of words "LLP" without registration is punishable with fine ₹50,000 to ₹5 lakhs).</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Exam Checklist Footer -->
+    <footer class="mt-6 pt-3 border-t-2 border-dashed border-slate-400 flex flex-wrap justify-between items-center text-sm text-slate-600 avoid-break">
+      <span><strong>Exam Tip:</strong> The 3-way table (<em>Partnership vs. LLP vs. Company</em>) &amp; <em>Incorporation Steps (Secs. 11–16)</em> are top questions in Unit V!</span>
+      <span class="font-bold ink-blue">End of Lesson 7 Notes • Unit V (LLP Act, 2008)</span>
+    </footer>
+
+  </main>
+  <div class="print-footer">FreeDU 2412091102 &amp; Business Law</div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => window.print(), { once: true });
+    }
+  </script>
+</body>
+</html>

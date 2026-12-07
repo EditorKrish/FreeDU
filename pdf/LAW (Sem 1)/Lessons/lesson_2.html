@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 2 Handwritten Exam Notes - Discharge of Contracts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Handwritten & Clean Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-blue: #163269;
+      --ink-black: #1e293b;
+      --ink-red: #b91c1c;
+      --ink-green: #15803d;
+      --ink-purple: #6d28d9;
+      --rule-line: #cbd5e1;
+      --margin-red: #fca5a5;
+    }
+
+    body {
+      background: #e2e8f0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ruled Notebook Sheet Styling */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+        repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      background-size: 100% 100%, 100% 32px;
+      line-height: 32px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      }
+    }
+
+    /* Handwritten Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+
+    .hand-sub {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+    }
+
+    .ink-blue { color: #163269; }
+    .ink-red { color: #b91c1c; }
+    .ink-green { color: #15803d; }
+    .ink-purple { color: #6d28d9; }
+
+    /* Highlighter Pen Effects */
+    .hl-yellow {
+      background-color: #fef08a;
+      padding: 0 2px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .hl-pink {
+      background-color: #fbcfe8;
+      padding: 0 2px;
+      border-bottom: 2px solid #ec4899;
+    }
+
+    .hl-green {
+      background-color: #bbf7d0;
+      padding: 0 2px;
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .hl-blue {
+      background-color: #bfdbfe;
+      padding: 0 2px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    /* Sticky Note Card */
+    .sticky-note {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.3deg);
+    }
+
+    .case-box {
+      background: #f0fdf4;
+      border: 1.5px dashed #16a34a;
+      border-radius: 12px;
+    }
+
+    /* Handwritten Table */
+    .hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+      line-height: 1.45;
+    }
+
+    .hand-table th {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 1.5px solid #64748b;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .hand-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+
+    .hand-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Single Centered Watermark Overlay (Active during Print) */
+    .watermark-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 12mm 12mm 12mm 18mm !important;
+      }
+      .watermark-layer {
+        display: flex !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-footer { display: none; }
+    @media print {
+      .print-footer {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 2mm;
+        text-align: center;
+        font: 700 8pt Arial, sans-serif;
+        color: rgba(30, 41, 59, 0.72);
+        z-index: 10000;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200">
+
+  <!-- Single Centered Watermark Overlay (Active during Print) -->
+  <div id="watermarkOverlay" class="watermark-layer" aria-hidden="true">
+    <svg width="560" height="440" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.14; transform: rotate(-22deg);">
+      <g transform="translate(190, 12) scale(0.9)">
+        <polygon points="100,12 182,42 100,72 18,42" fill="#0A2540"/>
+        <path d="M54,58 L54,84 Q100,98 146,84 L146,58 L100,76 Z" fill="#0A2540"/>
+        <line x1="168" y1="47" x2="168" y2="76" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="78" r="5.5" fill="#F97316"/>
+        <polygon points="168,81 160,104 176,104" fill="#F97316"/>
+        <path d="M22,84 Q62,84 86,98 L86,184 Q58,172 22,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M178,84 Q138,84 114,98 L114,184 Q142,172 178,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M8,100 L8,188 Q58,188 100,206 Q142,188 192,188 L192,100" fill="none" stroke="#0B63B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="102" width="76" height="10" rx="5" fill="#0B63B8"/>
+        <rect x="70" y="115" width="60" height="8" rx="4" fill="#0B63B8"/>
+        <line x1="80" y1="126" x2="80" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="100" y1="126" x2="100" y2="190" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="126" x2="120" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <text x="280" y="268" text-anchor="middle" font-family="'Fredoka', 'Kalam', sans-serif" font-size="68" font-weight="700" fill="#0A2540" letter-spacing="4">FreeDU</text>
+      <text x="280" y="330" text-anchor="middle" font-family="'Patrick Hand', monospace" font-size="30" font-weight="700" fill="#0B63B8" letter-spacing="3">2412091102 | Business Law</text>
+    </svg>
+  </div>
+
+  <!-- MAIN HANDWRITTEN NOTEBOOK CONTAINER -->
+  <main id="notesContainer" class="max-w-5xl mx-auto my-5 sm:my-7 rounded-2xl notebook-sheet pl-9 pr-4 sm:pl-20 sm:pr-10 py-8 text-[18px] sm:text-[19.5px]">
+
+    <!-- Top Notebook Header Box -->
+    <div class="border-2 border-blue-900 rounded-xl p-4 sm:p-5 bg-blue-50/75 mb-7 avoid-break">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-blue-300 pb-2 mb-2">
+        <span class="text-sm font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-md border border-red-300">Unit II • Lesson 2</span>
+        <span class="text-sm font-bold text-blue-900 bg-yellow-200 px-3 py-0.5 rounded-md border border-amber-400">B.Com (Prog.) / B.Com (Hons.) — DU SOL</span>
+      </div>
+      <h1 class="hand-title text-3xl sm:text-4xl text-center underline decoration-wavy decoration-amber-500 my-1">
+        DISCHARGE OF CONTRACTS &amp; REMEDIES FOR BREACH
+      </h1>
+      <p class="text-center text-slate-700 text-base sm:text-lg mt-1">
+        Complete Handwritten Exam Revision Notes • Sections 37 to 67 &amp; 73 to 75 • Modes, Doctrines, Diagrams &amp; Case Laws
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2.1 - 2.3: MEANING & MODES OF DISCHARGE           -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        2.1 – 2.3 Meaning &amp; Modes of Discharge of a Contract
+      </h2>
+
+      <p class="mb-3">
+        <span class="font-bold ink-blue">Meaning of Discharge:</span> Discharge of a contract means <span class="hl-yellow font-bold">termination of the contractual relationship</span> between the parties—i.e., when the rights and obligations created by the contract come to an end.
+      </p>
+
+      <!-- Hand-drawn SVG Diagram 2.1: 7 Modes of Discharge of Contract -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 2.1: 7 Modes of Discharge of a Contract</p>
+        <svg viewBox="0 0 780 265" width="660" height="224" class="w-full h-auto min-w-[560px]" xmlns="http://www.w3.org/2000/svg">
+          <!-- Center Node -->
+          <rect x="275" y="10" width="230" height="42" rx="10" fill="#1E3A8A"/>
+          <text x="390" y="37" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="18" fill="#FFFFFF">DISCHARGE OF CONTRACT</text>
+
+          <!-- Connector Lines -->
+          <line x1="390" y1="52" x2="390" y2="75" stroke="#475569" stroke-width="2"/>
+          <line x1="65" y1="75" x2="715" y2="75" stroke="#475569" stroke-width="2"/>
+          <line x1="65" y1="75" x2="65" y2="95" stroke="#475569" stroke-width="2"/>
+          <line x1="173" y1="75" x2="173" y2="95" stroke="#475569" stroke-width="2"/>
+          <line x1="281" y1="75" x2="281" y2="95" stroke="#475569" stroke-width="2"/>
+          <line x1="390" y1="75" x2="390" y2="95" stroke="#475569" stroke-width="2"/>
+          <line x1="498" y1="75" x2="498" y2="95" stroke="#475569" stroke-width="2"/>
+          <line x1="606" y1="75" x2="606" y2="95" stroke="#475569" stroke-width="2"/>
+          <line x1="715" y1="75" x2="715" y2="95" stroke="#475569" stroke-width="2"/>
+
+          <!-- 1. Performance -->
+          <rect x="16" y="95" width="98" height="155" rx="9" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="65" y="117" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#166534">1. Performance</text>
+          <text x="65" y="136" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">(Secs. 37–38)</text>
+          <text x="23" y="160" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Actual</text>
+          <text x="23" y="180" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Attempted</text>
+          <text x="29" y="196" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">(Tender)</text>
+
+          <!-- 2. Agreement -->
+          <rect x="124" y="95" width="98" height="155" rx="9" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="173" y="117" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#92400E">2. Agreement</text>
+          <text x="173" y="136" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">(Secs. 62–64)</text>
+          <text x="131" y="156" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Novation</text>
+          <text x="131" y="173" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Rescission</text>
+          <text x="131" y="190" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Alteration</text>
+          <text x="131" y="207" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Remission</text>
+          <text x="131" y="224" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Waiver/Merger</text>
+
+          <!-- 3. Lapse of Time -->
+          <rect x="232" y="95" width="98" height="155" rx="9" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="281" y="117" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#3730A3">3. Lapse of</text>
+          <text x="281" y="134" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#3730A3">Time</text>
+          <text x="239" y="160" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Limitation</text>
+          <text x="245" y="176" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Act, 1963</text>
+          <text x="239" y="198" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Remedy</text>
+          <text x="245" y="214" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">barred</text>
+
+          <!-- 4. Operation of Law -->
+          <rect x="341" y="95" width="98" height="155" rx="9" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+          <text x="390" y="117" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#9D174D">4. Operation</text>
+          <text x="390" y="134" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#9D174D">of Law</text>
+          <text x="348" y="158" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Death</text>
+          <text x="348" y="176" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Insolvency</text>
+          <text x="348" y="194" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Merger</text>
+          <text x="348" y="212" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Unauth. Alt.</text>
+
+          <!-- 5. Material Alteration -->
+          <rect x="449" y="95" width="98" height="155" rx="9" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2"/>
+          <text x="498" y="117" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#5B21B6">5. Material</text>
+          <text x="498" y="134" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#5B21B6">Alteration</text>
+          <text x="456" y="158" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Written doc</text>
+          <text x="462" y="174" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">altered</text>
+          <text x="456" y="194" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Without</text>
+          <text x="462" y="210" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">consent</text>
+
+          <!-- 6. Impossibility -->
+          <rect x="557" y="95" width="98" height="155" rx="9" fill="#CFFAFE" stroke="#0891B2" stroke-width="2"/>
+          <text x="606" y="117" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#155E75">6. Supervening</text>
+          <text x="606" y="134" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#155E75">Impossibility</text>
+          <text x="564" y="158" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Section 56</text>
+          <text x="564" y="176" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Doctrine of</text>
+          <text x="570" y="192" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Frustration</text>
+          <text x="564" y="212" font-family="Patrick Hand, cursive" font-size="13" fill="#B91C1C">→ Void [2(j)]</text>
+
+          <!-- 7. Breach -->
+          <rect x="666" y="95" width="98" height="155" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+          <text x="715" y="117" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#991B1B">7. Breach of</text>
+          <text x="715" y="134" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#991B1B">Contract</text>
+          <text x="673" y="158" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Actual Breach</text>
+          <text x="673" y="178" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">• Anticipatory</text>
+          <text x="679" y="194" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Breach</text>
+          <text x="679" y="210" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">(Sec. 39)</text>
+        </svg>
+      </div>
+
+      <!-- 2.3.1 Discharge by Mutual Agreement (Sections 62 - 64) -->
+      <h3 class="hand-title text-2xl ink-purple mt-4 mb-2">2.3.1 Discharge by Mutual Agreement or Consent (Sections 62–64)</h3>
+      <p class="italic text-slate-700 mb-2">Maxim: <strong>"Eodem modo quo oritur, eodem modo dissolvitur"</strong> (A thing may be destroyed in the same manner in which it is constituted).</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 avoid-break text-[17.5px]">
+        <div class="bg-amber-50/90 border border-amber-300 rounded-xl p-3">
+          <span class="font-bold ink-blue">1. Novation (Sec. 62):</span> Substitution of a <span class="hl-yellow font-bold">new contract</span> in place of the existing one, either between the <em>same parties</em> (new terms) or <em>different parties</em> (change of debtor/creditor). Original contract is discharged and need not be performed. <em>Requires mutual consent of ALL parties.</em>
+        </div>
+        <div class="bg-amber-50/90 border border-amber-300 rounded-xl p-3">
+          <span class="font-bold ink-blue">2. Rescission (Sec. 62 &amp; 64):</span> Cancellation of all or some terms of a contract by mutual consent before performance. Parties are released from mutual obligations without substituting a new contract.
+        </div>
+        <div class="bg-amber-50/90 border border-amber-300 rounded-xl p-3">
+          <span class="font-bold ink-blue">3. Alteration (Sec. 62):</span> Change in one or more material terms of a contract with the <span class="hl-green font-bold">mutual consent of all parties</span>. Parties remain the same, only terms change.
+        </div>
+        <div class="bg-amber-50/90 border border-amber-300 rounded-xl p-3">
+          <span class="font-bold ink-blue">4. Remission (Sec. 63):</span> Acceptance of a <span class="hl-pink font-bold">lesser fulfilment</span> of the promise made (e.g., A owes B ₹5,000; B accepts ₹3,000 in full satisfaction—whole debt is discharged). <em>No consideration is required for remission!</em>
+        </div>
+        <div class="bg-amber-50/90 border border-amber-300 rounded-xl p-3">
+          <span class="font-bold ink-blue">5. Waiver (Sec. 63):</span> Intentional abandonment or relinquishment of a legal right by a party entitled to it under the contract.
+        </div>
+        <div class="bg-amber-50/90 border border-amber-300 rounded-xl p-3">
+          <span class="font-bold ink-blue">6. Merger:</span> When an inferior right accruing to a party merges into a superior right accruing to the same party (e.g., a tenant buying the rented house).
+        </div>
+      </div>
+
+      <!-- Distinction Table: Novation vs Alteration -->
+      <h3 class="hand-title text-xl ink-blue mb-2">Quick Distinction: Novation vs. Alteration (Section 62)</h3>
+      <div class="overflow-x-auto mb-5 avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Basis</th>
+              <th style="width: 39%;">Novation</th>
+              <th style="width: 39%;">Alteration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Change of Parties</strong></td>
+              <td>May involve a <span class="hl-yellow">change in the parties</span> to the contract (e.g., substituting a new debtor).</td>
+              <td>Parties remain the <span class="hl-green">exact same</span>; only terms are modified.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Nature of Contract</strong></td>
+              <td>An entirely <span class="hl-blue">new contract</span> replaces the old contract.</td>
+              <td>Existing contract continues with modified terms.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Effect</strong></td>
+              <td>Original contract is completely extinguished.</td>
+              <td>Original contract survives in altered form.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 2.3.2 Discharge by Performance (Sections 37 - 38) -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">2.3.2 Discharge by Performance (Sections 37 &amp; 38)</h3>
+      <ul class="list-disc pl-6 space-y-1 mb-4 text-[18px]">
+        <li><span class="font-bold ink-blue">1. Actual Performance (Sec. 37):</span> When both parties fulfill their respective promises completely within the prescribed time and manner.</li>
+        <li><span class="font-bold ink-blue">2. Attempted Performance / Tender (Sec. 38):</span> When the promisor offers to perform his obligation at the proper time and place, but the promisee refuses to accept it.
+          <br/><strong>Essentials of a Valid Tender:</strong> Must be (i) unconditional, (ii) at proper time &amp; place, (iii) for the whole obligation (not installments), (iv) reasonable opportunity to inspect goods, (v) made to proper person, and (vi) in legal tender (exact money).
+          <br/><strong>Effect of Refusal of Valid Tender:</strong> <span class="hl-green font-bold">Tender of Goods</span> discharges the promisor completely; <span class="hl-yellow font-bold">Tender of Money</span> does NOT discharge the debt, but stops further interest from running!
+        </li>
+      </ul>
+
+      <!-- 2.3.3, 2.3.4, 2.3.5 Lapse of Time, Operation of Law, Material Alteration -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5 avoid-break text-[17px]">
+        <div class="bg-indigo-50 border border-indigo-300 rounded-xl p-3">
+          <p class="hand-title text-lg ink-blue underline">2.3.3 Lapse of Time</p>
+          <p>Under the <strong>Limitation Act, 1963</strong>, a contract must be performed/enforced within the prescribed limitation period (e.g., <span class="hl-yellow font-bold">3 years</span> for recovering a simple debt). After expiry, remedy in court is barred.</p>
+        </div>
+        <div class="bg-pink-50 border border-pink-300 rounded-xl p-3">
+          <p class="hand-title text-lg ink-red underline">2.3.4 Operation of Law</p>
+          <p>Contract is discharged automatically by law upon: (i) <strong>Death</strong> of promisor (in contracts of personal skill/service), (ii) <strong>Insolvency</strong> (order of discharge by court), (iii) <strong>Merger</strong> of rights, or (iv) Unauthorized material alteration.</p>
+        </div>
+        <div class="bg-purple-50 border border-purple-300 rounded-xl p-3">
+          <p class="hand-title text-lg ink-purple underline">2.3.5 Material Alteration</p>
+          <p>If one party makes a <span class="hl-pink font-bold">material alteration</span> (changing legal effect—date, amount, rate of interest) in a written contract <em>without the consent</em> of the other party, the contract becomes <strong>void</strong> against the non-consenting party.</p>
+        </div>
+      </div>
+
+      <!-- 2.3.6 Supervening Impossibility / Doctrine of Frustration (Section 56) -->
+      <div class="sticky-note p-4 rounded-xl my-4 avoid-break">
+        <h3 class="hand-title text-2xl ink-red underline mb-1">2.3.6 Discharge by Supervening Impossibility — Doctrine of Frustration (Sec. 56)</h3>
+        <ul class="list-disc pl-5 space-y-1 text-[17.5px]">
+          <li><strong>Pre-contractual (Initial) Impossibility [Sec. 56, Para 1]:</strong> Agreement to do an act impossible in itself is <span class="hl-pink font-bold">void ab initio</span> (e.g., discovering treasure by magic).</li>
+          <li><strong>Post-contractual (Supervening) Impossibility [Sec. 56, Para 2]:</strong> A contract valid when made becomes <span class="hl-yellow font-bold">VOID [Sec. 2(j)]</span> when the act becomes impossible or unlawful due to an unforeseen event beyond the control of the parties (known in English law as <em>Doctrine of Frustration</em>).</li>
+        </ul>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 text-[17px]">
+          <div class="bg-white/95 border border-emerald-400 rounded-lg p-3">
+            <p class="font-bold ink-green underline mb-1">Grounds Where Frustration APPLIES (Contract Discharged):</p>
+            <ol class="list-decimal pl-5 space-y-1">
+              <li><strong>Destruction of Subject Matter:</strong> Music hall burnt down before concert <em>(<strong>Taylor v. Caldwell, 1863</strong>)</em>.</li>
+              <li><strong>Non-existence / Failure of Ultimate Purpose:</strong> Flat hired to watch King Edward VII's coronation procession; procession cancelled due to King's illness <em>(<strong>Krell v. Henry, 1903</strong>)</em>.</li>
+              <li><strong>Death or Personal Incapacity:</strong> Pianist fell seriously ill on concert night <em>(<strong>Robinson v. Davison</strong>)</em>.</li>
+              <li><strong>Change of Law / Govt. Intervention:</strong> Sale of specific land prohibited by subsequent legislation.</li>
+              <li><strong>Outbreak of War:</strong> Trading with alien enemy becomes illegal.</li>
+            </ol>
+          </div>
+
+          <div class="bg-white/95 border border-rose-400 rounded-lg p-3">
+            <p class="font-bold ink-red underline mb-1">Exceptions — Frustration DOES NOT Apply (Not Discharged):</p>
+            <ol class="list-decimal pl-5 space-y-1">
+              <li><strong>Difficulty of Performance / Higher Cost:</strong> Steep price rise or longer sea route (Suez Canal closure) does not discharge contract <em>(<strong>Tsakiroglou &amp; Co. v. Noblee Thorl</strong>)</em>.</li>
+              <li><strong>Commercial Impossibility:</strong> Expected profit turns into loss.</li>
+              <li><strong>Default of a Third Party:</strong> Manufacturer/supplier fails to deliver goods to seller.</li>
+              <li><strong>Strikes, Lock-outs &amp; Civil Disturbances:</strong> Unless expressly covered by a <em>Force Majeure</em> clause.</li>
+              <li><strong>Self-Induced Impossibility:</strong> Deliberate act or negligence of promisor.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="mt-2 text-[17px]"><strong>Restitution (Sec. 65):</strong> When a contract becomes void under Sec. 56, any person who received any advantage under it is bound to <span class="hl-green font-bold">restore it or make compensation</span> to the person from whom he received it.</p>
+      </div>
+
+      <!-- 2.3.7 Discharge by Breach of Contract (Actual vs Anticipatory) -->
+      <h3 class="hand-title text-2xl ink-purple mt-4 mb-2">2.3.7 Discharge by Breach of Contract (Section 39)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 avoid-break text-[17.5px]">
+        <div class="bg-red-50 border-2 border-red-300 rounded-xl p-3.5">
+          <p class="hand-title text-xl ink-red underline">1. Actual Breach of Contract</p>
+          <p>Occurs when a party fails or refuses to perform his obligation:</p>
+          <ul class="list-disc pl-5 mt-1">
+            <li><strong>At the due date of performance:</strong> e.g., seller refuses to deliver goods on 1st May.</li>
+            <li><strong>During the course of performance:</strong> Party performs part of the contract and refuses to complete the rest <em>(<strong>Cort v. Ambergate Railway Co.</strong>)</em>.</li>
+          </ul>
+        </div>
+        <div class="bg-orange-50 border-2 border-orange-300 rounded-xl p-3.5">
+          <p class="hand-title text-xl ink-blue underline">2. Anticipatory Breach of Contract (Sec. 39)</p>
+          <p>Occurs when a party declares his intention of <span class="hl-yellow font-bold">not performing the contract BEFORE the due date</span> arrives (expressly by words, or impliedly by disabling himself, e.g., selling the promised horse to Z).</p>
+          <div class="case-box p-2 mt-1.5 text-[16.5px]">
+            <strong>Two Options for Promisee (<em>Hochster v. De La Tour, 1853</em>):</strong><br/>
+            (a) Treat contract as <strong>immediately breached</strong> and sue for damages at once without waiting for due date; OR<br/>
+            (b) Keep contract <strong>alive till due date</strong> (Risk: if supervening impossibility occurs meanwhile, promisor gets discharged — <em><strong>Avery v. Bowden</strong></em>).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2.4: REMEDIES FOR BREACH OF CONTRACT              -->
+    <!-- ========================================================= -->
+    <section class="mb-6">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        2.4 Remedies for Breach of Contract (Sections 73–75 &amp; Specific Relief Act)
+      </h2>
+
+      <!-- Hand-drawn SVG Diagram 2.2: 5 Remedies for Breach -->
+      <div class="my-3 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 2.2: Five Legal Remedies Available to the Aggrieved Party</p>
+        <svg viewBox="0 0 780 195" width="660" height="165" class="w-full h-auto min-w-[560px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="255" y="10" width="270" height="38" rx="9" fill="#B91C1C"/>
+          <text x="390" y="34" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16.5" fill="#FFFFFF">REMEDIES FOR BREACH OF CONTRACT</text>
+
+          <line x1="390" y1="48" x2="390" y2="68" stroke="#475569" stroke-width="2"/>
+          <line x1="88" y1="68" x2="692" y2="68" stroke="#475569" stroke-width="2"/>
+          <line x1="88" y1="68" x2="88" y2="86" stroke="#475569" stroke-width="2"/>
+          <line x1="239" y1="68" x2="239" y2="86" stroke="#475569" stroke-width="2"/>
+          <line x1="390" y1="68" x2="390" y2="86" stroke="#475569" stroke-width="2"/>
+          <line x1="541" y1="68" x2="541" y2="86" stroke="#475569" stroke-width="2"/>
+          <line x1="692" y1="68" x2="692" y2="86" stroke="#475569" stroke-width="2"/>
+
+          <rect x="18" y="86" width="140" height="96" rx="9" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="88" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14.5" fill="#92400E">1. Rescission</text>
+          <text x="88" y="128" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">(Secs. 39 &amp; 75)</text>
+          <text x="88" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Cancel contract &amp;</text>
+          <text x="88" y="168" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">refuse obligations</text>
+
+          <rect x="169" y="86" width="140" height="96" rx="9" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="239" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14.5" fill="#166534">2. Suit for Damages</text>
+          <text x="239" y="128" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">(Secs. 73 &amp; 74)</text>
+          <text x="239" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Monetary compensation</text>
+          <text x="239" y="168" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">for loss suffered</text>
+
+          <rect x="320" y="86" width="140" height="96" rx="9" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="390" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14.5" fill="#3730A3">3. Quantum Meruit</text>
+          <text x="390" y="128" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">("As much as earned")</text>
+          <text x="390" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Payment for work</text>
+          <text x="390" y="168" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">already done</text>
+
+          <rect x="471" y="86" width="140" height="96" rx="9" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+          <text x="541" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14.5" fill="#9D174D">4. Specific Perf.</text>
+          <text x="541" y="128" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">(Specific Relief Act)</text>
+          <text x="541" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Court order to carry</text>
+          <text x="541" y="168" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">out exact promise</text>
+
+          <rect x="622" y="86" width="140" height="96" rx="9" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2"/>
+          <text x="692" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14.5" fill="#5B21B6">5. Injunction</text>
+          <text x="692" y="128" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">(Specific Relief Act)</text>
+          <text x="692" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Court order restraining</text>
+          <text x="692" y="168" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">breach of negative term</text>
+        </svg>
+      </div>
+
+      <!-- 2.4.1 Rescission -->
+      <div class="bg-white/95 border border-slate-300 rounded-xl p-3.5 mb-4 avoid-break">
+        <h3 class="hand-title text-xl ink-blue">2.4.1 Rescission of the Contract (Sections 39 &amp; 75)</h3>
+        <p class="text-[17.5px]">
+          When one party commits a breach, the aggrieved party may <span class="hl-yellow font-bold">rescind (cancel)</span> the contract and is absolved from all his obligations under it. Under <strong>Section 75</strong>, a person who rightfully rescinds a contract is also <span class="hl-green font-bold">entitled to compensation</span> for any damage sustained through non-fulfilment.
+        </p>
+      </div>
+
+      <!-- 2.4.2 Suit for Damages (Section 73 & 74) -->
+      <div class="bg-emerald-50/90 border-2 border-emerald-500 rounded-xl p-4 mb-4">
+        <h3 class="hand-title text-2xl ink-green underline mb-1">2.4.2 Suit for Damages (Sections 73 &amp; 74) — Most Important!</h3>
+        <p class="mb-2 text-[17.5px]">
+          <strong>Object:</strong> To put the injured party in the <span class="hl-yellow font-bold">same financial position</span> as if the contract had been performed (compensatory, NOT punitive). <strong>Duty to Mitigate (Explanation to Sec. 73):</strong> The injured party must take all reasonable steps to minimize the loss.
+        </p>
+
+        <div class="case-box p-3 mb-3 text-[17px] avoid-break">
+          <strong>Rule in <em>Hadley v. Baxendale (1854)</em> — Basis of Section 73:</strong><br/>
+          Plaintiff's mill stopped due to a broken crankshaft; carrier (Baxendale) delayed delivery of shaft to manufacturer, causing mill to stay closed longer. Plaintiff claimed loss of profits. <em>Held:</em> Carrier was NOT liable for loss of profits because he was not told the mill had no spare shaft. <span class="hl-blue font-bold">Remote / indirect losses are NOT recoverable!</span>
+        </div>
+
+        <p class="font-bold ink-blue mb-1.5 text-[18px]">Kinds of Damages:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[17px] avoid-break">
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+            <span class="font-bold ink-green">1. Ordinary / General Damages (Sec. 73):</span> Loss arising <span class="hl-yellow">naturally and directly</span> in the usual course of things from the breach (e.g., difference between contract price and market price on date of breach).
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+            <span class="font-bold ink-green">2. Special Damages (Sec. 73):</span> Loss resulting from <span class="hl-blue">special circumstances</span> communicated to the other party at the time of making the contract <em>(<strong>Simpson v. London &amp; N.W. Railway Co.</strong>)</em>.
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+            <span class="font-bold ink-red">3. Vindictive / Exemplary Damages:</span> Awarded to punish the wrongdoer, NOT generally awarded in contract law, <span class="hl-pink font-bold">EXCEPT in 2 cases:</span> (i) Breach of promise to marry, and (ii) Wrongful dishonour of a customer's cheque by a banker having sufficient funds.
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+            <span class="font-bold ink-purple">4. Nominal Damages:</span> Token sum (e.g., ₹1 or ₹10) awarded where plaintiff proves a technical breach of right, even though he suffered <em>no actual monetary loss</em> <em>(<strong>Charter v. Sullivan</strong>)</em>.
+          </div>
+        </div>
+
+        <!-- Liquidated Damages vs Penalty (Section 74) -->
+        <div class="mt-3 bg-white border border-amber-400 rounded-lg p-3 text-[17.5px] avoid-break">
+          <p class="font-bold ink-red underline">5. Liquidated Damages vs. Penalty (Section 74):</p>
+          <p>
+            <strong>Liquidated Damages:</strong> A fair, genuine pre-estimate of probable loss fixed in advance in the contract. <br/>
+            <strong>Penalty:</strong> An extravagant, disproportionate sum fixed in terror to deter breach. <br/>
+            <span class="hl-yellow font-bold">Indian Law Rule (Sec. 74):</span> Indian law makes <strong>NO distinction</strong> between Liquidated Damages and Penalty! Whether the named sum is a genuine pre-estimate or a penalty, the Court awards <span class="hl-green font-bold">reasonable compensation NOT exceeding the amount named</span> in the contract.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2.4.3 Quantum Meruit -->
+      <div class="bg-indigo-50/90 border-2 border-indigo-400 rounded-xl p-4 mb-4 avoid-break">
+        <h3 class="hand-title text-2xl ink-purple underline mb-1">2.4.3 Suit Upon Quantum Meruit ("As Much As Earned / Merited")</h3>
+        <p class="mb-2 text-[17.5px]">
+          Where one party has performed <em>part of his promise</em> and is prevented from completing the rest by the default of the other party (or the contract becomes void), he can claim <span class="hl-yellow font-bold">reasonable remuneration proportionate to the work already done</span>.
+        </p>
+        <p class="font-bold ink-blue text-[17.5px]">Cases Where Quantum Meruit Claim Arises:</p>
+        <ol class="list-decimal pl-6 space-y-1 text-[17px]">
+          <li><strong>When a contract is discovered to be void or becomes void (Sec. 65):</strong> e.g., Managing Director worked under a defective appointment <em>(<strong>Craven-Ellis v. Canons Ltd.</strong>)</em>.</li>
+          <li><strong>When something is done non-gratuitously without fixed price (Sec. 70):</strong> Reasonable price is payable.</li>
+          <li><strong>When one party abandons or refuses to perform the contract:</strong> Author wrote half a book series before publisher abandoned the series <em>(<strong>Planché v. Colburn</strong>)</em>.</li>
+          <li><strong>Divisible contract partly performed:</strong> Party in default can recover for completed divisible part.</li>
+          <li><strong>Indivisible contract completely performed badly:</strong> Party can recover lump sum minus deduction for bad work <em>(<strong>Hoenig v. Isaacs</strong>)</em>. <em>(Note: If an indivisible contract is left incomplete by the party's own fault, nothing is payable — <strong>Cutter v. Powell</strong>).</em></li>
+        </ol>
+      </div>
+
+      <!-- 2.4.4 Specific Performance & 2.4.5 Injunction -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 avoid-break text-[17.5px]">
+        <div class="bg-pink-50 border-2 border-pink-300 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-red underline mb-1">2.4.4 Suit for Specific Performance</h3>
+          <p>Discretionary order of the Court directing the defaulting party to <span class="hl-yellow font-bold">carry out the exact promise</span> made (governed by Specific Relief Act, 1963).</p>
+          <ul class="list-disc pl-5 mt-1 text-[16.5px]">
+            <li><strong>Granted when:</strong> Monetary damages are NOT an adequate remedy (e.g., sale of land/immovable property, rare antique/painting).</li>
+            <li><strong>NOT Granted when:</strong> Damages are adequate; contract involves personal skill/service (e.g., singing/painting); contract is inequitable or needs continuous court supervision.</li>
+          </ul>
+        </div>
+
+        <div class="bg-purple-50 border-2 border-purple-300 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-purple underline mb-1">2.4.5 Suit for Injunction</h3>
+          <p>A preventive Court order restraining a person from doing a particular act—i.e., enforcing a <span class="hl-blue font-bold">negative stipulation</span> (express or implied) in a contract.</p>
+          <div class="case-box p-2 mt-1.5 text-[16.5px]">
+            <strong>Leading Case — <em>Lumley v. Wagner (1852)</em>:</strong> Opera singer Miss Wagner agreed to sing exclusively at Lumley's theatre for 3 months and not elsewhere. She breached and agreed to sing for a rival. <em>Held:</em> Court could not compel her to sing for Lumley (specific performance barred for personal service), but granted an <strong>injunction restraining her from singing elsewhere</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Exam Checklist Footer -->
+    <footer class="mt-6 pt-3 border-t-2 border-dashed border-slate-400 flex flex-wrap justify-between items-center text-sm text-slate-600 avoid-break">
+      <span><strong>Exam Tip:</strong> Always cite <em>Taylor v. Caldwell</em> (Sec. 56), <em>Hochster v. De La Tour</em> (Sec. 39), &amp; <em>Hadley v. Baxendale</em> (Sec. 73)!</span>
+      <span class="font-bold ink-blue">End of Lesson 2 Notes • Unit II (Indian Contract Act, 1872)</span>
+    </footer>
+
+  </main>
+  <div class="print-footer">FreeDU 2412091102 &amp; Business Law</div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => window.print(), { once: true });
+    }
+  </script>
+</body>
+</html>

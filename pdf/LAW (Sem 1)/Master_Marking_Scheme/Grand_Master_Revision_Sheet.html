@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Master Revision Sheet - Business Laws (Units I to V)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Handwritten & Clean Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-blue: #163269;
+      --ink-black: #1e293b;
+      --ink-red: #b91c1c;
+      --ink-green: #15803d;
+      --ink-purple: #6d28d9;
+      --rule-line: #cbd5e1;
+      --margin-red: #fca5a5;
+    }
+
+    body {
+      background: #e2e8f0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ruled Notebook Sheet Styling */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+        repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      background-size: 100% 100%, 100% 32px;
+      line-height: 32px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      }
+    }
+
+    /* Handwritten Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+
+    .ink-blue { color: #163269; }
+    .ink-red { color: #b91c1c; }
+    .ink-green { color: #15803d; }
+    .ink-purple { color: #6d28d9; }
+
+    /* Highlighter Pen Effects */
+    .hl-yellow {
+      background-color: #fef08a;
+      padding: 0 2px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .hl-pink {
+      background-color: #fbcfe8;
+      padding: 0 2px;
+      border-bottom: 2px solid #ec4899;
+    }
+
+    .hl-green {
+      background-color: #bbf7d0;
+      padding: 0 2px;
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .hl-blue {
+      background-color: #bfdbfe;
+      padding: 0 2px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    /* Sticky Note Card */
+    .sticky-note {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.3deg);
+    }
+
+    /* Handwritten Table */
+    .hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.96rem;
+      line-height: 1.4;
+    }
+
+    .hand-table th {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 1.5px solid #64748b;
+      padding: 7px 9px;
+      text-align: left;
+    }
+
+    .hand-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 6px 9px;
+      vertical-align: top;
+    }
+
+    .hand-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Single Centered Watermark Overlay (Active during Print) */
+    .watermark-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 12mm 12mm 12mm 18mm !important;
+      }
+      .watermark-layer {
+        display: flex !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-footer { display: none; }
+    @media print {
+      .print-footer {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 2mm;
+        text-align: center;
+        font: 700 8pt Arial, sans-serif;
+        color: rgba(30, 41, 59, 0.72);
+        z-index: 10000;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200">
+
+  <!-- Single Centered Watermark Overlay (Active during Print) -->
+  <div id="watermarkOverlay" class="watermark-layer" aria-hidden="true">
+    <svg width="560" height="440" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.14; transform: rotate(-22deg);">
+      <g transform="translate(190, 12) scale(0.9)">
+        <polygon points="100,12 182,42 100,72 18,42" fill="#0A2540"/>
+        <path d="M54,58 L54,84 Q100,98 146,84 L146,58 L100,76 Z" fill="#0A2540"/>
+        <line x1="168" y1="47" x2="168" y2="76" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="78" r="5.5" fill="#F97316"/>
+        <polygon points="168,81 160,104 176,104" fill="#F97316"/>
+        <path d="M22,84 Q62,84 86,98 L86,184 Q58,172 22,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M178,84 Q138,84 114,98 L114,184 Q142,172 178,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M8,100 L8,188 Q58,188 100,206 Q142,188 192,188 L192,100" fill="none" stroke="#0B63B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="102" width="76" height="10" rx="5" fill="#0B63B8"/>
+        <rect x="70" y="115" width="60" height="8" rx="4" fill="#0B63B8"/>
+        <line x1="80" y1="126" x2="80" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="100" y1="126" x2="100" y2="190" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="126" x2="120" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <text x="280" y="268" text-anchor="middle" font-family="'Fredoka', 'Kalam', sans-serif" font-size="68" font-weight="700" fill="#0A2540" letter-spacing="4">FreeDU</text>
+      <text x="280" y="330" text-anchor="middle" font-family="'Patrick Hand', monospace" font-size="30" font-weight="700" fill="#0B63B8" letter-spacing="3">2412091102 | Business Law</text>
+    </svg>
+  </div>
+
+  <!-- MAIN HANDWRITTEN NOTEBOOK CONTAINER -->
+  <main id="notesContainer" class="max-w-5xl mx-auto my-5 sm:my-7 rounded-2xl notebook-sheet pl-9 pr-4 sm:pl-20 sm:pr-10 py-8 text-[18px] sm:text-[19.5px]">
+
+    <!-- Top Notebook Header Box -->
+    <div class="border-2 border-blue-900 rounded-xl p-4 sm:p-5 bg-blue-50/75 mb-7 avoid-break">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-blue-300 pb-2 mb-2">
+        <span class="text-sm font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-md border border-red-300">Syllabus Complete • Units I – V</span>
+        <span class="text-sm font-bold text-blue-900 bg-yellow-200 px-3 py-0.5 rounded-md border border-amber-400">B.Com (Prog.) / B.Com (Hons.) — DU SOL</span>
+      </div>
+      <h1 class="hand-title text-3xl sm:text-4xl text-center underline decoration-wavy decoration-amber-500 my-1">
+        GRAND MASTER REVISION SHEET — BUSINESS LAWS (LESSONS 1 TO 8)
+      </h1>
+      <p class="text-center text-slate-700 text-base sm:text-lg mt-1">
+        All 5 Units Completed • Master Section Index, Top 20 Landmark Case Laws, Statutory Timelines &amp; Solved Case-Study Problems
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PART 1: COMPLETE 5-UNIT SYLLABUS ROADMAP & KEY SECTIONS   -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        1. Complete 5-Unit Syllabus Roadmap &amp; High-Yield Sections (Lessons 1–8)
+      </h2>
+
+      <!-- Hand-drawn SVG Diagram: 5-Unit Syllabus Architecture -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Master Map: All 5 Units &amp; 8 Lessons of Business Laws (DU SOL NEP-UGCF)</p>
+        <svg viewBox="0 0 780 185" width="660" height="156" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <!-- Unit I -->
+          <rect x="12" y="14" width="144" height="156" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="84" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#92400E">UNIT I (Lesson 1)</text>
+          <text x="84" y="58" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">Contract Act, 1872</text>
+          <text x="22" y="80" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Offer &amp; Accept. (3–9)</text>
+          <text x="22" y="98" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Capacity (11–12)</text>
+          <text x="22" y="116" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Consent (13–22)</text>
+          <text x="22" y="134" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Consid. (2d, 23, 25)</text>
+          <text x="22" y="152" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Void/Wager (24–30)</text>
+
+          <!-- Unit II -->
+          <rect x="165" y="14" width="144" height="156" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="237" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#166534">UNIT II (L. 2 &amp; 3)</text>
+          <text x="237" y="58" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">Discharge &amp; Quasi</text>
+          <text x="175" y="80" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Contingent (31–36)</text>
+          <text x="175" y="98" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Frustration (Sec. 56)</text>
+          <text x="175" y="116" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Novation (Secs. 62–63)</text>
+          <text x="175" y="134" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Quasi (Secs. 68–72)</text>
+          <text x="175" y="152" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Remedies (Secs. 73–75)</text>
+
+          <!-- Unit III -->
+          <rect x="318" y="14" width="144" height="156" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="390" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#3730A3">UNIT III (Lesson 4)</text>
+          <text x="390" y="58" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">Special Contracts</text>
+          <text x="328" y="80" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Indemnity (124–125)</text>
+          <text x="328" y="98" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Guarantee (126–147)</text>
+          <text x="328" y="116" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Bailment (148–171)</text>
+          <text x="328" y="134" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Pledge (172–179)</text>
+          <text x="328" y="152" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Agency (182–238)</text>
+
+          <!-- Unit IV -->
+          <rect x="471" y="14" width="144" height="156" rx="10" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+          <text x="543" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#9D174D">UNIT IV (L. 5 &amp; 6)</text>
+          <text x="543" y="58" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">Sale of Goods, 1930</text>
+          <text x="481" y="80" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Sale vs Agmt (Sec. 4)</text>
+          <text x="481" y="98" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Cond. &amp; Warr. (12–17)</text>
+          <text x="481" y="116" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Caveat Emptor (16)</text>
+          <text x="481" y="134" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Nemo Dat (27–30)</text>
+          <text x="481" y="152" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Unpaid Seller (45–54)</text>
+
+          <!-- Unit V -->
+          <rect x="624" y="14" width="144" height="156" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <text x="696" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#1E40AF">UNIT V (L. 7 &amp; 8)</text>
+          <text x="696" y="58" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">LLP Act, 2008</text>
+          <text x="634" y="80" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Hybrid Features (3–4)</text>
+          <text x="634" y="98" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Incorp. (Secs. 11–21)</text>
+          <text x="634" y="116" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Desig. Partners (7–10)</text>
+          <text x="634" y="134" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Liability (Secs. 26–30)</text>
+          <text x="634" y="152" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">• Winding Up (63–65)</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 2: TOP 16 LANDMARK CASE LAWS CHEAT-SHEET             -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        2. Top 16 Must-Quote Landmark Case Laws (Across All Units)
+      </h2>
+
+      <div class="overflow-x-auto avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Case Name</th>
+              <th style="width: 22%;">Unit &amp; Topic</th>
+              <th style="width: 50%;">Core Legal Principle (1-Line Exam Recall)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Balfour v. Balfour (1919)</strong></td>
+              <td>Unit I • Social Agreement</td>
+              <td>Domestic agreements between spouses living together lack intention to create legal relations (<em>contrast: Merrit v. Merrit</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Carlill v. Carbolic Smoke Ball Co. (1893)</strong></td>
+              <td>Unit I • General Offer</td>
+              <td>A general offer to the world at large is accepted by performing its conditions; prior notice of acceptance is unnecessary.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Lalman Shukla v. Gauri Dutt (1913)</strong></td>
+              <td>Unit I • Comm. of Offer</td>
+              <td>Acting in ignorance of an offer does NOT amount to acceptance; reward cannot be claimed without knowledge of offer.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Harvey v. Facey (1893)</strong></td>
+              <td>Unit I • Invitation to Offer</td>
+              <td>Quoting the lowest price in response to an enquiry is merely supply of information, NOT an offer to sell.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Felthouse v. Bindley (1862)</strong></td>
+              <td>Unit I • Silence ≠ Acceptance</td>
+              <td>Offeror cannot impose a burden on offeree that silence will be treated as acceptance; mental assent is invalid.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Mohori Bibee v. Dharmodas Ghose (1903)</strong></td>
+              <td>Unit I • Minor's Agreement</td>
+              <td>A minor's agreement is <span class="hl-yellow">void ab initio</span>; moneylender cannot claim refund under Secs. 64 or 65.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Chinnaya v. Ramayya (1882)</strong></td>
+              <td>Unit I • Consideration</td>
+              <td>Consideration may move from the promisee or <em>any other person</em> ("stranger to consideration" can sue in India).</td>
+            </tr>
+            <tr>
+              <td><strong>8. Dunlop Tyre Co. v. Selfridge (1915)</strong></td>
+              <td>Unit I • Privity of Contract</td>
+              <td>A stranger to a contract cannot sue upon it, even if the contract was made for his benefit (subject to exceptions).</td>
+            </tr>
+            <tr>
+              <td><strong>9. Taylor v. Caldwell (1863)</strong></td>
+              <td>Unit II • Frustration (Sec. 56)</td>
+              <td>Accidental destruction of subject-matter (music hall burnt down) discharges both parties due to supervening impossibility.</td>
+            </tr>
+            <tr>
+              <td><strong>10. Hochster v. De La Tour (1853)</strong></td>
+              <td>Unit II • Anticipatory Breach</td>
+              <td>On anticipatory breach (Sec. 39), promisee may sue for damages immediately without waiting for the due date.</td>
+            </tr>
+            <tr>
+              <td><strong>11. Hadley v. Baxendale (1854)</strong></td>
+              <td>Unit II • Damages (Sec. 73)</td>
+              <td>Only natural/direct losses or special losses communicated at contract time are recoverable; remote losses are barred.</td>
+            </tr>
+            <tr>
+              <td><strong>12. Lumley v. Wagner (1852)</strong></td>
+              <td>Unit II • Injunction</td>
+              <td>Court can restrain breach of a negative stipulation (singing elsewhere) via injunction even in personal service contracts.</td>
+            </tr>
+            <tr>
+              <td><strong>13. Moses v. Macferlan (1760)</strong></td>
+              <td>Unit II • Quasi Contracts</td>
+              <td>Quasi-contractual obligations rest on equity and prevention of <span class="hl-green">unjust enrichment</span> at another's expense.</td>
+            </tr>
+            <tr>
+              <td><strong>14. Gajanan Moreshwar v. Moreshwar (1942)</strong></td>
+              <td>Unit III • Indemnity</td>
+              <td>Indemnifier's liability begins as soon as indemnity-holder's liability becomes absolute and certain (before actual payment).</td>
+            </tr>
+            <tr>
+              <td><strong>15. Rowland v. Divall (1923)</strong></td>
+              <td>Unit IV • Title [Sec. 14(a)]</td>
+              <td>Buyer of a stolen car can recover full price without deduction for usage because seller breached implied condition as to title.</td>
+            </tr>
+            <tr>
+              <td><strong>16. Priest v. Last (1903)</strong></td>
+              <td>Unit IV • Fitness [Sec. 16(1)]</td>
+              <td>Where goods (hot water bottle) have only one obvious purpose, buyer relies impliedly on seller's skill for fitness.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 3: STATUTORY NUMBERS & TIMELINES + SOLVED CASE STUDIES -->
+    <!-- ========================================================= -->
+    <section class="mb-6">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        3. Must-Remember Statutory Timelines &amp; Solved Exam Case Studies
+      </h2>
+
+      <!-- Numbers & Timelines Box -->
+      <div class="bg-emerald-50/90 border-2 border-emerald-500 rounded-xl p-4 mb-5 avoid-break text-[17px]">
+        <h3 class="hand-title text-xl ink-green underline mb-1">One-Glance Statutory Numbers &amp; Timelines Cheat-Box:</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1">
+          <div>• <strong>Age of Majority:</strong> 18 years (Indian Majority Act, 1875).</div>
+          <div>• <strong>Limitation Period for Debt:</strong> 3 years (Limitation Act, 1963).</div>
+          <div>• <strong>Horse Race Prize Exception:</strong> ₹500 or upwards (Sec. 30).</div>
+          <div>• <strong>Finder's Right to Sell:</strong> Lawful charges ≥ <span class="hl-yellow font-bold">2/3rd</span> of value (Sec. 169).</div>
+          <div>• <strong>LLP Name Reservation:</strong> <span class="hl-green font-bold">3 months</span> from intimation (Sec. 16).</div>
+          <div>• <strong>LLP Incorporation Certificate:</strong> Within <span class="hl-blue font-bold">14 days</span> by RoC (Sec. 12).</div>
+          <div>• <strong>Filing LLP Agreement (Form 3):</strong> Within <span class="hl-pink font-bold">30 days</span> of incorporation.</div>
+          <div>• <strong>Resident Designated Partner:</strong> Stay ≥ <span class="hl-yellow font-bold">120 days</span> in India (Sec. 7).</div>
+          <div>• <strong>LLP Annual Return (Form 11):</strong> Within <span class="hl-pink font-bold">60 days</span> of FY close (30th May).</div>
+          <div>• <strong>LLP Audit Threshold:</strong> Turnover &gt; <span class="hl-green font-bold">₹40L</span> OR Contribution &gt; <span class="hl-green font-bold">₹25L</span>.</div>
+        </div>
+      </div>
+
+      <!-- 4 High-Probability Solved Practical Case-Study Problems -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">4 High-Probability DU Exam Practical Case-Study Problems (Solved)</h3>
+      <div class="space-y-3 text-[17px]">
+        <div class="sticky-note p-3.5 rounded-xl avoid-break">
+          <p class="font-bold ink-red">Q1 (Unit I — Minor's Misrepresentation): A minor (aged 17) falsely represents himself as 21 and borrows ₹50,000 from a lender, spending ₹30,000 on a party and keeping ₹20,000 cash in his drawer. Can the lender recover?</p>
+          <p class="mt-1"><strong>Ans:</strong> Under <strong>Sec. 11</strong> &amp; <em>Mohori Bibee v. Dharmodas Ghose</em>, a minor's agreement is <span class="hl-yellow font-bold">void ab initio</span> and there is no estoppel against a minor. However, under the <strong>Equitable Doctrine of Restitution</strong> (Sec. 33, Specific Relief Act), the minor can be compelled to restore property/money <em>only so long as it is traceable in his possession</em>. Thus, the lender can recover the traceable <strong>₹20,000</strong>, but NOT the ₹30,000 already spent.</p>
+        </div>
+
+        <div class="bg-white/95 border border-blue-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue">Q2 (Unit II — Supervening Impossibility): X agrees to sing at Y's theatre for 6 nights. On the 4th night, X falls seriously ill and cannot sing. Y sues X for damages and seeks to cancel the contract. Decide.</p>
+          <p class="mt-1"><strong>Ans:</strong> Under <strong>Section 56</strong> (<em>Robinson v. Davison</em>), contracts requiring personal skill or ability depend on the continued health of the promisor. X's genuine illness constitutes <strong>supervening impossibility (Doctrine of Frustration)</strong>. Hence, the contract becomes <span class="hl-green font-bold">void</span> without liability for damages, though Y can rescind the remaining nights.</p>
+        </div>
+
+        <div class="bg-white/95 border border-emerald-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-green">Q3 (Unit IV — Caveat Emptor vs. Fitness): A buys a packet of "ABC Brand Patent Hair Dye" from a chemist after specifically asking for that brand. It causes dermatitis. Is the chemist liable?</p>
+          <p class="mt-1"><strong>Ans:</strong> Under the <strong>Proviso to Section 16(1)</strong> (<em>Baldry v. Marshall</em>), where a buyer purchases a specified article under its <span class="hl-pink font-bold">patent or other trade name</span>, there is <strong>NO implied condition</strong> as to its fitness for any particular purpose because the buyer relies on the brand name rather than the seller's skill/judgment. Thus, <em>Caveat Emptor</em> applies and the chemist is NOT liable (unless the dye was unmerchantable under Sec. 16(2)).</p>
+        </div>
+
+        <div class="bg-white/95 border border-purple-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-purple">Q4 (Unit V — LLP Partner Fraud &amp; Minimum Partners): In an LLP of 2 partners (A and B), A commits fraud against a creditor without B's knowledge. Later, B resigns and A continues the LLP alone for 8 months. State liability.</p>
+          <p class="mt-1"><strong>Ans:</strong> (1) Under <strong>Secs. 28 &amp; 30</strong>, for A's fraud, the LLP and <strong>A alone</strong> bear <span class="hl-yellow font-bold">unlimited personal liability</span>; innocent partner B is NOT personally liable. (2) Under <strong>Section 6</strong>, since partners fell below 2 and A carried on business for <strong>more than 6 months</strong> (8 months) with knowledge, A becomes <span class="hl-pink font-bold">personally liable</span> for all obligations incurred after the 6-month grace period!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Exam Checklist Footer -->
+    <footer class="mt-6 pt-3 border-t-2 border-dashed border-slate-400 flex flex-wrap justify-between items-center text-sm text-slate-600 avoid-break">
+      <span><strong>Best of Luck for Your DU SOL Exams!</strong> Write: (1) Provision &amp; Section → (2) Case Law → (3) Facts Application → (4) Conclusion.</span>
+      <span class="font-bold ink-blue">Complete Syllabus Notes (Lessons 1–8) • Business Laws</span>
+    </footer>
+
+  </main>
+  <div class="print-footer">FreeDU 2412091102 &amp; Business Law</div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => window.print(), { once: true });
+    }
+  </script>
+</body>
+</html>

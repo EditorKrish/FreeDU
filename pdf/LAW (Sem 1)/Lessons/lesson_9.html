@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 9 Handwritten Exam Notes - Conversion into LLP, Small LLP &amp; Foreign LLP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Handwritten & Clean Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-blue: #163269;
+      --ink-black: #1e293b;
+      --ink-red: #b91c1c;
+      --ink-green: #15803d;
+      --ink-purple: #6d28d9;
+      --rule-line: #cbd5e1;
+      --margin-red: #fca5a5;
+    }
+
+    body {
+      background: #e2e8f0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ruled Notebook Sheet Styling */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+        repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      background-size: 100% 100%, 100% 32px;
+      line-height: 32px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      }
+    }
+
+    /* Handwritten Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+
+    .ink-blue { color: #163269; }
+    .ink-red { color: #b91c1c; }
+    .ink-green { color: #15803d; }
+    .ink-purple { color: #6d28d9; }
+
+    /* Highlighter Pen Effects */
+    .hl-yellow {
+      background-color: #fef08a;
+      padding: 0 2px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .hl-pink {
+      background-color: #fbcfe8;
+      padding: 0 2px;
+      border-bottom: 2px solid #ec4899;
+    }
+
+    .hl-green {
+      background-color: #bbf7d0;
+      padding: 0 2px;
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .hl-blue {
+      background-color: #bfdbfe;
+      padding: 0 2px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    /* Sticky Note Card */
+    .sticky-note {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.3deg);
+    }
+
+    /* Handwritten Table */
+    .hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+      line-height: 1.42;
+    }
+
+    .hand-table th {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 1.5px solid #64748b;
+      padding: 8px 9px;
+      text-align: left;
+    }
+
+    .hand-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 6px 9px;
+      vertical-align: top;
+    }
+
+    .hand-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Single Centered Watermark Overlay (Active during Print) */
+    .watermark-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 12mm 12mm 12mm 18mm !important;
+      }
+      .watermark-layer {
+        display: flex !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-footer { display: none; }
+    @media print {
+      .print-footer {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 2mm;
+        text-align: center;
+        font: 700 8pt Arial, sans-serif;
+        color: rgba(30, 41, 59, 0.72);
+        z-index: 10000;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200">
+
+  <!-- Single Centered Watermark Overlay (Active during Print) -->
+  <div id="watermarkOverlay" class="watermark-layer" aria-hidden="true">
+    <svg width="560" height="440" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.14; transform: rotate(-22deg);">
+      <g transform="translate(190, 12) scale(0.9)">
+        <polygon points="100,12 182,42 100,72 18,42" fill="#0A2540"/>
+        <path d="M54,58 L54,84 Q100,98 146,84 L146,58 L100,76 Z" fill="#0A2540"/>
+        <line x1="168" y1="47" x2="168" y2="76" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="78" r="5.5" fill="#F97316"/>
+        <polygon points="168,81 160,104 176,104" fill="#F97316"/>
+        <path d="M22,84 Q62,84 86,98 L86,184 Q58,172 22,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M178,84 Q138,84 114,98 L114,184 Q142,172 178,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M8,100 L8,188 Q58,188 100,206 Q142,188 192,188 L192,100" fill="none" stroke="#0B63B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="102" width="76" height="10" rx="5" fill="#0B63B8"/>
+        <rect x="70" y="115" width="60" height="8" rx="4" fill="#0B63B8"/>
+        <line x1="80" y1="126" x2="80" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="100" y1="126" x2="100" y2="190" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="126" x2="120" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <text x="280" y="268" text-anchor="middle" font-family="'Fredoka', 'Kalam', sans-serif" font-size="68" font-weight="700" fill="#0A2540" letter-spacing="4">FreeDU</text>
+      <text x="280" y="330" text-anchor="middle" font-family="'Patrick Hand', monospace" font-size="30" font-weight="700" fill="#0B63B8" letter-spacing="3">2412091102 | Business Law</text>
+    </svg>
+  </div>
+
+  <!-- MAIN HANDWRITTEN NOTEBOOK CONTAINER -->
+  <main id="notesContainer" class="max-w-5xl mx-auto my-5 sm:my-7 rounded-2xl notebook-sheet pl-9 pr-4 sm:pl-20 sm:pr-10 py-8 text-[18px] sm:text-[19.5px]">
+
+    <!-- Top Notebook Header Box -->
+    <div class="border-2 border-blue-900 rounded-xl p-4 sm:p-5 bg-blue-50/75 mb-7 avoid-break">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-blue-300 pb-2 mb-2">
+        <span class="text-sm font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-md border border-red-300">Unit V • Lesson 9</span>
+        <span class="text-sm font-bold text-blue-900 bg-yellow-200 px-3 py-0.5 rounded-md border border-amber-400">B.Com (Prog.) / B.Com (Hons.) — DU SOL</span>
+      </div>
+      <h1 class="hand-title text-3xl sm:text-4xl text-center underline decoration-wavy decoration-amber-500 my-1">
+        CONVERSION INTO LLP, SMALL LLP &amp; FOREIGN LLP
+      </h1>
+      <p class="text-center text-slate-700 text-base sm:text-lg mt-1">
+        Complete Handwritten Exam Revision Notes • The LLP Act, 2008 (Secs. 55–59, Schedules II–IV, Sec. 2(1)(ta) &amp; Sec. 59)
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 9.1 - 9.2: CONVERSION INTO AN LLP (SECS 55-58)    -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        9.1 – 9.2 Conversion of Existing Business Entities into an LLP (Secs. 55–58)
+      </h2>
+
+      <p class="mb-3 text-[17.5px]">
+        <span class="font-bold ink-blue">Why Convert into an LLP?</span> Existing partnership firms and closely held companies often convert into an LLP to enjoy <span class="hl-yellow font-bold">limited liability protection</span>, <span class="hl-green font-bold">perpetual succession</span>, lower compliance cost, no Dividend Distribution Tax (DDT) / MAT complications, and seamless transfer of all existing assets, contracts, and tax benefits without winding-up hassles.
+      </p>
+
+      <!-- Hand-drawn SVG Diagram 9.1: Three Eligible Entities & Schedules -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 9.1: Three Entities Eligible for Conversion into LLP &amp; Governing Schedules</p>
+        <svg viewBox="0 0 780 230" width="660" height="195" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <!-- 3 Left Entities -->
+          <rect x="18" y="14" width="250" height="58" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="143" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#92400E">1. Partnership Firm (Sec. 55)</text>
+          <text x="143" y="58" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Governed by Second Schedule (Form 17)</text>
+
+          <rect x="18" y="86" width="250" height="58" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="143" y="110" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#166534">2. Private Company (Sec. 56)</text>
+          <text x="143" y="130" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Governed by Third Schedule (Form 18)</text>
+
+          <rect x="18" y="158" width="250" height="58" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="143" y="182" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#3730A3">3. Unlisted Public Co. (Sec. 57)</text>
+          <text x="143" y="202" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Governed by Fourth Schedule (Form 18)</text>
+
+          <!-- Arrows converging to RoC & Converted LLP -->
+          <line x1="268" y1="43" x2="365" y2="105" stroke="#D97706" stroke-width="2.2"/>
+          <line x1="268" y1="115" x2="365" y2="115" stroke="#16A34A" stroke-width="2.2"/>
+          <line x1="268" y1="187" x2="365" y2="125" stroke="#4F46E5" stroke-width="2.2"/>
+          <polygon points="365,110 375,115 365,120" fill="#1E3A8A"/>
+
+          <!-- Center RoC Registration -->
+          <rect x="378" y="65" width="165" height="100" rx="12" fill="#1E3A8A"/>
+          <text x="460" y="96" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16" fill="#FFFFFF">RoC Registration</text>
+          <text x="460" y="118" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="14" fill="#FDE047">(Section 58)</text>
+          <text x="460" y="140" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#E2E8F0">Certificate in Form 19</text>
+
+          <!-- Arrow to Right Box -->
+          <line x1="543" y1="115" x2="575" y2="115" stroke="#15803D" stroke-width="2.5"/>
+          <polygon points="575,110 584,115 575,120" fill="#15803D"/>
+
+          <!-- Right Box: Legal Effects -->
+          <rect x="586" y="24" width="178" height="182" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+          <text x="675" y="48" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15.5" fill="#166534">EFFECTS OF CONVERSION</text>
+          <line x1="598" y1="56" x2="752" y2="56" stroke="#86EFAC" stroke-width="1.5"/>
+          <text x="598" y="78" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• LLP comes into existence</text>
+          <text x="598" y="98" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• All assets, rights &amp; debts</text>
+          <text x="608" y="114" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">vest automatically in LLP</text>
+          <text x="598" y="136" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Old firm/co. stands</text>
+          <text x="608" y="152" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">dissolved &amp; removed</text>
+          <text x="598" y="174" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Pending suits continue</text>
+          <text x="608" y="190" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">by/against the LLP</text>
+        </svg>
+      </div>
+
+      <!-- Detailed Eligibility & Conditions Table -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">9.2.1 Eligibility Conditions &amp; Procedure for Each Conversion</h3>
+      <div class="overflow-x-auto mb-5 avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 19%;">Basis</th>
+              <th style="width: 27%;">Firm → LLP (Sec. 55, Sch. II)</th>
+              <th style="width: 27%;">Private Co. → LLP (Sec. 56, Sch. III)</th>
+              <th style="width: 27%;">Unlisted Public Co. → LLP (Sec. 57, Sch. IV)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Core Eligibility Condition</strong></td>
+              <td>All partners of the firm <span class="hl-yellow">must become partners of the LLP</span> (no outsiders added at conversion).</td>
+              <td>(a) <strong>No security interest</strong> subsisting on company assets at application time; (b) All shareholders become partners of LLP.</td>
+              <td>(a) Company is <strong>unlisted</strong> (shares not listed on any stock exchange); (b) <strong>No security interest</strong> on assets; (c) All shareholders become partners.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Application Form &amp; Docs</strong></td>
+              <td><strong>Form 17</strong> + Statement of Partners + Incorporation Doc (FiLLiP) + Statement of Assets &amp; Liabilities (certified by CA) + NOC from unsecured creditors.</td>
+              <td><strong>Form 18</strong> + Statement of Shareholders + FiLLiP + Statement of Assets &amp; Liabilities (certified by Auditor) + Copy of latest Income Tax Return.</td>
+              <td><strong>Form 18</strong> + Statement of Shareholders + FiLLiP + Audited Statement of Assets &amp; Liabilities + Copy of latest Income Tax Return.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Post-Conversion Intimation</strong></td>
+              <td>LLP must inform Registrar of Firms (if firm was registered) within <span class="hl-green">15 days</span> of conversion (Form 14).</td>
+              <td>LLP must inform Registrar of Companies (under Companies Act) within <span class="hl-green">15 days</span> of conversion (Form 14).</td>
+              <td>LLP must inform Registrar of Companies (under Companies Act) within <span class="hl-green">15 days</span> of conversion (Form 14).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Past Liabilities Protection</strong></td>
+              <td>Partners remain <span class="hl-pink">personally liable (jointly &amp; severally)</span> for firm's obligations incurred <strong>prior to conversion</strong>!</td>
+              <td>No personal liability for shareholders; past company liabilities become LLP liabilities.</td>
+              <td>No personal liability for shareholders; past company liabilities become LLP liabilities.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mandatory 12-Month Disclosure Rule & Tax Neutrality -->
+      <div class="sticky-note p-4 rounded-xl avoid-break text-[17.5px]">
+        <h3 class="hand-title text-xl ink-red underline mb-1">9.2.2 Mandatory 12-Month Disclosure Rule &amp; Important Notes (Schedules II–IV)</h3>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>12-Month Notice on Correspondence:</strong> Every converted LLP must ensure that for a period of <span class="hl-yellow font-bold">12 months</span> commencing not later than <strong>14 days after the date of registration</strong>, every official correspondence of the LLP bears: (a) a statement that it was converted from a firm/company into an LLP, and (b) the <strong>name and registration number</strong> (if any) of the previous firm/company.</li>
+          <li><strong>Listed Public Company Cannot Convert Directly:</strong> Only an <em>unlisted</em> public company can convert under Sec. 57. A listed public company must first delist its shares before converting into an LLP.</li>
+          <li><strong>Tax Neutrality (Sec. 47(xiiib), Income Tax Act, 1961):</strong> Conversion of a Private/Unlisted Public Company into an LLP is exempt from Capital Gains Tax if total sales/turnover in preceding 3 years ≤ ₹60 lakhs and total value of assets ≤ ₹5 crores (along with other prescribed conditions).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 9.3: SMALL LLP (LLP AMENDMENT ACT, 2021)          -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        9.3 Small Limited Liability Partnership — Section 2(1)(ta) [Amendment Act, 2021]
+      </h2>
+
+      <div class="bg-emerald-50/90 border-2 border-emerald-500 rounded-xl p-4 mb-4 avoid-break text-[17.5px]">
+        <p class="mb-2">
+          <strong>Statutory Definition [Sec. 2(1)(ta) — inserted by LLP (Amendment) Act, 2021, w.e.f. 1st April, 2022]:</strong> A <strong>"Small LLP"</strong> means an LLP:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-2">
+          <div class="bg-white p-3 rounded-lg border border-emerald-300">
+            <span class="font-bold ink-green">1. Contribution Ceiling:</span> Whose total contribution from partners <span class="hl-yellow font-bold">does NOT exceed ₹25 Lakhs</span> (or such higher amount, not exceeding ₹5 Crores, as may be prescribed); <strong class="ink-red">AND</strong>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-emerald-300">
+            <span class="font-bold ink-green">2. Turnover Ceiling:</span> Whose turnover for the immediately preceding financial year <span class="hl-yellow font-bold">does NOT exceed ₹40 Lakhs</span> (or such higher amount, not exceeding ₹50 Crores, as may be prescribed).
+          </div>
+        </div>
+        <p class="text-[17px]">
+          <strong>Key Privileges / Benefits of a Small LLP:</strong> (1) <strong>Lower Registration &amp; Filing Fees</strong> prescribed by MCA; (2) <strong>Reduced Penalties (Sec. 76A):</strong> For non-compliance/default, a Small LLP (and its partners/designated partners) is liable to <span class="hl-blue font-bold">one-half (50%) of the normal penalty</span> specified under the Act (subject to a maximum cap of ₹1,00,000 for Small LLP and ₹50,000 for every partner/designated partner); (3) Simplified compliance to promote startups and MSMEs.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 9.4: FOREIGN LLP & MISCELLANEOUS PROVISIONS       -->
+    <!-- ========================================================= -->
+    <section class="mb-6">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        9.4 Foreign LLPs &amp; Miscellaneous Provisions (Sections 59 &amp; 66–77)
+      </h2>
+
+      <!-- Hand-drawn SVG Diagram 9.2: Foreign LLP Compliance Rules -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 9.2: Foreign LLP [Sec. 2(1)(m) &amp; Sec. 59] — Key Legal Compliances</p>
+        <svg viewBox="0 0 780 165" width="660" height="139" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="14" width="235" height="136" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <text x="135" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#1E40AF">1. Meaning [Sec. 2(1)(m)]</text>
+          <line x1="30" y1="47" x2="241" y2="47" stroke="#93C5FD" stroke-width="1.5"/>
+          <text x="30" y="70" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Formed, incorporated, or</text>
+          <text x="40" y="88" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">registered OUTSIDE India</text>
+          <text x="30" y="110" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Establishes a place of</text>
+          <text x="40" y="128" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">business WITHIN India</text>
+
+          <rect x="272" y="14" width="235" height="136" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="389" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#92400E">2. Registration (Form 27)</text>
+          <line x1="284" y1="47" x2="495" y2="47" stroke="#FCD34D" stroke-width="1.5"/>
+          <text x="284" y="70" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• File docs with RoC within</text>
+          <text x="294" y="88" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">30 days of establishment</text>
+          <text x="284" y="110" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Name/address of at least</text>
+          <text x="294" y="128" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">2 Authorized Reps in India</text>
+
+          <rect x="526" y="14" width="236" height="136" rx="10" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+          <text x="644" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#9D174D">3. Ongoing Filings</text>
+          <line x1="538" y1="47" x2="750" y2="47" stroke="#F9A8D4" stroke-width="1.5"/>
+          <text x="538" y="70" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Statement of Account &amp;</text>
+          <text x="548" y="88" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Solvency (Form 8) annually</text>
+          <text x="538" y="110" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Report changes in charter/</text>
+          <text x="548" y="128" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">office/reps within 30 days</text>
+        </svg>
+      </div>
+
+      <!-- Additional Key Sections of LLP Act (Secs 66-77) -->
+      <div class="bg-white/95 border border-indigo-300 rounded-xl p-4 avoid-break text-[17.5px]">
+        <h3 class="hand-title text-xl ink-purple underline mb-1">9.5 Other Key Provisions of the LLP Act, 2008 (Sections 66–77)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5">
+          <div>• <strong>Business Transactions of Partner with LLP (Sec. 66):</strong> A partner may lend money to and transact other business with the LLP and has the same rights and obligations as a person who is <em>not a partner</em>.</div>
+          <div>• <strong>Application of Companies Act Provisions (Sec. 67):</strong> Central Govt. may by notification direct that any provision of the Companies Act, 2013 shall apply to an LLP (with or without modification).</div>
+          <div>• <strong>Electronic Filing of Documents (Sec. 68):</strong> All forms/returns under the LLP Act are filed electronically on the MCA portal authenticated by Digital Signature Certificate (DSC).</div>
+          <div>• <strong>Payment of Additional Fee (Sec. 69):</strong> Delayed filing of documents/returns is permitted on payment of prescribed additional fee without prejudice to penal action.</div>
+          <div>• <strong>Accounting &amp; Auditing Standards (Sec. 34A — 2021 Amendment):</strong> Central Govt. (in consultation with NFRA) may prescribe Accounting &amp; Auditing Standards for classes of LLPs.</div>
+          <div>• <strong>Establishment of Special Courts (Sec. 67A — 2021 Amendment):</strong> For speedy trial of offences under the LLP Act; Adjudicating Officers (Sec. 76A) impose civil monetary penalties.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Exam Checklist Footer -->
+    <footer class="mt-6 pt-3 border-t-2 border-dashed border-slate-400 flex flex-wrap justify-between items-center text-sm text-slate-600 avoid-break">
+      <span><strong>Exam Tip:</strong> Always quote <em>Secs. 55–58 (Schedules II–IV)</em> for Conversion, <em>Sec. 2(1)(ta)</em> for Small LLP (₹25L/₹40L), &amp; <em>Sec. 59</em> for Foreign LLP!</span>
+      <span class="font-bold ink-blue">End of Lesson 9 Notes • Unit V (LLP Act, 2008)</span>
+    </footer>
+
+  </main>
+  <div class="print-footer">FreeDU 2412091102 &amp; Business Law</div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => window.print(), { once: true });
+    }
+  </script>
+</body>
+</html>

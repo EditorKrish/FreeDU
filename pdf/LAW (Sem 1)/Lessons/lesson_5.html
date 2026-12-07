@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 5 Handwritten Exam Notes - The Sale of Goods Act, 1930</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Handwritten & Clean Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-blue: #163269;
+      --ink-black: #1e293b;
+      --ink-red: #b91c1c;
+      --ink-green: #15803d;
+      --ink-purple: #6d28d9;
+      --rule-line: #cbd5e1;
+      --margin-red: #fca5a5;
+    }
+
+    body {
+      background: #e2e8f0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ruled Notebook Sheet Styling */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+        repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      background-size: 100% 100%, 100% 32px;
+      line-height: 32px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      }
+    }
+
+    /* Handwritten Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+
+    .ink-blue { color: #163269; }
+    .ink-red { color: #b91c1c; }
+    .ink-green { color: #15803d; }
+    .ink-purple { color: #6d28d9; }
+
+    /* Highlighter Pen Effects */
+    .hl-yellow {
+      background-color: #fef08a;
+      padding: 0 2px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .hl-pink {
+      background-color: #fbcfe8;
+      padding: 0 2px;
+      border-bottom: 2px solid #ec4899;
+    }
+
+    .hl-green {
+      background-color: #bbf7d0;
+      padding: 0 2px;
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .hl-blue {
+      background-color: #bfdbfe;
+      padding: 0 2px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    /* Sticky Note Card */
+    .sticky-note {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.3deg);
+    }
+
+    .case-box {
+      background: #f0fdf4;
+      border: 1.5px dashed #16a34a;
+      border-radius: 12px;
+    }
+
+    /* Handwritten Table */
+    .hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+      line-height: 1.45;
+    }
+
+    .hand-table th {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 1.5px solid #64748b;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .hand-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+
+    .hand-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Single Centered Watermark Overlay (Active during Print) */
+    .watermark-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 12mm 12mm 12mm 18mm !important;
+      }
+      .watermark-layer {
+        display: flex !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-footer { display: none; }
+    @media print {
+      .print-footer {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 2mm;
+        text-align: center;
+        font: 700 8pt Arial, sans-serif;
+        color: rgba(30, 41, 59, 0.72);
+        z-index: 10000;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200">
+
+  <!-- Single Centered Watermark Overlay (Active during Print) -->
+  <div id="watermarkOverlay" class="watermark-layer" aria-hidden="true">
+    <svg width="560" height="440" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.14; transform: rotate(-22deg);">
+      <g transform="translate(190, 12) scale(0.9)">
+        <polygon points="100,12 182,42 100,72 18,42" fill="#0A2540"/>
+        <path d="M54,58 L54,84 Q100,98 146,84 L146,58 L100,76 Z" fill="#0A2540"/>
+        <line x1="168" y1="47" x2="168" y2="76" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="78" r="5.5" fill="#F97316"/>
+        <polygon points="168,81 160,104 176,104" fill="#F97316"/>
+        <path d="M22,84 Q62,84 86,98 L86,184 Q58,172 22,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M178,84 Q138,84 114,98 L114,184 Q142,172 178,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M8,100 L8,188 Q58,188 100,206 Q142,188 192,188 L192,100" fill="none" stroke="#0B63B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="102" width="76" height="10" rx="5" fill="#0B63B8"/>
+        <rect x="70" y="115" width="60" height="8" rx="4" fill="#0B63B8"/>
+        <line x1="80" y1="126" x2="80" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="100" y1="126" x2="100" y2="190" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="126" x2="120" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <text x="280" y="268" text-anchor="middle" font-family="'Fredoka', 'Kalam', sans-serif" font-size="68" font-weight="700" fill="#0A2540" letter-spacing="4">FreeDU</text>
+      <text x="280" y="330" text-anchor="middle" font-family="'Patrick Hand', monospace" font-size="30" font-weight="700" fill="#0B63B8" letter-spacing="3">2412091102 | Business Law</text>
+    </svg>
+  </div>
+
+  <!-- MAIN HANDWRITTEN NOTEBOOK CONTAINER -->
+  <main id="notesContainer" class="max-w-5xl mx-auto my-5 sm:my-7 rounded-2xl notebook-sheet pl-9 pr-4 sm:pl-20 sm:pr-10 py-8 text-[18px] sm:text-[19.5px]">
+
+    <!-- Top Notebook Header Box -->
+    <div class="border-2 border-blue-900 rounded-xl p-4 sm:p-5 bg-blue-50/75 mb-7 avoid-break">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-blue-300 pb-2 mb-2">
+        <span class="text-sm font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-md border border-red-300">Unit IV • Lesson 5</span>
+        <span class="text-sm font-bold text-blue-900 bg-yellow-200 px-3 py-0.5 rounded-md border border-amber-400">B.Com (Prog.) / B.Com (Hons.) — DU SOL</span>
+      </div>
+      <h1 class="hand-title text-3xl sm:text-4xl text-center underline decoration-wavy decoration-amber-500 my-1">
+        THE SALE OF GOODS ACT, 1930
+      </h1>
+      <p class="text-center text-slate-700 text-base sm:text-lg mt-1">
+        Complete Handwritten Exam Revision Notes • Sections 1 to 17 • Goods, Contract of Sale, Conditions &amp; Warranties, Caveat Emptor
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5.1 - 5.3: FUNDAMENTAL CONCEPTS & GOODS           -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        5.1 – 5.3 Fundamental Concepts: Goods &amp; Perishing of Goods (Secs. 2, 6, 7 &amp; 8)
+      </h2>
+
+      <ul class="list-disc pl-6 space-y-1.5 mb-4">
+        <li>
+          <span class="font-bold ink-blue">Commencement &amp; Scope (Sec. 1):</span> Came into force on <span class="hl-yellow font-bold">1st July, 1930</span> (originally part of Sections 76–123 of the Indian Contract Act, 1872). Applies to the whole of India. Where silent, general provisions of the Indian Contract Act, 1872 continue to apply (Sec. 3).
+        </li>
+        <li>
+          <span class="font-bold ink-blue">Definition of "Goods" [Sec. 2(7)]:</span> Every kind of <span class="hl-green font-bold">movable property</span> <em>other than actionable claims and money</em>; and includes <strong>stock and shares</strong>, <strong>growing crops</strong>, <strong>grass</strong>, and things attached to or forming part of the land which are agreed to be severed before sale or under the contract of sale (also includes electricity, water, gas, goodwill, trademarks/patents).
+          <br/><em>(Excluded from Goods: Immovable property, Money [current currency—though rare antique coins ARE goods], and Actionable Claims like book debts/insurance policies).</em>
+        </li>
+      </ul>
+
+      <!-- Hand-drawn SVG Diagram 5.1: Classification of Goods (Sec. 6) -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 5.1: Classification / Kinds of Goods (Section 6)</p>
+        <svg viewBox="0 0 780 235" width="660" height="199" class="w-full h-auto min-w-[560px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="275" y="10" width="230" height="40" rx="10" fill="#1E3A8A"/>
+          <text x="390" y="36" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="18" fill="#FFFFFF">KINDS OF GOODS [Sec. 6]</text>
+
+          <line x1="390" y1="50" x2="390" y2="70" stroke="#475569" stroke-width="2"/>
+          <line x1="145" y1="70" x2="635" y2="70" stroke="#475569" stroke-width="2"/>
+          <line x1="145" y1="70" x2="145" y2="88" stroke="#475569" stroke-width="2"/>
+          <line x1="390" y1="70" x2="390" y2="88" stroke="#475569" stroke-width="2"/>
+          <line x1="635" y1="70" x2="635" y2="88" stroke="#475569" stroke-width="2"/>
+
+          <!-- 1. Existing Goods -->
+          <rect x="20" y="88" width="250" height="135" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="145" y="110" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15.5" fill="#166534">1. EXISTING GOODS (Sec. 6)</text>
+          <text x="145" y="128" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Owned/possessed by seller at contract:</text>
+          <text x="32" y="150" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Specific [2(14)]: Identified &amp; agreed</text>
+          <text x="32" y="170" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Ascertained: Identified after contract</text>
+          <text x="32" y="190" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Unascertained (Generic): Defined</text>
+          <text x="44" y="206" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">only by description/sample</text>
+
+          <!-- 2. Future Goods -->
+          <rect x="285" y="88" width="210" height="135" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="390" y="110" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15.5" fill="#92400E">2. FUTURE GOODS [Sec. 2(6)]</text>
+          <text x="297" y="136" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• To be manufactured, produced,</text>
+          <text x="305" y="153" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">or acquired by seller AFTER</text>
+          <text x="305" y="170" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">making the contract</text>
+          <text x="297" y="196" font-family="Patrick Hand, cursive" font-size="14" fill="#B91C1C" font-weight="700">→ Always an Agreement to Sell!</text>
+
+          <!-- 3. Contingent Goods -->
+          <rect x="510" y="88" width="250" height="135" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="635" y="110" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15.5" fill="#3730A3">3. CONTINGENT GOODS [Sec. 6(2)]</text>
+          <text x="522" y="136" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Acquisition by seller depends</text>
+          <text x="530" y="153" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">upon an uncertain contingency</text>
+          <text x="530" y="170" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">(e.g., safe arrival of a ship)</text>
+          <text x="522" y="196" font-family="Patrick Hand, cursive" font-size="14" fill="#3730A3" font-weight="700">→ Also an Agreement to Sell!</text>
+        </svg>
+      </div>
+
+      <!-- 5.3.3 Effect of Perishing of Specific Goods (Sections 7 & 8) -->
+      <div class="bg-rose-50/90 border-2 border-rose-300 rounded-xl p-3.5 avoid-break text-[17.5px]">
+        <h3 class="hand-title text-xl ink-red underline mb-1">5.3.3 Effect of Perishing of Specific Goods (Sections 7 &amp; 8)</h3>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>1. Goods Perishing BEFORE Making of Contract (Sec. 7):</strong> Where there is a contract for the sale of <em>specific goods</em>, the contract is <span class="hl-pink font-bold">void ab initio</span> if the goods without the knowledge of the seller have, at the time when the contract was made, perished or become so damaged as no longer to answer to their description <em>(<strong>Couturier v. Hastie, 1856</strong> — cargo of corn fermented and sold before contract)</em>.</li>
+          <li><strong>2. Goods Perishing AFTER Agreement to Sell but BEFORE Risk Passes (Sec. 8):</strong> Where there is an agreement to sell specific goods, and subsequently the goods, without any fault on the part of the seller or buyer, perish or become so damaged before the risk passes to the buyer, the agreement is <span class="hl-yellow font-bold">thereby avoided (becomes void)</span>. <em>(Note: Secs. 7 &amp; 8 apply ONLY to specific goods, NOT unascertained goods!).</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5.4 & 5.5: CONTRACT OF SALE & DISTINCTIONS        -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        5.4 – 5.5 Contract of Sale &amp; Distinctions (Sections 4 &amp; 5)
+      </h2>
+
+      <div class="bg-amber-50/90 border-2 border-amber-400 rounded-xl p-4 mb-4 avoid-break">
+        <p class="text-[17.5px] mb-2">
+          <strong>Definition [Sec. 4(1)]:</strong> "A contract of sale of goods is a contract whereby the seller <span class="hl-yellow font-bold">transfers or agrees to transfer the property (ownership) in goods</span> to the buyer for a <span class="hl-green font-bold">price</span>."
+        </p>
+        <p class="text-[17.5px]">
+          <strong>Sale [Sec. 4(3)]:</strong> Where under a contract of sale the property in the goods is <strong>immediately transferred</strong> from the seller to the buyer, the contract is called a <strong>Sale</strong> (executed contract). <br/>
+          <strong>Agreement to Sell [Sec. 4(3) &amp; 4(4)]:</strong> Where the transfer of property in the goods is to take place at a <strong>future time</strong> or subject to some condition thereafter to be fulfilled, it is called an <strong>Agreement to Sell</strong> (executory contract). It becomes a <em>Sale</em> when the time elapses or conditions are fulfilled.
+        </p>
+      </div>
+
+      <!-- 5.7 Essentials of a Valid Contract of Sale -->
+      <div class="bg-white/95 border border-blue-300 rounded-xl p-3.5 mb-5 avoid-break text-[17.5px]">
+        <h3 class="hand-title text-xl ink-blue underline mb-1">5.7 Six Essentials of a Valid Contract of Sale of Goods:</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
+          <div><strong>1. Two Parties:</strong> Buyer &amp; Seller must be different persons (except part-owners selling to each other).</div>
+          <div><strong>2. Subject Matter — Goods:</strong> Must be movable goods under Sec. 2(7).</div>
+          <div><strong>3. Transfer of General Property:</strong> Ownership (not merely special property/pledge) must pass.</div>
+          <div><strong>4. Price (Sec. 2(10) &amp; Sec. 9):</strong> Money consideration! (Goods for goods = <em>Barter</em>; Goods + Money = <em>Sale</em> — <em>Aldridge v. Johnson</em>).</div>
+          <div><strong>5. Includes Both Sale &amp; Agreement to Sell:</strong> Covered under Sec. 4.</div>
+          <div><strong>6. All Essentials of a Valid Contract (Sec. 10):</strong> Free consent, capacity, lawful object, etc.</div>
+        </div>
+      </div>
+
+      <!-- Distinction Table 1: Sale vs Agreement to Sell -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">Distinction 1: Sale vs. Agreement to Sell (Section 4)</h3>
+      <div class="overflow-x-auto mb-5 avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 20%;">Basis</th>
+              <th style="width: 40%;">Sale</th>
+              <th style="width: 40%;">Agreement to Sell</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Transfer of Property (Ownership)</strong></td>
+              <td>Ownership passes to the buyer <span class="hl-green">immediately</span> at the time of contract.</td>
+              <td>Ownership passes to the buyer at a <span class="hl-yellow">future date</span> or upon fulfilment of a condition.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Nature of Contract</strong></td>
+              <td>It is an <strong>executed</strong> contract.</td>
+              <td>It is an <strong>executory</strong> contract.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Risk of Loss (Sec. 26)</strong></td>
+              <td>Falls on the <strong>Buyer</strong> (even if goods are in seller's custody) — <em>Res perit domino</em>.</td>
+              <td>Remains with the <strong>Seller</strong> (since seller is still the owner).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Consequences of Buyer's Breach</strong></td>
+              <td>Seller can sue for the <span class="hl-blue">price</span> of the goods (Sec. 55).</td>
+              <td>Seller can only sue for <span class="hl-pink">damages</span> for non-acceptance (Sec. 56), not price.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Insolvency of Buyer / Seller</strong></td>
+              <td>If buyer becomes insolvent, seller must deliver goods to Official Receiver and claim dividend. If seller becomes insolvent, buyer can recover goods from Official Receiver.</td>
+              <td>If buyer becomes insolvent, seller can refuse delivery unless paid. If seller becomes insolvent, buyer (who paid) can only claim rateable dividend.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Right of Resale</strong></td>
+              <td>Seller <strong>cannot resell</strong> the goods (if he does, second buyer gets no title except under Sec. 30).</td>
+              <td>If seller resells, new buyer in good faith gets good title; original buyer can only sue for damages.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Distinction Table 2: Sale vs Hire-Purchase Agreement (5.5.1) -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">5.5.1 Distinction 2: Sale vs. Hire-Purchase Agreement</h3>
+      <div class="overflow-x-auto mb-4 avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Basis</th>
+              <th style="width: 39%;">Contract of Sale</th>
+              <th style="width: 39%;">Hire-Purchase Agreement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Passing of Ownership</strong></td>
+              <td>Ownership passes <span class="hl-green">immediately</span> upon making the contract.</td>
+              <td>Ownership passes only when the hirer <span class="hl-yellow">pays the last instalment</span> and exercises option to buy.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Position of Party</strong></td>
+              <td>Buyer is the <strong>owner</strong> of the goods from the start.</td>
+              <td>Hirer is merely a <strong>bailee</strong> until the final instalment is paid.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Right to Terminate</strong></td>
+              <td>Buyer <strong>cannot terminate</strong> the contract and is bound to pay the price.</td>
+              <td>Hirer has an <strong>option to terminate</strong> at any time by returning the goods (not liable for future instalments — <em><strong>Helby v. Matthews</strong></em>).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Passing of Title to Bona Fide Buyer</strong></td>
+              <td>Buyer can pass a valid title to a bona fide third party.</td>
+              <td>Hirer <strong>cannot pass a valid title</strong> even to a bona fide purchaser until he becomes owner.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5.5.2 Sale vs Contract for Work and Labour -->
+      <div class="bg-indigo-50/90 border border-indigo-300 rounded-xl p-3 avoid-break text-[17.5px]">
+        <strong>5.5.2 Sale vs. Contract for Work and Labour:</strong> If the essence of the contract is the <em>delivery of a chattel/article</em> (even if skill/labour was used to make it, e.g., ordering a custom suit or false teeth — <em><strong>Lee v. Griffin</strong></em>), it is a <strong>Sale</strong>. If the essence is the <em>exercise of skill and labour</em> and materials are merely ancillary (e.g., painting a portrait — <em><strong>Robinson v. Graves</strong></em>), it is a <strong>Contract for Work &amp; Labour</strong> (outside Sale of Goods Act).
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5.5.3 & 5.6: CONDITIONS, WARRANTIES & CAVEAT EMPTOR -->
+    <!-- ========================================================= -->
+    <section class="mb-6">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        5.5.3 &amp; 5.6 Conditions, Warranties &amp; Caveat Emptor (Sections 11 to 17)
+      </h2>
+
+      <!-- Distinction Table 3: Condition vs Warranty (Sec. 12) -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">5.5.3 Distinction Between Condition [Sec. 12(2)] &amp; Warranty [Sec. 12(3)]</h3>
+      <div class="overflow-x-auto mb-4 avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 20%;">Basis</th>
+              <th style="width: 40%;">Condition [Section 12(2)]</th>
+              <th style="width: 40%;">Warranty [Section 12(3)]</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Meaning &amp; Importance</strong></td>
+              <td>A stipulation <span class="hl-pink font-bold">essential to the main purpose</span> of the contract (goes to the very root of the contract).</td>
+              <td>A stipulation <span class="hl-blue font-bold">collateral to the main purpose</span> of the contract (subsidiary/secondary).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Remedy on Breach</strong></td>
+              <td>Aggrieved party can <span class="hl-yellow">repudiate (reject) the contract</span>, refuse goods/claim refund, AND claim damages.</td>
+              <td>Aggrieved party can <span class="hl-green">only claim damages</span>; CANNOT reject the goods or repudiate the contract.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Treatment</strong></td>
+              <td>A breach of condition <strong>may be treated as a breach of warranty</strong> at the option of the buyer (Sec. 13).</td>
+              <td>A breach of warranty <strong>can NEVER be treated</strong> as a breach of condition.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- When Condition is Treated as Warranty (Sec. 13) -->
+      <div class="bg-amber-50/90 border border-amber-400 rounded-xl p-3 mb-4 avoid-break text-[17px]">
+        <strong>When Breach of Condition is Treated as Breach of Warranty (Sec. 13):</strong> (1) <em>Voluntary waiver</em> by buyer; (2) Buyer <em>elects</em> to treat breach of condition as breach of warranty; (3) Where contract is <em>non-severable</em> and buyer has <em>accepted the goods or part thereof</em> (buyer can only claim damages).
+      </div>
+
+      <!-- Hand-drawn SVG Diagram 5.2: Implied Conditions & Warranties (Secs. 14-17) -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 5.2: Implied Conditions &amp; Implied Warranties (Sections 14–17)</p>
+        <svg viewBox="0 0 780 245" width="660" height="207" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Box: 7 Implied Conditions -->
+          <rect x="18" y="10" width="415" height="225" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="225" y="36" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16.5" fill="#1E40AF">7 IMPLIED CONDITIONS (Secs. 14–17)</text>
+          <line x1="34" y1="45" x2="417" y2="45" stroke="#93C5FD" stroke-width="1.5"/>
+          <text x="34" y="68" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">1. Condition as to Title [Sec. 14(a)]: Seller has right to sell</text>
+          <text x="34" y="91" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">2. Sale by Description (Sec. 15): Goods match description</text>
+          <text x="34" y="114" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">3. Sale by Sample (Sec. 17): Bulk matches sample + inspection</text>
+          <text x="34" y="137" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">4. Sample as well as Description (Sec. 15): Must match BOTH!</text>
+          <text x="34" y="160" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">5. Quality or Fitness [Sec. 16(1)]: Buyer relies on seller's skill</text>
+          <text x="34" y="183" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">6. Merchantable Quality [Sec. 16(2)]: Saleable in market</text>
+          <text x="34" y="206" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">7. Condition as to Wholesomeness: Eatables must be fit to eat</text>
+
+          <!-- Right Box: 4 Implied Warranties -->
+          <rect x="448" y="10" width="314" height="225" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+          <text x="605" y="36" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16.5" fill="#166534">4 IMPLIED WARRANTIES (Secs. 14 &amp; 16)</text>
+          <line x1="464" y1="45" x2="746" y2="45" stroke="#86EFAC" stroke-width="1.5"/>
+          <text x="464" y="72" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">1. Quiet Possession [Sec. 14(b)]:</text>
+          <text x="476" y="90" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Buyer enjoys undisturbed possession</text>
+          <text x="464" y="116" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">2. Freedom from Encumbrances [14(c)]:</text>
+          <text x="476" y="134" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Free from unknown charge/pledge</text>
+          <text x="464" y="160" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">3. Fitness by Trade Usage [Sec. 16(3)]:</text>
+          <text x="476" y="178" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Annexed by custom of trade</text>
+          <text x="464" y="204" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">4. Disclose Dangerous Nature:</text>
+          <text x="476" y="222" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Warn buyer of latent danger</text>
+        </svg>
+      </div>
+
+      <!-- Landmark Cases on Implied Conditions -->
+      <div class="case-box p-3.5 mb-5 avoid-break text-[17px]">
+        <p class="font-bold ink-green underline mb-1">Must-Quote Landmark Cases on Implied Conditions:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Rowland v. Divall (1923) [Condition as to Title — Sec. 14(a)]:</strong> Buyer bought a stolen car, used it for 4 months, and had to return it to the true owner. <em>Held:</em> Buyer could recover the <strong>entire purchase price</strong> without any deduction for 4 months' use because seller had no title to sell!</li>
+          <li><strong>Nichol v. Godts (1854) [Sample + Description — Sec. 15]:</strong> Seller agreed to sell "foreign refined rape oil, warranted only equal to sample." Oil matched sample, but was adulterated with hemp oil. <em>Held:</em> Buyer could reject goods as they did not correspond with the <em>description</em> as well as sample.</li>
+          <li><strong>Priest v. Last (1903) [Fitness for Purpose — Sec. 16(1)]:</strong> Buyer asked chemist for a "hot water bottle"; it burst and scalded his wife. <em>Held:</em> Purpose was obvious (self-evident), so implied condition of fitness was breached. <em>(Proviso: No implied condition of fitness if bought under a <strong>patent or trade name</strong>, e.g., asking for "Baldry's patent car" — <strong>Baldry v. Marshall</strong>).</em></li>
+          <li><strong>Frost v. Aylesbury Dairy Co. (1905) [Wholesomeness]:</strong> Milk supplied contained typhoid germs causing death of buyer's wife; seller held liable for breach of implied condition of wholesomeness.</li>
+        </ul>
+      </div>
+
+      <!-- 5.6.2 Doctrine of Caveat Emptor (Section 16) -->
+      <div class="sticky-note p-4 rounded-xl avoid-break">
+        <h3 class="hand-title text-2xl ink-red underline mb-1">5.6.2 Doctrine of Caveat Emptor ("Let the Buyer Beware") — Section 16</h3>
+        <p class="mb-2 text-[17.5px]">
+          <strong>Meaning:</strong> In a contract of sale of goods, there is <span class="hl-yellow font-bold">no implied warranty or condition as to the quality or fitness</span> for any particular purpose of goods supplied. It is the buyer's duty to examine the goods thoroughly before buying; if he makes a bad selection, he cannot blame the seller <em>(<strong>Ward v. Hobbs, 1878</strong> — pigs sold "with all faults" died of typhoid; seller not liable)</em>.
+        </p>
+        <p class="font-bold ink-blue text-[18px] mb-1">Seven Exceptions to Caveat Emptor (When Seller IS Liable):</p>
+        <ol class="list-decimal pl-6 space-y-1 text-[17px]">
+          <li><strong>Fitness for Buyer's Purpose [Sec. 16(1)]:</strong> Where buyer (expressly or impliedly) makes known the particular purpose, relies on seller's skill/judgment, and goods are of a description which it is in the course of seller's business to supply (and NOT bought under a patent/trade name).</li>
+          <li><strong>Sale by Description — Merchantable Quality [Sec. 16(2)]:</strong> Where goods are bought by description from a dealer in such goods, there is an implied condition of <em>merchantable quality</em> (unless buyer examined goods and defect was patent/visible).</li>
+          <li><strong>Sale by Sample (Sec. 17):</strong> Bulk must correspond with sample, buyer must have reasonable opportunity to compare, and goods must be free from latent (hidden) defects rendering them unmerchantable.</li>
+          <li><strong>Sale by Sample as well as Description (Sec. 15):</strong> Goods must correspond with <em>both</em> sample and description.</li>
+          <li><strong>Usage of Trade [Sec. 16(3)]:</strong> An implied warranty or condition as to quality/fitness annexed by custom or usage of trade.</li>
+          <li><strong>Fraud or Active Concealment by Seller:</strong> Where seller knowingly conceals a latent defect or makes a fraudulent misrepresentation.</li>
+          <li><strong>Condition as to Wholesomeness:</strong> In eatables and provisions, goods must be wholesome and fit for human consumption.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Bottom Exam Checklist Footer -->
+    <footer class="mt-6 pt-3 border-t-2 border-dashed border-slate-400 flex flex-wrap justify-between items-center text-sm text-slate-600 avoid-break">
+      <span><strong>Exam Tip:</strong> <em>Caveat Emptor</em> &amp; its 7 exceptions + <em>Rowland v. Divall</em> are top 10-mark questions in Unit IV!</span>
+      <span class="font-bold ink-blue">End of Lesson 5 Notes • Unit IV (Sale of Goods Act, 1930)</span>
+    </footer>
+
+  </main>
+  <div class="print-footer">FreeDU 2412091102 &amp; Business Law</div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => window.print(), { once: true });
+    }
+  </script>
+</body>
+</html>

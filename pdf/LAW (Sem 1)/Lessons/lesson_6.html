@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 6 Handwritten Exam Notes - Transfer of Property &amp; Unpaid Seller</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Handwritten & Clean Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-blue: #163269;
+      --ink-black: #1e293b;
+      --ink-red: #b91c1c;
+      --ink-green: #15803d;
+      --ink-purple: #6d28d9;
+      --rule-line: #cbd5e1;
+      --margin-red: #fca5a5;
+    }
+
+    body {
+      background: #e2e8f0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ruled Notebook Sheet Styling */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+        repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      background-size: 100% 100%, 100% 32px;
+      line-height: 32px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      }
+    }
+
+    /* Handwritten Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+
+    .ink-blue { color: #163269; }
+    .ink-red { color: #b91c1c; }
+    .ink-green { color: #15803d; }
+    .ink-purple { color: #6d28d9; }
+
+    /* Highlighter Pen Effects */
+    .hl-yellow {
+      background-color: #fef08a;
+      padding: 0 2px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .hl-pink {
+      background-color: #fbcfe8;
+      padding: 0 2px;
+      border-bottom: 2px solid #ec4899;
+    }
+
+    .hl-green {
+      background-color: #bbf7d0;
+      padding: 0 2px;
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .hl-blue {
+      background-color: #bfdbfe;
+      padding: 0 2px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    /* Sticky Note Card */
+    .sticky-note {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.3deg);
+    }
+
+    .case-box {
+      background: #f0fdf4;
+      border: 1.5px dashed #16a34a;
+      border-radius: 12px;
+    }
+
+    /* Handwritten Table */
+    .hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+      line-height: 1.45;
+    }
+
+    .hand-table th {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 1.5px solid #64748b;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .hand-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+
+    .hand-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Single Centered Watermark Overlay (Active during Print) */
+    .watermark-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 12mm 12mm 12mm 18mm !important;
+      }
+      .watermark-layer {
+        display: flex !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-footer { display: none; }
+    @media print {
+      .print-footer {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 2mm;
+        text-align: center;
+        font: 700 8pt Arial, sans-serif;
+        color: rgba(30, 41, 59, 0.72);
+        z-index: 10000;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200">
+
+  <!-- Single Centered Watermark Overlay (Active during Print) -->
+  <div id="watermarkOverlay" class="watermark-layer" aria-hidden="true">
+    <svg width="560" height="440" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.14; transform: rotate(-22deg);">
+      <g transform="translate(190, 12) scale(0.9)">
+        <polygon points="100,12 182,42 100,72 18,42" fill="#0A2540"/>
+        <path d="M54,58 L54,84 Q100,98 146,84 L146,58 L100,76 Z" fill="#0A2540"/>
+        <line x1="168" y1="47" x2="168" y2="76" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="78" r="5.5" fill="#F97316"/>
+        <polygon points="168,81 160,104 176,104" fill="#F97316"/>
+        <path d="M22,84 Q62,84 86,98 L86,184 Q58,172 22,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M178,84 Q138,84 114,98 L114,184 Q142,172 178,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M8,100 L8,188 Q58,188 100,206 Q142,188 192,188 L192,100" fill="none" stroke="#0B63B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="102" width="76" height="10" rx="5" fill="#0B63B8"/>
+        <rect x="70" y="115" width="60" height="8" rx="4" fill="#0B63B8"/>
+        <line x1="80" y1="126" x2="80" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="100" y1="126" x2="100" y2="190" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="126" x2="120" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <text x="280" y="268" text-anchor="middle" font-family="'Fredoka', 'Kalam', sans-serif" font-size="68" font-weight="700" fill="#0A2540" letter-spacing="4">FreeDU</text>
+      <text x="280" y="330" text-anchor="middle" font-family="'Patrick Hand', monospace" font-size="30" font-weight="700" fill="#0B63B8" letter-spacing="3">2412091102 | Business Law</text>
+    </svg>
+  </div>
+
+  <!-- MAIN HANDWRITTEN NOTEBOOK CONTAINER -->
+  <main id="notesContainer" class="max-w-5xl mx-auto my-5 sm:my-7 rounded-2xl notebook-sheet pl-9 pr-4 sm:pl-20 sm:pr-10 py-8 text-[18px] sm:text-[19.5px]">
+
+    <!-- Top Notebook Header Box -->
+    <div class="border-2 border-blue-900 rounded-xl p-4 sm:p-5 bg-blue-50/75 mb-7 avoid-break">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-blue-300 pb-2 mb-2">
+        <span class="text-sm font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-md border border-red-300">Unit IV • Lesson 6</span>
+        <span class="text-sm font-bold text-blue-900 bg-yellow-200 px-3 py-0.5 rounded-md border border-amber-400">B.Com (Prog.) / B.Com (Hons.) — DU SOL</span>
+      </div>
+      <h1 class="hand-title text-3xl sm:text-4xl text-center underline decoration-wavy decoration-amber-500 my-1">
+        TRANSFER OF PROPERTY &amp; RIGHTS OF UNPAID SELLER
+      </h1>
+      <p class="text-center text-slate-700 text-base sm:text-lg mt-1">
+        Complete Handwritten Exam Revision Notes • Sections 18 to 61 (Sale of Goods Act, 1930) • Nemo Dat Quod Non Habet &amp; Remedies
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6.1 - 6.3: TRANSFER OF PROPERTY (SECTIONS 18-26)  -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        6.1 – 6.3 Transfer of Property (Ownership) &amp; Risk (Sections 18 to 26)
+      </h2>
+
+      <div class="bg-amber-50/90 border-2 border-amber-400 rounded-xl p-4 mb-4 avoid-break text-[17.5px]">
+        <p class="mb-1.5">
+          <strong>Why Timing of Passing of Property Matters:</strong> (1) <strong>Risk follows ownership (Sec. 26):</strong> <em>"Res perit domino"</em> — unless otherwise agreed, goods remain at seller's risk until property is transferred to buyer, whether delivery has been made or not; (2) <strong>Action against third parties:</strong> Only the owner can sue third parties for damage/conversion; (3) <strong>Insolvency:</strong> Determines whether Official Receiver can claim goods; (4) <strong>Suit for price (Sec. 55):</strong> Seller can sue for price only after property passes.
+        </p>
+      </div>
+
+      <!-- Hand-drawn SVG Diagram 6.1: Rules for Transfer of Property (Secs 18-25) -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 6.1: Rules Regarding Passing of Ownership / Property (Sections 18–25)</p>
+        <svg viewBox="0 0 780 265" width="660" height="224" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="230" y="8" width="320" height="38" rx="9" fill="#1E3A8A"/>
+          <text x="390" y="32" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16.5" fill="#FFFFFF">PASSING OF PROPERTY (SECS. 18–25)</text>
+
+          <line x1="390" y1="46" x2="390" y2="66" stroke="#475569" stroke-width="2"/>
+          <line x1="135" y1="66" x2="645" y2="66" stroke="#475569" stroke-width="2"/>
+          <line x1="135" y1="66" x2="135" y2="84" stroke="#475569" stroke-width="2"/>
+          <line x1="390" y1="66" x2="390" y2="84" stroke="#475569" stroke-width="2"/>
+          <line x1="645" y1="66" x2="645" y2="84" stroke="#475569" stroke-width="2"/>
+
+          <!-- 1. Specific Goods -->
+          <rect x="16" y="84" width="238" height="170" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="135" y="106" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#166534">1. SPECIFIC GOODS (Secs. 19–22)</text>
+          <text x="26" y="128" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Sec. 19: Passes when parties INTEND</text>
+          <text x="26" y="148" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Sec. 20 (Deliverable State): Passes</text>
+          <text x="36" y="164" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">immediately at contract</text>
+          <text x="26" y="184" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Sec. 21 (Not Deliverable): When put</text>
+          <text x="36" y="200" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">into deliverable state + notice</text>
+          <text x="26" y="220" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Sec. 22 (Weigh/Measure): When</text>
+          <text x="36" y="236" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">weighed/measured + notice</text>
+
+          <!-- 2. Unascertained / Future Goods -->
+          <rect x="271" y="84" width="238" height="170" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="390" y="106" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#92400E">2. UNASCERTAINED (Secs. 18 &amp; 23)</text>
+          <text x="281" y="128" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">• Sec. 18: NO property passes until</text>
+          <text x="291" y="144" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">goods are ASCERTAINED</text>
+          <text x="281" y="166" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Sec. 23(1): Unconditional</text>
+          <text x="291" y="182" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">appropriation in deliverable state</text>
+          <text x="291" y="198" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">with mutual assent</text>
+          <text x="281" y="220" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Sec. 23(2): Delivery to carrier</text>
+          <text x="291" y="236" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">without reserving disposal right</text>
+
+          <!-- 3. Sale on Approval -->
+          <rect x="526" y="84" width="238" height="170" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="645" y="106" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#3730A3">3. ON APPROVAL (Section 24)</text>
+          <text x="536" y="128" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Property passes to buyer when:</text>
+          <text x="536" y="150" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">1. Signifies approval/acceptance</text>
+          <text x="536" y="172" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">2. Adopts transaction (e.g. pledges</text>
+          <text x="548" y="188" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">or resells — Kirkham v. Attenborough)</text>
+          <text x="536" y="210" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">3. Retains beyond fixed/reasonable</text>
+          <text x="548" y="226" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">time without notice of rejection</text>
+        </svg>
+      </div>
+
+      <!-- 6.3.2 Appropriation & 6.5 Reservation of Right of Disposal -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 text-[17px] avoid-break">
+        <div class="bg-white/95 border border-emerald-300 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-green underline mb-1">6.3.2 Essentials of Valid Appropriation (Sec. 23)</h3>
+          <p>Appropriation means selecting/setting apart goods with mutual consent to apply them irrevocably to the contract:</p>
+          <ul class="list-disc pl-5 mt-1 space-y-0.5">
+            <li>Goods must conform to contract description &amp; quality.</li>
+            <li>Must be in a <strong>deliverable state</strong>.</li>
+            <li>Must be <strong>unconditional</strong> (without reserving right of disposal).</li>
+            <li>Must be made with <strong>assent of both parties</strong> (express or implied, before or after appropriation).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white/95 border border-indigo-300 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-purple underline mb-1">6.5 Reservation of Right of Disposal (Sec. 25)</h3>
+          <p>Even if goods are delivered to buyer or carrier, property does NOT pass until seller's conditions are fulfilled where seller reserves the right of disposal:</p>
+          <ul class="list-disc pl-5 mt-1 space-y-0.5">
+            <li><strong>Sec. 25(2) — Railway Receipt / Bill of Lading:</strong> Taken in the name of the <em>seller or his agent</em> (presumed reserved).</li>
+            <li><strong>Sec. 25(3) — Bill of Exchange Sent with R/R or B/L:</strong> Buyer is bound to return R/R or B/L if he does not honour the Bill of Exchange; if he wrongfully retains it, property does NOT pass!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6.3.3 & 6.4: TRANSFER OF TITLE / SALE BY NON-OWNERS -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        6.3.3 &amp; 6.4 Sale by Non-Owners: "Nemo Dat Quod Non Habet" (Sections 27 to 30)
+      </h2>
+
+      <div class="sticky-note p-4 rounded-xl mb-4 avoid-break">
+        <h3 class="hand-title text-2xl ink-red underline mb-1">General Rule — Section 27: "Nemo Dat Quod Non Habet"</h3>
+        <p class="mb-2 text-[17.5px]">
+          <strong>Maxim Meaning:</strong> <span class="hl-yellow font-bold">"No one can give what he himself has not got."</span> If a seller has a defective title (or no title, e.g., a thief or finder), the buyer acquires <strong>no better title</strong> than what the seller had, even if the buyer bought in good faith and paid full value <em>(<strong>Cundy v. Lindsay, 1878</strong>)</em>.
+        </p>
+
+        <p class="font-bold ink-blue text-[18px] mb-1">Eight Exceptions (When a Non-Owner CAN Pass a Valid Title to Bona Fide Buyer):</p>
+        <ol class="list-decimal pl-6 space-y-1 text-[17px]">
+          <li><strong>Sale by Estoppel (Sec. 27):</strong> Where the true owner by his conduct or words leads the buyer to believe that the seller has authority to sell (<em>Estoppel by act or omission</em>).</li>
+          <li><strong>Sale by a Mercantile Agent [Proviso to Sec. 27]:</strong> Valid if: (i) he is a mercantile agent [Sec. 2(9)], (ii) in possession of goods/documents of title <em>with owner's consent</em>, (iii) sells in the <em>ordinary course of business</em>, and (iv) buyer acts in <em>good faith without notice</em> <em>(<strong>Folkes v. King, 1923</strong>)</em>.</li>
+          <li><strong>Sale by One of Several Joint Owners (Sec. 28):</strong> If one of several joint owners has <em>sole possession</em> by permission of co-owners, buyer in good faith gets full title.</li>
+          <li><strong>Sale by Person in Possession Under a Voidable Contract (Sec. 29):</strong> Valid if seller obtained possession under a contract voidable under Sec. 19/19A (fraud, coercion, etc.), contract has <span class="hl-pink font-bold">NOT been rescinded</span> at time of sale, and buyer acts in good faith <em>(<strong>Phillips v. Brooks, 1919</strong>)</em>. <em>(Note: Does NOT apply if contract was void ab initio!).</em></li>
+          <li><strong>Sale by Seller in Possession After Sale [Sec. 30(1)]:</strong> Where seller, having sold goods, continues in possession of goods/documents and resells/pledges them to a second buyer in good faith without notice of previous sale.</li>
+          <li><strong>Sale by Buyer in Possession Before Property Passes [Sec. 30(2)]:</strong> Where a person having bought or agreed to buy obtains possession with seller's consent and resells/pledges to a bona fide third party.</li>
+          <li><strong>Sale by an Unpaid Seller [Sec. 54(3)]:</strong> Where an unpaid seller who has exercised his right of lien or stoppage in transit resells the goods, the new buyer acquires a good title against the original buyer.</li>
+          <li><strong>Exceptions Under Other Acts:</strong> Sale by <strong>Finder of Lost Goods</strong> (Sec. 169, Contract Act), <strong>Pawnee</strong> on default (Sec. 176, Contract Act), <strong>Official Receiver/Liquidator</strong> in insolvency, and <strong>Holder in Due Course</strong> of a Negotiable Instrument.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6.6: RIGHTS OF AN UNPAID SELLER (SECTIONS 45-61)  -->
+    <!-- ========================================================= -->
+    <section class="mb-6">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        6.6 Rights of an Unpaid Seller (Sections 45 to 61)
+      </h2>
+
+      <div class="bg-blue-50/90 border-2 border-blue-400 rounded-xl p-3.5 mb-4 avoid-break text-[17.5px]">
+        <strong>Who is an "Unpaid Seller"? [Sec. 45(1)]:</strong> The seller of goods is deemed to be an <em>unpaid seller</em> when:
+        (a) The <span class="hl-yellow font-bold">whole of the price has not been paid or tendered</span>; OR
+        (b) A bill of exchange or other negotiable instrument (cheque) has been received as conditional payment, and the condition has <span class="hl-pink font-bold">not been fulfilled by reason of dishonour</span> of the instrument or otherwise. <em>(Includes an agent of seller to whom B/L is endorsed).</em>
+      </div>
+
+      <!-- Hand-drawn SVG Diagram 6.2: Classification of Rights of Unpaid Seller -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 6.2: Rights of an Unpaid Seller (Sections 46–61)</p>
+        <svg viewBox="0 0 780 235" width="660" height="199" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="255" y="8" width="270" height="38" rx="9" fill="#B91C1C"/>
+          <text x="390" y="32" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16.5" fill="#FFFFFF">RIGHTS OF UNPAID SELLER (Sec. 46)</text>
+
+          <line x1="390" y1="46" x2="390" y2="66" stroke="#475569" stroke-width="2"/>
+          <line x1="195" y1="66" x2="585" y2="66" stroke="#475569" stroke-width="2"/>
+          <line x1="195" y1="66" x2="195" y2="84" stroke="#475569" stroke-width="2"/>
+          <line x1="585" y1="66" x2="585" y2="84" stroke="#475569" stroke-width="2"/>
+
+          <!-- Left Box: Against the Goods -->
+          <rect x="18" y="84" width="354" height="140" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+          <text x="195" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16" fill="#92400E">1. AGAINST THE GOODS (In Rem)</text>
+          <line x1="34" y1="116" x2="356" y2="116" stroke="#FCD34D" stroke-width="1.5"/>
+          <text x="34" y="140" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Right of Lien (Secs. 47–49): Retain possession</text>
+          <text x="34" y="164" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Right of Stoppage in Transit (Secs. 50–52):</text>
+          <text x="48" y="180" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">Regain possession from carrier if buyer insolvent</text>
+          <text x="34" y="204" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Right of Resale (Sec. 54): Resell to third party</text>
+
+          <!-- Right Box: Against the Buyer Personally -->
+          <rect x="408" y="84" width="354" height="140" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="585" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16" fill="#1E40AF">2. AGAINST BUYER PERSONALLY (In Personam)</text>
+          <line x1="424" y1="116" x2="746" y2="116" stroke="#93C5FD" stroke-width="1.5"/>
+          <text x="424" y="140" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Suit for Price (Sec. 55): When property passed</text>
+          <text x="424" y="162" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Suit for Damages for Non-Acceptance (Sec. 56)</text>
+          <text x="424" y="184" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Repudiation Before Due Date (Sec. 60)</text>
+          <text x="424" y="206" font-family="Patrick Hand, cursive" font-size="14.5" fill="#1E293B">• Suit for Interest (Sec. 61): By agreement/notice</text>
+        </svg>
+      </div>
+
+      <!-- 6.6.1 Detailed Rights Against the Goods -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">6.6.1 Rights of Unpaid Seller Against the Goods (Sections 47–54)</h3>
+      <div class="space-y-3 mb-5 text-[17.5px]">
+        <!-- 1. Right of Lien -->
+        <div class="bg-white/95 border border-amber-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">1. Right of Lien (Sections 47 to 49) — Right to Retain Possession:</p>
+          <p>
+            Available when seller is in possession of goods and: (i) goods were sold without credit, (ii) credit term has expired, or (iii) buyer becomes <span class="hl-pink font-bold">insolvent</span>. <br/>
+            <strong>Termination / Loss of Lien (Sec. 49):</strong> Lost when: (a) seller delivers goods to a carrier without reserving right of disposal, (b) buyer or his agent lawfully obtains possession, or (c) seller waives lien. <em>(Note: Obtaining a decree for price does NOT destroy lien!).</em>
+          </p>
+        </div>
+
+        <!-- 2. Stoppage in Transit -->
+        <div class="bg-white/95 border border-emerald-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">2. Right of Stoppage in Transit (Sections 50 to 52) — Right to Regain Possession:</p>
+          <p>
+            Available when: (i) seller has parted with possession, (ii) goods are in the custody of an <span class="hl-yellow font-bold">independent carrier/middleman in transit</span>, and (iii) buyer becomes <span class="hl-pink font-bold">insolvent</span>. <br/>
+            <strong>Duration of Transit (Sec. 51):</strong> Starts from delivery to carrier and ends when buyer/agent takes delivery, carrier attorns (acknowledges) to buyer, or carrier wrongfully refuses delivery. <em>(Effect of Sub-sale/Pledge by Buyer — Sec. 53: Seller's right of lien/stoppage is NOT defeated unless seller assented to it, OR buyer transferred a document of title to a bona fide transferee for value).</em>
+          </p>
+        </div>
+
+        <!-- 3. Right of Resale -->
+        <div class="bg-white/95 border border-rose-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">3. Right of Resale (Section 54):</p>
+          <p>
+            Unpaid seller in possession (exercising lien or stoppage in transit) can resell the goods: <br/>
+            (a) <strong>Without Notice to Buyer:</strong> Where goods are of a <span class="hl-pink font-bold">perishable nature</span>, OR where seller expressly reserved right of resale on default [Sec. 54(4)]; <br/>
+            (b) <strong>After Giving Reasonable Notice to Buyer [Sec. 54(2)]:</strong> For non-perishable goods. <br/>
+            <strong>Profit/Loss on Resale:</strong> If notice was given, seller recovers <strong>loss</strong> from original buyer and retains <strong>profit</strong>! If notice was NOT given (for non-perishable goods), seller <em>cannot</em> recover loss and must hand over profit to original buyer!
+          </p>
+        </div>
+      </div>
+
+      <!-- Distinction Table: Right of Lien vs Stoppage in Transit -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">Important Distinction: Right of Lien vs. Right of Stoppage in Transit</h3>
+      <div class="overflow-x-auto mb-5 avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Basis</th>
+              <th style="width: 39%;">Right of Lien (Secs. 47–49)</th>
+              <th style="width: 39%;">Right of Stoppage in Transit (Secs. 50–52)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Essence of Right</strong></td>
+              <td>Right to <span class="hl-yellow">retain possession</span> of goods.</td>
+              <td>Right to <span class="hl-green">regain possession</span> of goods from carrier.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Possession of Goods</strong></td>
+              <td>Seller must be in <strong>actual possession</strong> of the goods.</td>
+              <td>Seller has parted with possession; goods are with a <strong>carrier in transit</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Insolvency of Buyer</strong></td>
+              <td>Can be exercised <strong>even if buyer is solvent</strong> (when credit expires or cash sale).</td>
+              <td>Can be exercised <span class="hl-pink">ONLY when the buyer becomes insolvent</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Beginning &amp; End</strong></td>
+              <td>Ends when seller delivers goods to carrier.</td>
+              <td>Begins where lien ends (when goods are handed over to carrier) and ends when transit ends.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6.6.2 Rights Against Buyer Personally & Auction Sale (Sec 64) -->
+      <div class="bg-emerald-50/90 border-2 border-emerald-500 rounded-xl p-3.5 avoid-break text-[17.5px]">
+        <p class="font-bold ink-green underline mb-1">6.6.2 Rights Against Buyer Personally (Secs. 55–61) &amp; Auction Sale Note (Sec. 64):</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Suit for Price (Sec. 55):</strong> Where property has passed and buyer wrongfully refuses to pay, OR where price is payable on a certain day irrespective of delivery.</li>
+          <li><strong>Suit for Damages for Non-Acceptance (Sec. 56):</strong> Difference between contract price and market price on date of breach.</li>
+          <li><strong>Repudiation Before Due Date (Sec. 60 — Anticipatory Breach):</strong> Seller may treat contract as rescinded and sue for damages immediately, or wait till due date.</li>
+          <li><strong>Suit for Interest (Sec. 61):</strong> Court may award interest at such rate as it thinks fit from the date of tender of goods or date on which price was payable.</li>
+          <li><strong>Bonus Exam Note — Auction Sale (Sec. 64):</strong> Sale is complete when auctioneer announces completion by fall of hammer; bidder may retract bid before hammer falls; seller may reserve right to bid (only 1 puffer allowed if expressly notified, otherwise sale is voidable as fraudulent).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Bottom Exam Checklist Footer -->
+    <footer class="mt-6 pt-3 border-t-2 border-dashed border-slate-400 flex flex-wrap justify-between items-center text-sm text-slate-600 avoid-break">
+      <span><strong>Exam Tip:</strong> <em>Nemo Dat Quod Non Habet</em> (8 exceptions) &amp; <em>Unpaid Seller's Rights</em> (Lien vs. Stoppage in Transit) are the top questions from Lesson 6!</span>
+      <span class="font-bold ink-blue">End of Lesson 6 Notes • Unit IV (Sale of Goods Act, 1930)</span>
+    </footer>
+
+  </main>
+  <div class="print-footer">FreeDU 2412091102 &amp; Business Law</div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => window.print(), { once: true });
+    }
+  </script>
+</body>
+</html>

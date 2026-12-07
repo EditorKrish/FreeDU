@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 8 Handwritten Exam Notes - Partners, Liability &amp; Winding Up of LLP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Handwritten & Clean Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-blue: #163269;
+      --ink-black: #1e293b;
+      --ink-red: #b91c1c;
+      --ink-green: #15803d;
+      --ink-purple: #6d28d9;
+      --rule-line: #cbd5e1;
+      --margin-red: #fca5a5;
+    }
+
+    body {
+      background: #e2e8f0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ruled Notebook Sheet Styling */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+        repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      background-size: 100% 100%, 100% 32px;
+      line-height: 32px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      }
+    }
+
+    /* Handwritten Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+
+    .ink-blue { color: #163269; }
+    .ink-red { color: #b91c1c; }
+    .ink-green { color: #15803d; }
+    .ink-purple { color: #6d28d9; }
+
+    /* Highlighter Pen Effects */
+    .hl-yellow {
+      background-color: #fef08a;
+      padding: 0 2px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .hl-pink {
+      background-color: #fbcfe8;
+      padding: 0 2px;
+      border-bottom: 2px solid #ec4899;
+    }
+
+    .hl-green {
+      background-color: #bbf7d0;
+      padding: 0 2px;
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .hl-blue {
+      background-color: #bfdbfe;
+      padding: 0 2px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    /* Sticky Note Card */
+    .sticky-note {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.3deg);
+    }
+
+    /* Handwritten Table */
+    .hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+      line-height: 1.42;
+    }
+
+    .hand-table th {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 1.5px solid #64748b;
+      padding: 8px 9px;
+      text-align: left;
+    }
+
+    .hand-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 6px 9px;
+      vertical-align: top;
+    }
+
+    .hand-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Single Centered Watermark Overlay (Active during Print) */
+    .watermark-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 12mm 12mm 12mm 18mm !important;
+      }
+      .watermark-layer {
+        display: flex !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-footer { display: none; }
+    @media print {
+      .print-footer {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 2mm;
+        text-align: center;
+        font: 700 8pt Arial, sans-serif;
+        color: rgba(30, 41, 59, 0.72);
+        z-index: 10000;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200">
+
+  <!-- Single Centered Watermark Overlay (Active during Print) -->
+  <div id="watermarkOverlay" class="watermark-layer" aria-hidden="true">
+    <svg width="560" height="440" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.14; transform: rotate(-22deg);">
+      <g transform="translate(190, 12) scale(0.9)">
+        <polygon points="100,12 182,42 100,72 18,42" fill="#0A2540"/>
+        <path d="M54,58 L54,84 Q100,98 146,84 L146,58 L100,76 Z" fill="#0A2540"/>
+        <line x1="168" y1="47" x2="168" y2="76" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="78" r="5.5" fill="#F97316"/>
+        <polygon points="168,81 160,104 176,104" fill="#F97316"/>
+        <path d="M22,84 Q62,84 86,98 L86,184 Q58,172 22,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M178,84 Q138,84 114,98 L114,184 Q142,172 178,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M8,100 L8,188 Q58,188 100,206 Q142,188 192,188 L192,100" fill="none" stroke="#0B63B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="102" width="76" height="10" rx="5" fill="#0B63B8"/>
+        <rect x="70" y="115" width="60" height="8" rx="4" fill="#0B63B8"/>
+        <line x1="80" y1="126" x2="80" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="100" y1="126" x2="100" y2="190" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="126" x2="120" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <text x="280" y="268" text-anchor="middle" font-family="'Fredoka', 'Kalam', sans-serif" font-size="68" font-weight="700" fill="#0A2540" letter-spacing="4">FreeDU</text>
+      <text x="280" y="330" text-anchor="middle" font-family="'Patrick Hand', monospace" font-size="30" font-weight="700" fill="#0B63B8" letter-spacing="3">2412091102 | Business Law</text>
+    </svg>
+  </div>
+
+  <!-- MAIN HANDWRITTEN NOTEBOOK CONTAINER -->
+  <main id="notesContainer" class="max-w-5xl mx-auto my-5 sm:my-7 rounded-2xl notebook-sheet pl-9 pr-4 sm:pl-20 sm:pr-10 py-8 text-[18px] sm:text-[19.5px]">
+
+    <!-- Top Notebook Header Box -->
+    <div class="border-2 border-blue-900 rounded-xl p-4 sm:p-5 bg-blue-50/75 mb-7 avoid-break">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-blue-300 pb-2 mb-2">
+        <span class="text-sm font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-md border border-red-300">Unit V • Lesson 8</span>
+        <span class="text-sm font-bold text-blue-900 bg-yellow-200 px-3 py-0.5 rounded-md border border-amber-400">B.Com (Prog.) / B.Com (Hons.) — DU SOL</span>
+      </div>
+      <h1 class="hand-title text-3xl sm:text-4xl text-center underline decoration-wavy decoration-amber-500 my-1">
+        PARTNERS, EXTENT OF LIABILITY, DISCLOSURES &amp; WINDING UP OF LLP
+      </h1>
+      <p class="text-center text-slate-700 text-base sm:text-lg mt-1">
+        Complete Handwritten Exam Revision Notes • The LLP Act, 2008 (Sections 5–10 &amp; 22–75) • Designated Partners, Liability &amp; Dissolution
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8.1 - 8.3: PARTNERS & DESIGNATED PARTNERS         -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        8.1 – 8.3 Partners, Designated Partners &amp; Their Relations (Secs. 5–10 &amp; 22–25)
+      </h2>
+
+      <!-- Eligibility & Cessation of Partnership -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 text-[17px] avoid-break">
+        <div class="bg-amber-50/90 border border-amber-400 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-blue underline mb-1">8.2 Eligibility &amp; Admission (Secs. 5, 6 &amp; 22)</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Who Can Be a Partner (Sec. 5):</strong> Any <strong>Individual</strong> or <strong>Body Corporate</strong> (Indian/Foreign Company, another LLP) may be a partner. <em>(A Hindu Undivided Family [HUF] or partnership firm cannot be a partner directly).</em></li>
+            <li><strong>Disqualifications (Sec. 5):</strong> An individual is NOT capable of becoming a partner if: (a) found to be of <strong>unsound mind</strong> by a competent court, (b) an <strong>undischarged insolvent</strong>, or (c) has applied to be adjudicated as an insolvent and application is pending.</li>
+            <li><strong>Minimum &amp; Reduction Below Two (Sec. 6):</strong> Min. <strong>2 partners</strong>; NO upper limit. If partners fall below 2 and LLP carries on business for <span class="hl-pink font-bold">more than 6 months</span>, the sole remaining partner (if aware) becomes <span class="hl-yellow font-bold">personally liable</span> for all obligations incurred during that period!</li>
+          </ul>
+        </div>
+
+        <div class="bg-white/95 border border-blue-300 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-purple underline mb-1">8.3.1 Cessation of Partnership Interest (Sec. 24)</h3>
+          <p class="mb-1">A person ceases to be a partner of an LLP:</p>
+          <ul class="list-disc pl-5 space-y-0.5">
+            <li>In accordance with the <strong>LLP Agreement</strong>, or in absence of agreement, by giving <span class="hl-yellow font-bold">not less than 30 days' written notice</span> to the other partners;</li>
+            <li>On <strong>death</strong> of the partner or <strong>dissolution</strong> of the LLP;</li>
+            <li>If declared to be of <strong>unsound mind</strong> by a competent court; or</li>
+            <li>If he has applied to be adjudged as an <strong>insolvent</strong> or is declared an insolvent.</li>
+          </ul>
+          <p class="mt-1 text-[16.5px]"><em>Note: Former partner is still regarded as a partner to third parties until notice of cessation is filed with RoC (Form 4 within 30 days — Sec. 25) or third party has notice.</em></p>
+        </div>
+      </div>
+
+      <!-- Designated Partners (Secs 7-10) -->
+      <div class="bg-emerald-50/90 border-2 border-emerald-500 rounded-xl p-4 mb-4 avoid-break text-[17.5px]">
+        <h3 class="hand-title text-2xl ink-green underline mb-1">8.2.2 Designated Partners (Sections 7 to 10) — Exam Favorite!</h3>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Requirement (Sec. 7):</strong> Every LLP must have at least <span class="hl-yellow font-bold">two Designated Partners</span> who are <strong>individuals</strong>, and at least <span class="hl-green font-bold">one of them must be a Resident in India</span> (stayed in India for not less than <strong>120 days</strong> during the financial year — amended by LLP Amendment Act, 2021). <em>(If all partners are bodies corporate, at least 2 individuals who are partners or nominees of such bodies corporate shall act as Designated Partners).</em></li>
+          <li><strong>DPIN &amp; Prior Consent (Sec. 7):</strong> Every Designated Partner must obtain a <strong>Designated Partner Identification Number (DPIN)</strong> from the Central Govt. and give prior written consent to act as such (filed with RoC within 30 days).</li>
+          <li><strong>Liabilities of Designated Partners (Sec. 8):</strong> Responsible for doing all acts, matters, and things required to be done by the LLP in respect of <span class="hl-blue font-bold">statutory compliance</span> (filing returns, statements, documents) and liable to all penalties imposed on the LLP for any contravention.</li>
+          <li><strong>Changes in Designated Partners (Sec. 9):</strong> Any vacancy arising must be filled within <span class="hl-pink font-bold">30 days</span>, and particulars of change must be filed with RoC within 30 days (failure attracts penalty under Sec. 10).</li>
+        </ul>
+      </div>
+
+      <!-- First Schedule Default Rules (Sec 23) -->
+      <div class="bg-indigo-50/90 border border-indigo-300 rounded-xl p-3.5 avoid-break text-[17px]">
+        <p class="font-bold ink-blue">First Schedule Rules (Applicable Automatically When There Is NO LLP Agreement — Sec. 23(4)):</p>
+        <p>
+          (1) All partners share <strong>profits and losses equally</strong>; (2) LLP shall indemnify every partner for payments made/personal liabilities incurred in ordinary &amp; proper conduct of business; (3) Every partner shall indemnify LLP for loss caused by his <strong>fraud</strong>; (4) Every partner may take part in management; (5) <strong>No partner is entitled to remuneration</strong> for acting in LLP business; (6) No new partner can be introduced without consent of <strong>all</strong> existing partners; (7) Ordinary matters decided by <strong>majority</strong> of partners, but change in nature of business requires consent of <strong>all</strong> partners.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8.4 - 8.6: LIABILITY, HOLDING OUT & WHISTLE-BLOWING -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        8.4 – 8.6 Extent &amp; Limitation of Liability &amp; Whistle-Blowing (Secs. 26–31)
+      </h2>
+
+      <!-- Hand-drawn SVG Diagram 8.1: Extent & Limitation of Liability (Secs 26-30) -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 8.1: Liability Matrix of LLP &amp; Its Partners (Sections 26 to 30)</p>
+        <svg viewBox="0 0 780 215" width="660" height="182" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sec 26 -->
+          <rect x="14" y="14" width="180" height="186" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <text x="104" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#1E40AF">1. Agent of LLP (Sec. 26)</text>
+          <line x1="26" y1="47" x2="182" y2="47" stroke="#93C5FD" stroke-width="1.5"/>
+          <text x="26" y="70" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Partner is agent of</text>
+          <text x="36" y="86" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">LLP ONLY</text>
+          <text x="26" y="108" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• NOT an agent of</text>
+          <text x="36" y="124" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">other partners</text>
+          <text x="26" y="146" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">• No mutual agency</text>
+          <text x="36" y="162" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">between partners!</text>
+
+          <!-- Sec 27 -->
+          <rect x="205" y="14" width="180" height="186" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="295" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#92400E">2. Extent of LLP (Sec. 27)</text>
+          <line x1="217" y1="47" x2="373" y2="47" stroke="#FCD34D" stroke-width="1.5"/>
+          <text x="217" y="70" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• LLP NOT bound if partner</text>
+          <text x="227" y="86" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">has no authority &amp; 3rd</text>
+          <text x="227" y="102" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">party knows it</text>
+          <text x="217" y="126" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• LLP IS liable for partner's</text>
+          <text x="227" y="142" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">wrongful act/omission</text>
+          <text x="227" y="158" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">in course of LLP business</text>
+          <text x="217" y="182" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Met out of LLP property</text>
+
+          <!-- Sec 28 -->
+          <rect x="396" y="14" width="180" height="186" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="486" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#166534">3. Partner Shield (Sec. 28)</text>
+          <line x1="408" y1="47" x2="564" y2="47" stroke="#86EFAC" stroke-width="1.5"/>
+          <text x="408" y="70" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">• Partner NOT personally</text>
+          <text x="418" y="86" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">liable for LLP's debts</text>
+          <text x="408" y="110" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Partner NOT liable for</text>
+          <text x="418" y="126" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">wrongful acts of</text>
+          <text x="418" y="142" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">another partner</text>
+          <text x="408" y="166" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">• Liable ONLY for his own</text>
+          <text x="418" y="182" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">personal wrongful act</text>
+
+          <!-- Sec 30 -->
+          <rect x="587" y="14" width="179" height="186" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+          <text x="676" y="38" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#991B1B">4. Fraud Exception (Sec. 30)</text>
+          <line x1="599" y1="47" x2="754" y2="47" stroke="#FCA5A5" stroke-width="1.5"/>
+          <text x="599" y="70" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">• Act carried out with</text>
+          <text x="609" y="86" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">intent to defraud</text>
+          <text x="609" y="102" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">creditors or for any</text>
+          <text x="609" y="118" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">fraudulent purpose:</text>
+          <text x="599" y="144" font-family="Patrick Hand, cursive" font-size="13.5" fill="#991B1B" font-weight="700">→ UNLIMITED LIABILITY</text>
+          <text x="609" y="160" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">of LLP &amp; fraudulent</text>
+          <text x="609" y="176" font-family="Patrick Hand, cursive" font-size="13.5" fill="#334155">partners (+ 5 yrs jail)</text>
+        </svg>
+      </div>
+
+      <!-- Holding Out (Sec 29) & Whistle-Blowing (Sec 31) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[17.5px] avoid-break">
+        <div class="bg-white/95 border border-rose-300 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-red underline mb-1">8.5 Holding Out / Partner by Estoppel (Section 29)</h3>
+          <p>
+            Any person who by words (spoken or written) or by conduct <span class="hl-yellow font-bold">represents himself, or knowingly permits himself to be represented</span>, to be a partner in an LLP is liable to any person who has on the faith of any such representation given credit to the LLP (whether the person representing himself knew of the communication or not). <br/>
+            <em>Exception:</em> Where after a partner's death the business is continued in the same LLP name, the continued use of that name or deceased partner's name does <strong>NOT</strong> make his legal representative/estate liable.
+          </p>
+        </div>
+
+        <div class="sticky-note p-3.5 rounded-xl">
+          <h3 class="hand-title text-xl ink-purple underline mb-1">8.6 Whistle-Blowing Protection (Section 31)</h3>
+          <p>
+            The Court or Tribunal may <span class="hl-green font-bold">reduce or waive any penalty</span> leviable against any partner or employee of an LLP if it is satisfied that: <br/>
+            (a) Such partner or employee has provided <strong>useful information during investigation</strong> of such LLP; OR <br/>
+            (b) Information given leads to <strong>conviction of any partner/employee/LLP</strong> under the LLP Act or any other Act. <br/>
+            <em>Protection:</em> No partner or employee may be discharged, demoted, suspended, threatened, or harassed merely because of providing such information!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8.7 - 8.11: CONTRIBUTIONS, ACCOUNTS, CONVERSION & WINDING UP -->
+    <!-- ========================================================= -->
+    <section class="mb-6">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        8.7 – 8.11 Contributions, Financial Disclosures, Conversion &amp; Winding Up (Secs. 32–75)
+      </h2>
+
+      <!-- Contributions (Secs 32-33) & Financial Disclosures (Secs 34-41) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 text-[17px] avoid-break">
+        <div class="bg-white/95 border border-slate-300 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-blue underline mb-1">8.7 Contributions &amp; Assignment (Secs. 32–33 &amp; 42)</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Form of Contribution (Sec. 32):</strong> May consist of tangible, movable/immovable, or intangible property, money, promissory notes, or contracts for services performed/to be performed. Monetary value must be accounted for &amp; disclosed in accounts.</li>
+            <li><strong>Obligation to Contribute (Sec. 33):</strong> Enforceable as per LLP Agreement.</li>
+            <li><strong>Assignment of Rights (Sec. 42):</strong> A partner's right to share profits/losses is transferable wholly or partly, <span class="hl-pink font-bold">WITHOUT disassociating the partner</span>; however, the transferee does <strong>NOT</strong> get the right to participate in management or access LLP information!</li>
+          </ul>
+        </div>
+
+        <div class="bg-blue-50/90 border border-blue-400 rounded-xl p-3.5">
+          <h3 class="hand-title text-xl ink-blue underline mb-1">8.8 Financial Disclosures &amp; Annual Return (Secs. 34–35)</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Books of Account (Sec. 34):</strong> Maintained on <em>cash basis</em> or <em>accrual basis</em> according to double-entry system at registered office.</li>
+            <li><strong>Statement of Account &amp; Solvency [Sec. 34(2)]:</strong> Prepared within <span class="hl-yellow font-bold">6 months</span> from end of each financial year (signed by Designated Partners) and filed with RoC in <strong>Form 8</strong> within <span class="hl-yellow font-bold">30 days</span> from end of those 6 months (i.e., by <strong>30th October</strong>).</li>
+            <li><strong>Audit Requirement:</strong> Compulsory only if annual turnover exceeds <span class="hl-green font-bold">₹40 lakhs</span> OR contribution exceeds <span class="hl-green font-bold">₹25 lakhs</span>.</li>
+            <li><strong>Annual Return (Sec. 35):</strong> Every LLP must file an Annual Return with RoC in <strong>Form 11</strong> within <span class="hl-pink font-bold">60 days</span> of closure of its financial year (i.e., by <strong>30th May</strong> every year).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Conversion into LLP (Secs 55-58) & Compromise/Arrangement (Secs 60-62) -->
+      <div class="bg-amber-50/90 border border-amber-400 rounded-xl p-3.5 mb-4 avoid-break text-[17.5px]">
+        <p class="font-bold ink-blue text-lg mb-1">8.9 Conversion into LLP (Sections 55–58 &amp; Schedules II–IV) &amp; Compromise (Secs. 60–62):</p>
+        <p>
+          <strong>Three Entities Can Convert into an LLP:</strong> (1) <strong>Partnership Firm</strong> into LLP (Sec. 55 &amp; Second Schedule), (2) <strong>Private Company</strong> into LLP (Sec. 56 &amp; Third Schedule), and (3) <strong>Unlisted Public Company</strong> into LLP (Sec. 57 &amp; Fourth Schedule). Upon registration of conversion by RoC (Sec. 58), all assets, liabilities, rights, and obligations vest automatically in the LLP, and the previous firm/company stands dissolved! <br/>
+          <strong>Compromise, Arrangement or Reconstruction (Secs. 60–62):</strong> Approved by Tribunal (NCLT) if agreed to by a majority in number representing <span class="hl-yellow font-bold">three-fourths (3/4th) in value</span> of creditors or partners.
+        </p>
+      </div>
+
+      <!-- Hand-drawn SVG Diagram 8.2: Winding Up & Dissolution of LLP (Secs 63-65) -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 8.2: Winding Up &amp; Dissolution of an LLP (Sections 63 to 65 &amp; Section 75)</p>
+        <svg viewBox="0 0 780 215" width="660" height="182" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="240" y="8" width="300" height="38" rx="9" fill="#B91C1C"/>
+          <text x="390" y="32" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16.5" fill="#FFFFFF">WINDING UP OF AN LLP (Section 63)</text>
+
+          <line x1="390" y1="46" x2="390" y2="66" stroke="#475569" stroke-width="2"/>
+          <line x1="195" y1="66" x2="585" y2="66" stroke="#475569" stroke-width="2"/>
+          <line x1="195" y1="66" x2="195" y2="84" stroke="#475569" stroke-width="2"/>
+          <line x1="585" y1="66" x2="585" y2="84" stroke="#475569" stroke-width="2"/>
+
+          <!-- Left Box: Voluntary Winding Up -->
+          <rect x="18" y="84" width="354" height="120" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.5"/>
+          <text x="195" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16" fill="#166534">1. VOLUNTARY WINDING UP</text>
+          <line x1="34" y1="116" x2="356" y2="116" stroke="#86EFAC" stroke-width="1.5"/>
+          <text x="34" y="138" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Resolution passed by at least 3/4th of total partners</text>
+          <text x="34" y="159" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Declaration of Solvency by Designated Partners</text>
+          <text x="34" y="180" font-family="Patrick Hand, cursive" font-size="14" fill="#1E293B">• Creditor approval (2/3rd in value) if LLP has debts</text>
+
+          <!-- Right Box: Compulsory Winding Up by Tribunal -->
+          <rect x="408" y="84" width="354" height="120" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+          <text x="585" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16" fill="#991B1B">2. BY TRIBUNAL / NCLT (Section 64)</text>
+          <line x1="424" y1="116" x2="746" y2="116" stroke="#FCA5A5" stroke-width="1.5"/>
+          <text x="424" y="136" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">(a) LLP decides so; (b) Partners &lt; 2 for &gt; 6 months;</text>
+          <text x="424" y="155" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">(c) LLP unable to pay its debts; (d) Acted against</text>
+          <text x="424" y="173" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">sovereignty/integrity of India; (e) Default in filing</text>
+          <text x="424" y="191" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Accounts/Annual Return for 5 consecutive years; (f) Just &amp; Equitable</text>
+        </svg>
+      </div>
+
+      <!-- Distinction Table: Winding Up vs Dissolution + Sec 75 Striking Off -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">8.11 Distinction: Winding Up vs. Dissolution (Section 65) + Striking Off (Sec. 75)</h3>
+      <div class="overflow-x-auto avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Basis</th>
+              <th style="width: 39%;">Winding Up (Secs. 63–64)</th>
+              <th style="width: 39%;">Dissolution (Sec. 65)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Stage in Lifecycle</strong></td>
+              <td>It is the <span class="hl-yellow">first stage</span> in ending an LLP (realizing assets &amp; paying liabilities).</td>
+              <td>It is the <span class="hl-pink">final stage</span> which brings the legal existence of the LLP to an end.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Legal Existence</strong></td>
+              <td>LLP <strong>retains its legal entity</strong> and status during winding-up proceedings.</td>
+              <td>Legal entity of the LLP <strong>ceases completely</strong>; its name is struck off the Register.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Conducted By</strong></td>
+              <td>Conducted by a <strong>Liquidator</strong> (LLP Liquidator / Official Liquidator).</td>
+              <td>Ordered by the <strong>Tribunal (NCLT)</strong> after affairs are completely wound up.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Bonus: Sec. 75 (Defunct LLP)</strong></td>
+              <td colspan="2"><strong>Striking Off Defunct LLP (Sec. 75):</strong> Where RoC has reasonable cause to believe an LLP is not carrying on business for <strong>1 year or more</strong> (or on LLP's own application with consent of all partners), RoC may strike its name off the Register after publishing notice!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom Exam Checklist Footer -->
+    <footer class="mt-6 pt-3 border-t-2 border-dashed border-slate-400 flex flex-wrap justify-between items-center text-sm text-slate-600 avoid-break">
+      <span><strong>Exam Tip:</strong> Memorize <em>Designated Partners (Secs. 7–8)</em>, <em>Extent of Liability (Secs. 26–30)</em> &amp; <em>6 Grounds of Winding Up by Tribunal (Sec. 64)</em>!</span>
+      <span class="font-bold ink-blue">End of Lesson 8 Notes • Unit V (LLP Act, 2008)</span>
+    </footer>
+
+  </main>
+  <div class="print-footer">FreeDU 2412091102 &amp; Business Law</div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => window.print(), { once: true });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 3 Handwritten Exam Notes - Contingent &amp; Quasi Contracts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Handwritten & Clean Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-blue: #163269;
+      --ink-black: #1e293b;
+      --ink-red: #b91c1c;
+      --ink-green: #15803d;
+      --ink-purple: #6d28d9;
+      --rule-line: #cbd5e1;
+      --margin-red: #fca5a5;
+    }
+
+    body {
+      background: #e2e8f0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ruled Notebook Sheet Styling */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+        repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      background-size: 100% 100%, 100% 32px;
+      line-height: 32px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      }
+    }
+
+    /* Handwritten Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+
+    .hand-sub {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+    }
+
+    .ink-blue { color: #163269; }
+    .ink-red { color: #b91c1c; }
+    .ink-green { color: #15803d; }
+    .ink-purple { color: #6d28d9; }
+
+    /* Highlighter Pen Effects */
+    .hl-yellow {
+      background-color: #fef08a;
+      padding: 0 2px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .hl-pink {
+      background-color: #fbcfe8;
+      padding: 0 2px;
+      border-bottom: 2px solid #ec4899;
+    }
+
+    .hl-green {
+      background-color: #bbf7d0;
+      padding: 0 2px;
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .hl-blue {
+      background-color: #bfdbfe;
+      padding: 0 2px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    /* Sticky Note Card */
+    .sticky-note {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.3deg);
+    }
+
+    .case-box {
+      background: #f0fdf4;
+      border: 1.5px dashed #16a34a;
+      border-radius: 12px;
+    }
+
+    /* Handwritten Table */
+    .hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+      line-height: 1.45;
+    }
+
+    .hand-table th {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 1.5px solid #64748b;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .hand-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+
+    .hand-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Single Centered Watermark Overlay (Active during Print) */
+    .watermark-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 12mm 12mm 12mm 18mm !important;
+      }
+      .watermark-layer {
+        display: flex !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-footer { display: none; }
+    @media print {
+      .print-footer {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 2mm;
+        text-align: center;
+        font: 700 8pt Arial, sans-serif;
+        color: rgba(30, 41, 59, 0.72);
+        z-index: 10000;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200">
+
+  <!-- Single Centered Watermark Overlay (Active during Print) -->
+  <div id="watermarkOverlay" class="watermark-layer" aria-hidden="true">
+    <svg width="560" height="440" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.14; transform: rotate(-22deg);">
+      <g transform="translate(190, 12) scale(0.9)">
+        <polygon points="100,12 182,42 100,72 18,42" fill="#0A2540"/>
+        <path d="M54,58 L54,84 Q100,98 146,84 L146,58 L100,76 Z" fill="#0A2540"/>
+        <line x1="168" y1="47" x2="168" y2="76" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="78" r="5.5" fill="#F97316"/>
+        <polygon points="168,81 160,104 176,104" fill="#F97316"/>
+        <path d="M22,84 Q62,84 86,98 L86,184 Q58,172 22,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M178,84 Q138,84 114,98 L114,184 Q142,172 178,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M8,100 L8,188 Q58,188 100,206 Q142,188 192,188 L192,100" fill="none" stroke="#0B63B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="102" width="76" height="10" rx="5" fill="#0B63B8"/>
+        <rect x="70" y="115" width="60" height="8" rx="4" fill="#0B63B8"/>
+        <line x1="80" y1="126" x2="80" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="100" y1="126" x2="100" y2="190" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="126" x2="120" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <text x="280" y="268" text-anchor="middle" font-family="'Fredoka', 'Kalam', sans-serif" font-size="68" font-weight="700" fill="#0A2540" letter-spacing="4">FreeDU</text>
+      <text x="280" y="330" text-anchor="middle" font-family="'Patrick Hand', monospace" font-size="30" font-weight="700" fill="#0B63B8" letter-spacing="3">2412091102 | Business Law</text>
+    </svg>
+  </div>
+
+  <!-- MAIN HANDWRITTEN NOTEBOOK CONTAINER -->
+  <main id="notesContainer" class="max-w-5xl mx-auto my-5 sm:my-7 rounded-2xl notebook-sheet pl-9 pr-4 sm:pl-20 sm:pr-10 py-8 text-[18px] sm:text-[19.5px]">
+
+    <!-- Top Notebook Header Box -->
+    <div class="border-2 border-blue-900 rounded-xl p-4 sm:p-5 bg-blue-50/75 mb-7 avoid-break">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-blue-300 pb-2 mb-2">
+        <span class="text-sm font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-md border border-red-300">Unit II • Lesson 3</span>
+        <span class="text-sm font-bold text-blue-900 bg-yellow-200 px-3 py-0.5 rounded-md border border-amber-400">B.Com (Prog.) / B.Com (Hons.) — DU SOL</span>
+      </div>
+      <h1 class="hand-title text-3xl sm:text-4xl text-center underline decoration-wavy decoration-amber-500 my-1">
+        CONTINGENT CONTRACTS &amp; QUASI CONTRACTS
+      </h1>
+      <p class="text-center text-slate-700 text-base sm:text-lg mt-1">
+        Complete Handwritten Exam Revision Notes • Sections 31 to 36 &amp; Sections 68 to 72 • Rules, Diagrams, Case Laws &amp; Distinctions
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PART A (3.1 - 3.3): CONTINGENT CONTRACTS (SECTIONS 31-36) -->
+    <!-- ========================================================= -->
+    <section class="mb-9">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        3.1 – 3.3 Contingent Contracts (Sections 31 to 36)
+      </h2>
+
+      <div class="bg-amber-50/90 border-2 border-amber-400 rounded-xl p-4 mb-4 avoid-break">
+        <p class="font-bold ink-blue text-xl underline mb-1">Statutory Definition — Section 31:</p>
+        <p class="text-[18px]">
+          "A <span class="hl-yellow font-bold">contingent contract</span> is a contract to do or not to do something, if some event, <span class="hl-pink font-bold">collateral to such contract</span>, does or does not happen."
+        </p>
+        <p class="mt-1.5 text-[17px] text-slate-700">
+          <strong>Classic Examples:</strong> Contracts of <em>Fire Insurance</em>, <em>Marine Insurance</em>, <em>Indemnity</em>, and <em>Guarantee</em>. (e.g., A contracts to pay B ₹50,000 if B's house is burnt down by fire—burning of house is a collateral uncertain future event).
+        </p>
+      </div>
+
+      <!-- 3.3.2 Essential Characteristics of a Contingent Contract -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">3.3.2 Essential Characteristics of a Contingent Contract</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 avoid-break text-[17.5px]">
+        <div class="bg-white/95 border border-blue-200 rounded-lg p-3">
+          <span class="font-bold ink-blue">1. Dependence on a Future Uncertain Event:</span> Performance of the contract must depend upon the happening or non-happening of a future event which is <span class="hl-yellow font-bold">uncertain</span> (if the event is bound to happen, e.g., death of a person, it is an absolute contract, not contingent—except life insurance where <em>time</em> of death is uncertain).
+        </div>
+        <div class="bg-white/95 border border-blue-200 rounded-lg p-3">
+          <span class="font-bold ink-blue">2. Event Must Be Collateral (Incidental):</span> The event must NOT form part of the mutual promises/consideration of the contract; it must be an independent, side event. <em>(e.g., A promises to pay B ₹10,000 if B constructs a house—here construction is the main promise, NOT collateral, so NOT contingent).</em>
+        </div>
+        <div class="bg-white/95 border border-blue-200 rounded-lg p-3">
+          <span class="font-bold ink-blue">3. Event Must Not Be at Mere Will of Promisor:</span> If A promises to pay B ₹1,000 "if A chooses to do so," it is not a contract at all (void for uncertainty). However, if the event is within promisor's control <em>as an incidental act</em> (e.g., if A goes to Delhi), it is valid.
+        </div>
+        <div class="bg-white/95 border border-blue-200 rounded-lg p-3">
+          <span class="font-bold ink-blue">4. Valid Contract Essentials Apply:</span> All essentials of a valid contract under Sec. 10 (free consent, capacity, lawful object, consideration) must be present.
+        </div>
+      </div>
+
+      <!-- Hand-drawn SVG Diagram 3.1: Rules Regarding Enforcement of Contingent Contracts (Secs 32-36) -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 3.1: Rules Regarding Enforcement of Contingent Contracts (Sections 32–36)</p>
+        <svg viewBox="0 0 780 280" width="660" height="237" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="235" y="8" width="310" height="38" rx="9" fill="#1E3A8A"/>
+          <text x="390" y="32" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16.5" fill="#FFFFFF">6 RULES OF CONTINGENT CONTRACTS</text>
+
+          <!-- Connectors -->
+          <line x1="390" y1="46" x2="390" y2="66" stroke="#475569" stroke-width="2"/>
+          <line x1="72" y1="66" x2="708" y2="66" stroke="#475569" stroke-width="2"/>
+          <line x1="72" y1="66" x2="72" y2="84" stroke="#475569" stroke-width="2"/>
+          <line x1="199" y1="66" x2="199" y2="84" stroke="#475569" stroke-width="2"/>
+          <line x1="326" y1="66" x2="326" y2="84" stroke="#475569" stroke-width="2"/>
+          <line x1="454" y1="66" x2="454" y2="84" stroke="#475569" stroke-width="2"/>
+          <line x1="581" y1="66" x2="581" y2="84" stroke="#475569" stroke-width="2"/>
+          <line x1="708" y1="66" x2="708" y2="84" stroke="#475569" stroke-width="2"/>
+
+          <!-- Sec 32 -->
+          <rect x="14" y="84" width="116" height="184" rx="9" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="72" y="106" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#166534">Rule 1: Sec. 32</text>
+          <text x="72" y="126" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Happening of</text>
+          <text x="72" y="143" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Uncertain Event</text>
+          <line x1="24" y1="153" x2="120" y2="153" stroke="#86EFAC" stroke-width="1.5"/>
+          <text x="72" y="174" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">• Happens → VALID</text>
+          <text x="72" y="198" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">• Becomes</text>
+          <text x="72" y="214" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">Impossible → VOID</text>
+
+          <!-- Sec 33 -->
+          <rect x="141" y="84" width="116" height="184" rx="9" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="199" y="106" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#92400E">Rule 2: Sec. 33</text>
+          <text x="199" y="126" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Non-Happening of</text>
+          <text x="199" y="143" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Uncertain Event</text>
+          <line x1="151" y1="153" x2="247" y2="153" stroke="#FCD34D" stroke-width="1.5"/>
+          <text x="199" y="174" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">• Event Impossible</text>
+          <text x="199" y="190" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">(e.g. ship sinks)</text>
+          <text x="199" y="208" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#15803D" font-weight="700">→ ENFORCEABLE</text>
+
+          <!-- Sec 34 -->
+          <rect x="268" y="84" width="116" height="184" rx="9" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="326" y="106" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#3730A3">Rule 3: Sec. 34</text>
+          <text x="326" y="126" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Future Conduct of</text>
+          <text x="326" y="143" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">a Living Person</text>
+          <line x1="278" y1="153" x2="374" y2="153" stroke="#A5B4FC" stroke-width="1.5"/>
+          <text x="326" y="174" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">Deemed impossible</text>
+          <text x="326" y="191" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">when person acts</text>
+          <text x="326" y="208" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#1E293B">contrary (e.g. marries</text>
+          <text x="326" y="225" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#B91C1C" font-weight="700">someone else) → VOID</text>
+
+          <!-- Sec 35(1) -->
+          <rect x="396" y="84" width="116" height="184" rx="9" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+          <text x="454" y="106" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#9D174D">Rule 4: Sec. 35(1)</text>
+          <text x="454" y="126" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Happening Within</text>
+          <text x="454" y="143" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Fixed Time</text>
+          <line x1="406" y1="153" x2="502" y2="153" stroke="#F9A8D4" stroke-width="1.5"/>
+          <text x="454" y="174" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">• Happens in time</text>
+          <text x="454" y="190" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">→ VALID</text>
+          <text x="454" y="212" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#B91C1C" font-weight="700">• Time expires /</text>
+          <text x="454" y="228" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#B91C1C" font-weight="700">impossible → VOID</text>
+
+          <!-- Sec 35(2) -->
+          <rect x="523" y="84" width="116" height="184" rx="9" fill="#CFFAFE" stroke="#0891B2" stroke-width="2"/>
+          <text x="581" y="106" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#155E75">Rule 5: Sec. 35(2)</text>
+          <text x="581" y="126" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Non-Happening</text>
+          <text x="581" y="143" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Within Fixed Time</text>
+          <line x1="533" y1="153" x2="629" y2="153" stroke="#67E8F9" stroke-width="1.5"/>
+          <text x="581" y="174" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">• Time expires &amp;</text>
+          <text x="581" y="190" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">event didn't happen</text>
+          <text x="581" y="206" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">(or impossible before</text>
+          <text x="581" y="222" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">time) → VALID</text>
+
+          <!-- Sec 36 -->
+          <rect x="650" y="84" width="116" height="184" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+          <text x="708" y="106" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="14" fill="#991B1B">Rule 6: Sec. 36</text>
+          <text x="708" y="126" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Contingent on</text>
+          <text x="708" y="143" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B">Impossible Event</text>
+          <line x1="660" y1="153" x2="756" y2="153" stroke="#FCA5A5" stroke-width="1.5"/>
+          <text x="708" y="178" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#B91C1C" font-weight="700">VOID AB INITIO</text>
+          <text x="708" y="198" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">(Whether impossibility</text>
+          <text x="708" y="214" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">is known or unknown</text>
+          <text x="708" y="230" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">to parties at making)</text>
+        </svg>
+      </div>
+
+      <!-- Detailed Examples for Sections 32 to 36 -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">3.3.3 Detailed Rules &amp; Illustrations (Sections 32–36)</h3>
+      <ul class="list-disc pl-6 space-y-1.5 text-[18px]">
+        <li><span class="font-bold ink-blue">1. Contracts Contingent on Happening of a Future Uncertain Event (Sec. 32):</span> Cannot be enforced by law unless and until that event has happened. If the event becomes impossible, such contract becomes <span class="hl-pink font-bold">void</span>. <em>(Illustration: A contracts to pay B a sum of money when B marries C. C dies without being married to B. Contract becomes void).</em></li>
+        <li><span class="font-bold ink-blue">2. Contracts Contingent on Non-Happening of an Uncertain Event (Sec. 33):</span> Can be enforced when the happening of that event becomes <span class="hl-green font-bold">impossible</span>, and not before. <em>(Illustration: A agrees to pay B ₹10,000 if a certain ship does NOT return. The ship is sunk. Contract can be enforced immediately when the ship sinks).</em></li>
+        <li><span class="font-bold ink-blue">3. Event Linked to Future Conduct of a Living Person (Sec. 34):</span> If the future event is the way in which a person will act at an unspecified time, the event is considered to have become impossible when such person does anything which renders it impossible that he should so act within any definite time (or otherwise than under further contingencies). <em>(Illustration: A agrees to pay B ₹50,000 if B marries C. C marries D. Marriage of B to C is now considered impossible, even though D may die and C may later marry B).</em></li>
+        <li><span class="font-bold ink-blue">4. Contingent on Happening Within a Fixed Time [Sec. 35(1)]:</span> Becomes <span class="hl-pink font-bold">void</span> if, at the expiration of the fixed time, such event has not happened, OR if, before the time fixed, such event becomes impossible.</li>
+        <li><span class="font-bold ink-blue">5. Contingent on Non-Happening Within a Fixed Time [Sec. 35(2)]:</span> May be enforced by law when the time fixed has expired and such event has NOT happened, OR before the time fixed has expired, if it becomes certain that such event will NOT happen.</li>
+        <li><span class="font-bold ink-blue">6. Contingent on Impossible Events (Sec. 36):</span> Contingent agreements to do or not to do anything, if an impossible event happens, are <span class="hl-pink font-bold">void ab initio</span>, whether the impossibility of the event is known or not to the parties at the time when it is made. <em>(Illustration: A agrees to pay B ₹1,000 if two straight lines should enclose a space—void).</em></li>
+      </ul>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART B (3.4): QUASI CONTRACTS (SECTIONS 68 TO 72)         -->
+    <!-- ========================================================= -->
+    <section class="mb-6">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        3.4 Quasi Contracts / Constructive Contracts (Sections 68 to 72)
+      </h2>
+
+      <!-- Rationale & Doctrine of Unjust Enrichment -->
+      <div class="sticky-note p-4 rounded-xl mb-4 avoid-break">
+        <h3 class="hand-title text-2xl ink-red underline mb-1">3.4.1 Meaning &amp; Rationale: Doctrine of Unjust Enrichment</h3>
+        <p class="mb-2 text-[17.5px]">
+          <strong>Meaning:</strong> A <strong>Quasi Contract</strong> is NOT a real contract created by mutual agreement (offer + acceptance + consensus ad idem). Rather, it is an <span class="hl-yellow font-bold">obligation imposed by law</span> upon a person for the benefit of another even in the absence of a contract, based on the principle of <strong>equity, justice, and good conscience</strong>.
+        </p>
+        <p class="text-[17.5px]">
+          <strong>Legal Basis — <em>"Nemo debet locupletari ex aliena jactura"</em> (Lord Mansfield in <em>Moses v. Macferlan, 1760</em>):</strong> <span class="hl-green font-bold">No man must grow rich out of another person's loss</span> (Prevention of Unjust Enrichment). In the Indian Contract Act, Chapter V titles these as <em>"Of Certain Relations Resembling Those Created by Contract"</em> (Sections 68–72).
+        </p>
+      </div>
+
+      <!-- Hand-drawn SVG Diagram 3.2: 5 Quasi-Contractual Obligations (Secs 68-72) -->
+      <div class="my-4 bg-white border-2 border-slate-300 rounded-xl p-3 shadow-sm overflow-x-auto avoid-break">
+        <p class="text-center font-bold text-slate-600 text-sm mb-1 underline">Diagram 3.2: Five Quasi-Contractual Obligations Under Indian Law (Secs. 68–72)</p>
+        <svg viewBox="0 0 780 215" width="660" height="182" class="w-full h-auto min-w-[560px]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="235" y="10" width="310" height="38" rx="9" fill="#6D28D9"/>
+          <text x="390" y="34" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="16.5" fill="#FFFFFF">QUASI-CONTRACTUAL OBLIGATIONS</text>
+
+          <line x1="390" y1="48" x2="390" y2="68" stroke="#475569" stroke-width="2"/>
+          <line x1="88" y1="68" x2="692" y2="68" stroke="#475569" stroke-width="2"/>
+          <line x1="88" y1="68" x2="88" y2="86" stroke="#475569" stroke-width="2"/>
+          <line x1="239" y1="68" x2="239" y2="86" stroke="#475569" stroke-width="2"/>
+          <line x1="390" y1="68" x2="390" y2="86" stroke="#475569" stroke-width="2"/>
+          <line x1="541" y1="68" x2="541" y2="86" stroke="#475569" stroke-width="2"/>
+          <line x1="692" y1="68" x2="692" y2="86" stroke="#475569" stroke-width="2"/>
+
+          <!-- Sec 68 -->
+          <rect x="18" y="86" width="140" height="116" rx="9" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="88" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#92400E">Section 68</text>
+          <text x="88" y="129" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">Supply of Necessaries</text>
+          <text x="88" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">To incapable person</text>
+          <text x="88" y="167" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">(minor/lunatic) →</text>
+          <text x="88" y="185" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">Estate is liable</text>
+
+          <!-- Sec 69 -->
+          <rect x="169" y="86" width="140" height="116" rx="9" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="239" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#166534">Section 69</text>
+          <text x="239" y="129" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">Payment by Interested</text>
+          <text x="239" y="146" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">Person</text>
+          <text x="239" y="167" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">Pays money another is</text>
+          <text x="239" y="185" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">bound by law to pay</text>
+
+          <!-- Sec 70 -->
+          <rect x="320" y="86" width="140" height="116" rx="9" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+          <text x="390" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#3730A3">Section 70</text>
+          <text x="390" y="129" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">Non-Gratuitous Act</text>
+          <text x="390" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">Lawfully done without</text>
+          <text x="390" y="167" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">free gift intent &amp;</text>
+          <text x="390" y="185" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#15803D" font-weight="700">enjoyed by other</text>
+
+          <!-- Sec 71 -->
+          <rect x="471" y="86" width="140" height="116" rx="9" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+          <text x="541" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#9D174D">Section 71</text>
+          <text x="541" y="129" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">Finder of Lost Goods</text>
+          <text x="541" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">Takes goods into</text>
+          <text x="541" y="167" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">custody → Same duty</text>
+          <text x="541" y="185" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#9D174D" font-weight="700">as a Bailee (Sec. 151)</text>
+
+          <!-- Sec 72 -->
+          <rect x="622" y="86" width="140" height="116" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+          <text x="692" y="108" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="15" fill="#991B1B">Section 72</text>
+          <text x="692" y="129" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13.5" fill="#1E293B" font-weight="700">Mistake or Coercion</text>
+          <text x="692" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">Money paid or goods</text>
+          <text x="692" y="167" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#334155">delivered by mistake /</text>
+          <text x="692" y="185" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="13" fill="#B91C1C" font-weight="700">coercion → Must repay</text>
+        </svg>
+      </div>
+
+      <!-- 3.4.2 Five Quasi-Contractual Obligations Explained (Sections 68-72) -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">3.4.2 Five Types of Quasi-Contractual Obligations (Sections 68–72)</h3>
+
+      <div class="space-y-3 mb-5 text-[17.5px]">
+        <!-- Sec 68 -->
+        <div class="bg-white/95 border border-amber-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">1. Claim for Necessaries Supplied to a Person Incapable of Contracting (Section 68):</p>
+          <p>
+            If a person supplies another person (incapable of contracting, e.g., a <span class="hl-yellow font-bold">minor or lunatic</span>) or anyone whom such incapable person is legally bound to support (e.g., wife/children) with <span class="hl-green font-bold">necessaries suited to his condition in life</span>, the supplier is entitled to be reimbursed from the <span class="hl-pink font-bold">property/estate</span> of such incapable person. <em>(Note: No personal liability; if minor has no property, nothing is recoverable. "Necessaries" include food, clothing, shelter, education, medical aid, funeral/marriage expenses of dependents—NOT luxuries).</em>
+          </p>
+        </div>
+
+        <!-- Sec 69 -->
+        <div class="bg-white/95 border border-emerald-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">2. Reimbursement of Person Paying Money Due by Another, in Payment of Which He is Interested (Section 69):</p>
+          <p>
+            A person who is <em>interested in the payment of money</em> which another is bound by law to pay, and who therefore pays it, is entitled to be reimbursed by the other.
+          </p>
+          <div class="case-box p-2.5 mt-1.5 text-[16.5px]">
+            <strong>4 Essential Conditions + Case Law (<em>Exall v. Partridge, 1799</em>):</strong><br/>
+            (i) Payer must have a <strong>bona fide pecuniary/legal interest</strong> in making payment (not a mere officious volunteer), (ii) Payment must NOT be voluntary, (iii) Defendant must be <strong>bound by law</strong> to pay, and (iv) Payment must be made to a <em>third party</em>.<br/>
+            <em>Example:</em> Zamindar defaults in paying land revenue to Govt.; tenant/sub-lessee pays the arrears to save his lease from cancellation—tenant can recover from Zamindar.
+          </div>
+        </div>
+
+        <!-- Sec 70 -->
+        <div class="bg-white/95 border border-indigo-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">3. Obligation of Person Enjoying Benefit of Non-Gratuitous Act (Section 70):</p>
+          <p>
+            Where a person <span class="hl-blue font-bold">lawfully does anything</span> for another person, or delivers anything to him, <span class="hl-yellow font-bold">not intending to do so gratuitously</span> (i.e., not as a free gift), and such other person <span class="hl-green font-bold">enjoys the benefit thereof</span>, the latter is bound to make compensation to the former in respect of, or to restore, the thing so done or delivered.
+          </p>
+          <div class="case-box p-2.5 mt-1.5 text-[16.5px]">
+            <strong>Case Law — <em>Damodar Mudaliar v. Secretary of State for India (1894)</em> &amp; <em>State of West Bengal v. B.K. Mondal &amp; Sons (1962)</em>:</strong><br/>
+            Where a contractor constructed temporary warehouses for the Govt. without a formal valid contract under Art. 299, and the Govt. accepted and used them, the Govt. was held liable under <strong>Sec. 70</strong> to pay reasonable compensation. <em>(Note: Sec. 70 does NOT apply against a minor!).</em>
+          </div>
+        </div>
+
+        <!-- Sec 71 -->
+        <div class="bg-white/95 border border-pink-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">4. Responsibility of Finder of Lost Goods (Section 71):</p>
+          <p>
+            A person who finds goods belonging to another and takes them into his custody is subject to the <span class="hl-pink font-bold">same responsibility as a Bailee</span>.
+          </p>
+          <ul class="list-disc pl-5 mt-1 text-[16.5px]">
+            <li><strong>Duties:</strong> Take reasonable care of goods as a man of ordinary prudence (Sec. 151); do not mix with own goods (Sec. 155); make reasonable efforts to trace the true owner; return goods with any accretion/increase (Sec. 163).</li>
+            <li><strong>Rights:</strong> Retain goods against everyone except true owner; exercise <strong>Particular Lien</strong> for lawful expenses incurred in preserving goods/finding owner (Sec. 168); sue for <strong>specific reward</strong> offered by owner (Sec. 168); <strong>Right to Sell (Sec. 169)</strong> if owner cannot be found (or refuses lawful charges) AND either (a) thing is in danger of perishing/losing greater part of value, OR (b) lawful charges amount to <span class="hl-yellow font-bold">two-thirds (2/3)</span> of its value.</li>
+          </ul>
+        </div>
+
+        <!-- Sec 72 -->
+        <div class="bg-white/95 border border-red-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">5. Liability of Person to Whom Money is Paid or Thing Delivered by Mistake or Under Coercion (Section 72):</p>
+          <p>
+            A person to whom money has been paid, or anything delivered, <span class="hl-yellow font-bold">by mistake or under coercion</span>, must repay or return it.
+          </p>
+          <div class="case-box p-2.5 mt-1.5 text-[16.5px]">
+            <strong>Important Rule &amp; Case Law — <em>Sales Tax Officer v. Kanhaiya Lal Makund Lal Saraf (1959) [Supreme Court]</em>:</strong><br/>
+            "Mistake" in Section 72 includes <span class="hl-green font-bold">both Mistake of Fact AND Mistake of Law</span>! Hence, sales tax paid under a mistaken belief that a transaction was taxable (when the law was later held ultra vires) is recoverable under Sec. 72. Also, "Coercion" in Sec. 72 is used in its general ordinary sense (not restricted to IPC offences under Sec. 15)—e.g., railway company refusing to deliver goods unless an illegal extra freight charge is paid <em>(<strong>Trikamdas v. Bombay Municipal Corp.</strong>)</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Distinction Table: Contract vs Quasi-Contract -->
+      <h3 class="hand-title text-2xl ink-purple mb-2">Quick Distinction: Express/Implied Contract vs. Quasi Contract</h3>
+      <div class="overflow-x-auto avoid-break">
+        <table class="hand-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Basis</th>
+              <th style="width: 39%;">Contract (Sec. 2(h) &amp; Sec. 10)</th>
+              <th style="width: 39%;">Quasi Contract (Secs. 68–72)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Creation / Origin</strong></td>
+              <td>Intentionally formed by <span class="hl-yellow">mutual agreement</span> (offer + acceptance + consensus ad idem).</td>
+              <td><span class="hl-blue">Imposed by law</span> without any offer, acceptance, or agreement between parties.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Essentials of Sec. 10</strong></td>
+              <td>All essentials of Sec. 10 (free consent, capacity, consideration) must be satisfied.</td>
+              <td>Essentials of Sec. 10 are <strong>absent</strong> (e.g., applies even to a minor's estate under Sec. 68).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Underlying Principle</strong></td>
+              <td>Freedom of contract and meeting of minds.</td>
+              <td>Doctrine of <span class="hl-green">Unjust Enrichment</span> (equity, justice &amp; good conscience).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Nature of Right</strong></td>
+              <td>Right <em>in personam</em> arising from voluntary promise.</td>
+              <td>Right <em>in personam</em> created by statutory fiction ("resembling a contract").</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom Exam Checklist Footer -->
+    <footer class="mt-6 pt-3 border-t-2 border-dashed border-slate-400 flex flex-wrap justify-between items-center text-sm text-slate-600 avoid-break">
+      <span><strong>Exam Tip:</strong> Always explain <em>Unjust Enrichment</em> (<em>Moses v. Macferlan</em>) in Quasi Contract answers &amp; mention <em>2/3rd value rule</em> under Sec. 169!</span>
+      <span class="font-bold ink-blue">End of Lesson 3 Notes • Unit II (Indian Contract Act, 1872)</span>
+    </footer>
+
+  </main>
+  <div class="print-footer">FreeDU 2412091102 &amp; Business Law</div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', () => window.print(), { once: true });
+    }
+  </script>
+</body>
+</html>
