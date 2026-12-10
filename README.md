@@ -7,9 +7,10 @@ FreeDU hosts Delhi University B.Com (Programme) Semester 1 study resources.
 - `pdf/BOM (Sem 1)/PYQs/` contains the lesson-wise solved previous-year questions.
 - `pdf/BOM (Sem 1)/PYQs/PYQ_answer_Script.html` includes unit-wise exam answers with print and FreeDU-branded PDF export.
 - `pdf/BOM (Sem 1)/Master_Marking_Scheme/` contains the course marking scheme.
-- `pdf/LAW (Sem 1)/Lessons/` contains nine printable Business Law lessons with a centered FreeDU watermark and subject footer.
-- `pdf/LAW (Sem 1)/Master_Marking_Scheme/Grand_Master_Revision_Sheet.html` contains the Business Law master revision sheet.
-- Business Law solved PYQs, the limited-time offer letter, and the exam answer script are pending upload.
+- `pdf/LAW (Sem 1)/Lessons/` contains nine printable Business Law lessons plus the all-units one-shot master notes.
+- `pdf/LAW (Sem 1)/Master_Marking_Scheme/` contains the grand revision sheet and revision/exam solutions.
+- `pdf/LAW (Sem 1)/PYQs/` contains the exam-ready answer bank and most-important-topics revision guide.
+- LAW resources include FreeDU logo branding, subject text, and a copyright disclaimer in print/PDF output.
 
 For Business Law, the Download action opens the print dialog; choose “Save as PDF” to create a watermarked PDF.
 

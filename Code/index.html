@@ -558,42 +558,10 @@
       box-shadow: 0 18px 36px rgba(11, 36, 71, 0.14);
     }
 
-    .revision-deal-countdown {
-      transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-    }
-
-    .revision-deal-countdown-value {
-      color: #d1fae5;
-    }
-
-    .revision-deal-countdown.is-urgent {
-      border-color: #fb7185;
-      background: rgba(127, 29, 29, 0.38);
-      animation: revision-deal-pulse 1.15s ease-in-out infinite;
-    }
-
-    .revision-deal-countdown.is-urgent .revision-deal-countdown-value {
-      color: #fecdd3;
-    }
-
-    .revision-deal-countdown.is-expired {
-      border-color: #f87171;
-      background: rgba(127, 29, 29, 0.5);
-    }
-
-    .revision-deal-countdown.is-expired .revision-deal-countdown-value {
-      color: #fecaca;
-    }
-
     #revision-sheet-controls button:disabled {
       cursor: not-allowed;
       filter: grayscale(0.35);
       opacity: 0.55;
-    }
-
-    @keyframes revision-deal-pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.25); }
-      50% { box-shadow: 0 0 0 7px rgba(251, 113, 133, 0); }
     }
 
     .velocity-marquee {
@@ -736,10 +704,6 @@
         animation: none;
       }
 
-      .revision-deal-countdown.is-urgent {
-        animation: none;
-      }
-
       .study-stack-card,
       .unit-rail-card {
         transition: none;
@@ -816,7 +780,25 @@
         <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
           <a href="#home" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Home</a>
           <a href="#notes-library" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Notes</a>
-          <a href="#law-library" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Business Law</a>
+          <details class="relative group">
+            <summary class="cursor-pointer list-none flex items-center gap-1.5 hover:text-du-blue dark:hover:text-sky-400 transition-colors">
+              Subject <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="absolute left-1/2 top-full z-[60] mt-3 w-56 -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+              <a href="#notes-library" class="flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span><strong class="block text-slate-900 dark:text-white">BOM</strong><small class="text-slate-500 dark:text-slate-400">Business Organization &amp; Management</small></span>
+                <i class="fa-solid fa-arrow-right text-du-blue"></i>
+              </a>
+              <a href="#law-library" class="flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span><strong class="block text-slate-900 dark:text-white">LAW</strong><small class="text-slate-500 dark:text-slate-400">Business Law</small></span>
+                <i class="fa-solid fa-arrow-right text-du-blue"></i>
+              </a>
+              <a href="#accounts-library" class="flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span><strong class="block text-slate-900 dark:text-white">ACCOUNTS</strong><small class="text-slate-500 dark:text-slate-400">Study resources</small></span>
+                <i class="fa-solid fa-arrow-right text-du-blue"></i>
+              </a>
+            </div>
+          </details>
           <a href="#preparation" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Preparation</a>
           <a href="#test-section" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Practice Test</a>
           <a href="#roadmap" class="hover:text-du-blue dark:hover:text-sky-400 transition-colors">Courses</a>
@@ -851,7 +833,16 @@
       <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
         <a href="#home" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
         <a href="#notes-library" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Notes</a>
-        <a href="#law-library" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Business Law</a>
+        <details class="rounded-lg border border-slate-200 dark:border-slate-800">
+          <summary class="cursor-pointer list-none flex items-center justify-between px-3 py-2 font-medium">
+            Subject <i class="fa-solid fa-chevron-down text-xs"></i>
+          </summary>
+          <div class="grid gap-1 px-2 pb-2">
+            <a href="#notes-library" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"><strong>BOM</strong><span class="block text-xs text-slate-500 dark:text-slate-400">Business Organization &amp; Management</span></a>
+            <a href="#law-library" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"><strong>LAW</strong><span class="block text-xs text-slate-500 dark:text-slate-400">Business Law</span></a>
+            <a href="#accounts-library" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"><strong>ACCOUNTS</strong><span class="block text-xs text-slate-500 dark:text-slate-400">Study resources</span></a>
+          </div>
+        </details>
         <a href="#preparation" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Preparation</a>
         <a href="#test-section" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Practice Test</a>
         <a href="#roadmap" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Upcoming Courses</a>
@@ -1249,7 +1240,7 @@
         <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white">Business Law</h2>
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
           Subject Code: <span class="font-mono font-bold text-du-blue dark:text-sky-400 bg-du-blue/10 px-2 py-0.5 rounded">2412091102</span>
-          • Nine lessons across the Indian Contract Act, Sale of Goods Act, and LLP.
+          • Nine lessons plus revision guides and exam-ready answer resources across the Indian Contract Act, Sale of Goods Act, and LLP.
         </p>
       </div>
 
@@ -1260,7 +1251,7 @@
               <i class="fa-solid fa-book-open"></i> Lessons available
             </span>
             <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white mt-3">Business Law • 2412091102</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Read the lesson notes online or use the print dialog to save a watermarked PDF. Solved PYQs and the exam answer script will be added when uploaded.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Read the lesson notes online or use the print dialog to save a watermarked PDF. Revision notes and exam-ready answer resources are now available.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <a href="../pdf/LAW%20(Sem%201)/Lessons/lesson_1.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-du-blue text-white text-sm font-bold hover:bg-du-navy transition">
@@ -1278,10 +1269,65 @@
 
       <div id="law-lesson-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       <section id="law-pyqs" class="mt-10 rounded-3xl border border-amber-200 dark:border-amber-900 bg-amber-50/70 dark:bg-amber-950/20 p-6 sm:p-8">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Solved Previous Year Questions (PYQs)</span>
-        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-2">Business Law PYQs are coming soon</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">No Business Law solved-PYQ files are available in the uploaded materials yet. This section will link to the lesson-wise solutions after those documents are added.</p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Solved Previous Year Questions (PYQs)</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-2">Exam-ready LAW resources</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Use the uploaded answer bank and priority-topic revision notes for focused practice.</p>
+          </div>
+          <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-circle-check"></i> Activated</span>
+        </div>
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="../pdf/LAW%20(Sem%201)/PYQs/Business_Laws_Exam_Ready_Answers.html?print=1" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-white/70 dark:border-slate-700 bg-white/80 dark:bg-slate-900 p-5 hover:-translate-y-1 transition-transform">
+            <span class="text-xs font-bold uppercase tracking-wider text-du-blue">Answer bank</span>
+            <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1">Exam-Ready Answers &amp; Revision</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">University-style 6-mark and 12-mark answers with comparisons and revision checklists.</p>
+          </a>
+          <a href="../pdf/LAW%20(Sem%201)/PYQs/Business_Laws_Most_Important_Topics.html?print=1" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-white/70 dark:border-slate-700 bg-white/80 dark:bg-slate-900 p-5 hover:-translate-y-1 transition-transform">
+            <span class="text-xs font-bold uppercase tracking-wider text-du-orange">Priority revision</span>
+            <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1">Most Important Topics</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">High-priority topics, concise answers, tables, flowcharts, and a final exam checklist.</p>
+          </a>
+        </div>
       </section>
+
+      <section class="mt-10 rounded-3xl border border-sky-200 dark:border-sky-900 bg-sky-50/70 dark:bg-sky-950/20 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-du-blue">Master resources</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-2">Complete LAW revision library</h3>
+          </div>
+          <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-circle-check"></i> Activated</span>
+        </div>
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="../pdf/LAW%20(Sem%201)/Lessons/ALL_5_UNITS_ONE_SHOT_MASTER_NOTES.html?print=1" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200 dark:border-slate-700 hover:-translate-y-1 transition-transform">
+            <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">All 5 Units — One-Shot Master Notes</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Exam blueprint, key questions, sections, cases, distinctions, and unit-wise revision.</p>
+          </a>
+          <a href="../pdf/LAW%20(Sem%201)/Master_Marking_Scheme/Business_Laws_Revision_and_Exam_Solutions.html?print=1" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200 dark:border-slate-700 hover:-translate-y-1 transition-transform">
+            <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Revision &amp; Exam Solutions</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Detailed revision diagrams, exam solutions, and structured answers across all five units.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== ACCOUNTS SUBJECT ==================== -->
+  <section id="accounts-library" class="py-14" aria-labelledby="accounts-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-du-orange">Subject</span>
+            <h2 id="accounts-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Accounts</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Accounts resources are being prepared. The subject is listed here so navigation remains complete.</p>
+          </div>
+          <span class="inline-flex items-center gap-2 rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300">
+            <i class="fa-solid fa-clock"></i> Coming soon
+          </span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1320,9 +1366,9 @@
       <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Solved Previous Year Questions (PYQs)</h3>
       <div id="preparation-pyq-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-8 mb-4">Business Law • Solved Previous Year Questions (PYQs)</h3>
-      <div class="p-5 rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50/70 dark:bg-amber-950/20">
-        <p class="text-sm font-bold text-slate-900 dark:text-white">PYQ documents pending upload</p>
-        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">The lesson notes and master revision sheet are ready; lesson-wise solved PYQ files will appear here after they are provided.</p>
+      <div class="p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/20">
+        <p class="text-sm font-bold text-slate-900 dark:text-white">LAW PYQ resources are activated</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Open the exam-ready answer bank or the most-important-topics revision guide from the LAW library above.</p>
       </div>
     </div>
   </section>
@@ -1334,8 +1380,8 @@
       <div class="rounded-3xl bg-gradient-to-br from-du-navy to-du-blue p-6 sm:p-8 text-white shadow-xl">
         <div class="grid grid-cols-1 gap-6">
           <div class="min-w-0">
-            <span class="inline-flex items-center gap-2 rounded-full bg-amber-300/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-200">
-              <i class="fa-solid fa-bolt"></i> Limited-time deal
+            <span class="inline-flex items-center gap-2 rounded-full bg-emerald-300/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-200">
+              <i class="fa-solid fa-circle-check"></i> Free access
             </span>
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight mt-4 break-words">MASTER LAST-MINUTE REVISION SHEET</h2>
             <p class="max-w-2xl text-sm sm:text-base text-sky-100 mt-3">A rapid-revision guide covering all 11 BOM lessons for B.Com Programme Semester I.</p>
@@ -1343,30 +1389,17 @@
           <div class="min-w-0 rounded-2xl border border-white/15 bg-slate-950/20 p-5 sm:p-6">
             <div class="flex items-start justify-between gap-4">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sky-200">Limited-time price</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-sky-200">Free access</p>
                 <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span class="text-3xl sm:text-4xl font-black text-emerald-300">Rs. 0/-</span>
-                  <del class="text-base text-sky-200">Rs. 49/-</del>
                 </div>
               </div>
               <span class="shrink-0 rounded-full bg-emerald-300/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-emerald-200">Free</span>
             </div>
 
-            <div id="revision-deal-countdown" class="revision-deal-countdown mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-sky-300/40 bg-slate-950/25 px-4 py-3"
-                 role="timer" aria-label="Time remaining in the limited-time deal">
-              <span class="text-xs font-bold uppercase tracking-wider text-sky-100">Deal ends in</span>
-              <time id="revision-deal-countdown-value" class="revision-deal-countdown-value text-xl sm:text-2xl font-black tabular-nums">36 Hr 00 Min</time>
-            </div>
-            <p id="revision-deal-countdown-urgent-note" class="mt-2 text-sm font-bold text-rose-100" role="status" hidden>
-              Less than one hour remains. Print or download the revision sheet before the deal ends.
-            </p>
-            <p id="revision-deal-countdown-expired-note" class="mt-2 text-sm font-extrabold text-rose-200" role="status" hidden>
-              Too late — this deal has ended. Printing and downloading are locked.
-            </p>
-
             <div id="revision-sheet-controls" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
               <p id="revision-sheet-cta" class="sm:col-span-2 text-xs sm:text-sm font-bold text-sky-100">
-                Free revision sheet — download now while the deal is active.
+                Free revision sheet — available anytime.
               </p>
               <button id="printRevisionSheetBtn" type="button" onclick="printRevisionSheet()"
                       class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-amber-300 px-4 py-2 text-sm font-extrabold text-slate-950 hover:bg-amber-200 transition">
@@ -1664,19 +1697,21 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-7">
         <span class="text-xs font-bold uppercase tracking-wider text-du-orange">Business Law • 2412091102</span>
-        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">More exam resources are being prepared</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">These sections are ready for the source documents; no offer terms or answer-script content have been invented.</p>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">LAW resource archive</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">The uploaded Business Law documents are organized into revision and exam-answer resources.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <article class="p-6 rounded-3xl border border-amber-200 dark:border-amber-900 bg-white dark:bg-slate-900 shadow-sm">
-          <span class="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300"><i class="fa-solid fa-bolt"></i> Limited-Time Deal</span>
-          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-3">Offer letter pending upload</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">The Business Law deal details and letter will be posted here when you provide the document.</p>
+          <span class="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300"><i class="fa-solid fa-book"></i> Revision</span>
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-3">All 5 Units One-Shot Notes</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">A compact, section-wise guide for the complete Business Law syllabus.</p>
+          <a href="../pdf/LAW%20(Sem%201)/Lessons/ALL_5_UNITS_ONE_SHOT_MASTER_NOTES.html?print=1" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-du-blue dark:text-sky-300">Open / Save PDF <i class="fa-solid fa-arrow-right"></i></a>
         </article>
         <article id="law-answer-script" class="p-6 rounded-3xl border border-sky-200 dark:border-sky-900 bg-white dark:bg-slate-900 shadow-sm">
           <span class="inline-flex items-center gap-2 rounded-full bg-sky-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-sky-700 dark:text-sky-300"><i class="fa-solid fa-file-pen"></i> Exam Answer Script</span>
-          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-3">Answer script pending upload</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">This area will host the Business Law exam answer script after its source document is uploaded.</p>
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-3">Exam-Ready Answer Bank</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Structured model answers, legal comparisons, and last-minute revision points.</p>
+          <a href="../pdf/LAW%20(Sem%201)/PYQs/Business_Laws_Exam_Ready_Answers.html?print=1" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-du-blue dark:text-sky-300">Open / Save PDF <i class="fa-solid fa-arrow-right"></i></a>
         </article>
       </div>
     </div>
@@ -2878,7 +2913,7 @@
           <div class="flex gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
             <a href="${escapeHtml(note.documentUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-xl bg-du-blue/10 text-du-blue dark:text-sky-300 text-xs font-bold hover:bg-du-blue hover:text-white transition"><i class="fa-solid fa-eye"></i> Read</a>
             <a href="${escapeHtml(note.documentUrl)}?print=1" target="_blank" rel="noopener noreferrer" title="Opens the print dialog; choose Save as PDF" class="flex-1 inline-flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-xl bg-du-navy text-white text-xs font-bold hover:bg-du-orange transition"><i class="fa-solid fa-download"></i> Download</a>
-            <a href="#law-pyqs" aria-label="Business Law PYQs coming soon" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-du-orange/10 text-du-orange text-xs font-bold hover:bg-du-orange hover:text-white transition"><i class="fa-solid fa-file-circle-question"></i> PYQs</a>
+            <a href="#law-pyqs" aria-label="Open Business Law PYQ resources" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-du-orange/10 text-du-orange text-xs font-bold hover:bg-du-orange hover:text-white transition"><i class="fa-solid fa-file-circle-question"></i> PYQs</a>
           </div>
         </article>
       `).join('');
@@ -4032,44 +4067,7 @@
       return { container, sheet };
     }
 
-    const REVISION_DEAL_DURATION_MS = 36 * 60 * 60 * 1000;
-    const REVISION_DEAL_STORAGE_KEY = 'freedu-revision-sheet-deal-deadline-v1';
-    let revisionDealDeadline = null;
-
-    function isRevisionDealExpired() {
-      return !Number.isFinite(revisionDealDeadline) || Date.now() >= revisionDealDeadline;
-    }
-
-    function lockRevisionSheetControls() {
-      ['printRevisionSheetBtn', 'downloadPdfBtn'].forEach(id => {
-        const button = document.getElementById(id);
-        if (!button) return;
-        button.disabled = true;
-        button.setAttribute('aria-disabled', 'true');
-      });
-
-      const countdown = document.getElementById('revision-deal-countdown');
-      const countdownValue = document.getElementById('revision-deal-countdown-value');
-      const urgentNote = document.getElementById('revision-deal-countdown-urgent-note');
-      const expiredNote = document.getElementById('revision-deal-countdown-expired-note');
-      const callToAction = document.getElementById('revision-sheet-cta');
-      if (countdown) {
-        countdown.classList.remove('is-urgent');
-        countdown.classList.add('is-expired');
-      }
-      if (countdownValue) countdownValue.textContent = 'Too late';
-      if (urgentNote) urgentNote.hidden = true;
-      if (expiredNote) expiredNote.hidden = false;
-      if (callToAction) callToAction.textContent = 'This limited-time offer has ended.';
-    }
-
     function printRevisionSheet() {
-      if (isRevisionDealExpired()) {
-        lockRevisionSheetControls();
-        showToast('Too late — the limited-time deal has ended.', 'error');
-        return;
-      }
-
       let exportState;
       try {
         exportState = createRevisionSheetExportContainer();
@@ -4084,12 +4082,6 @@
 
     async function downloadRevisionPDF() {
       const button = document.getElementById('downloadPdfBtn');
-      if (isRevisionDealExpired()) {
-        lockRevisionSheetControls();
-        showToast('Too late — the limited-time deal has ended.', 'error');
-        return;
-      }
-
       const originalButtonContent = button.innerHTML;
       let exportState;
       button.disabled = true;
@@ -4115,128 +4107,16 @@
           author: 'FreeDU Educational Initiative',
           creator: 'FreeDU'
         });
-        if (isRevisionDealExpired()) {
-          lockRevisionSheetControls();
-          showToast('Too late — the limited-time deal has ended.', 'error');
-          return;
-        }
         pdf.save('FreeDU_MASTER_LAST_MINUTE_REVISION_SHEET.pdf');
       } catch (error) {
         console.error('Revision sheet PDF export failed:', error);
         showToast('PDF download failed. Please use Print and choose Save as PDF.', 'error');
       } finally {
         if (exportState) exportState.container.remove();
-        if (isRevisionDealExpired()) {
-          lockRevisionSheetControls();
-        } else {
-          button.disabled = false;
-        }
+        button.disabled = false;
         button.innerHTML = originalButtonContent;
       }
     }
-
-    function initializeRevisionDealCountdown() {
-      const countdown = document.getElementById('revision-deal-countdown');
-      const countdownValue = document.getElementById('revision-deal-countdown-value');
-      const urgentNote = document.getElementById('revision-deal-countdown-urgent-note');
-      const urgentNoticeKey = `${REVISION_DEAL_STORAGE_KEY}:urgent`;
-      const expiredNoticeKey = `${REVISION_DEAL_STORAGE_KEY}:expired`;
-      let storageAvailable = true;
-      let storedDeadline = null;
-
-      try {
-        storedDeadline = localStorage.getItem(REVISION_DEAL_STORAGE_KEY);
-      } catch (error) {
-        storageAvailable = false;
-        console.error('Revision deal countdown storage could not be read:', error);
-      }
-
-      if (storedDeadline !== null) {
-        const parsedDeadline = Number(storedDeadline);
-        if (Number.isSafeInteger(parsedDeadline) && parsedDeadline > 0) {
-          revisionDealDeadline = parsedDeadline;
-        } else {
-          console.error('Revision deal countdown data is invalid.');
-          revisionDealDeadline = Date.now();
-        }
-      } else {
-        revisionDealDeadline = Date.now() + REVISION_DEAL_DURATION_MS;
-        if (storageAvailable) {
-          try {
-            localStorage.setItem(REVISION_DEAL_STORAGE_KEY, String(revisionDealDeadline));
-          } catch (error) {
-            storageAvailable = false;
-            console.error('Revision deal countdown storage could not be written:', error);
-          }
-        }
-        if (!storageAvailable) {
-          showToast('This browser could not save the deal deadline. The countdown may restart if you return later.', 'error');
-        }
-      }
-
-      let urgentNotified = false;
-      let expiredNotified = false;
-      if (storageAvailable) {
-        try {
-          urgentNotified = localStorage.getItem(urgentNoticeKey) === String(revisionDealDeadline);
-          expiredNotified = localStorage.getItem(expiredNoticeKey) === String(revisionDealDeadline);
-        } catch (error) {
-          storageAvailable = false;
-          console.error('Revision deal countdown notices could not be read:', error);
-          showToast('Countdown alerts could not be saved in this browser.', 'error');
-        }
-      }
-
-      const saveNotice = (key, errorMessage) => {
-        if (!storageAvailable) return;
-        try {
-          localStorage.setItem(key, String(revisionDealDeadline));
-        } catch (error) {
-          storageAvailable = false;
-          console.error(errorMessage, error);
-          showToast('Countdown alerts could not be saved in this browser.', 'error');
-        }
-      };
-
-      let countdownInterval = null;
-      const updateCountdown = () => {
-        const remainingMs = revisionDealDeadline - Date.now();
-        if (remainingMs <= 0) {
-          lockRevisionSheetControls();
-          if (!expiredNotified) {
-            expiredNotified = true;
-            saveNotice(expiredNoticeKey, 'Revision deal expiry notice could not be saved:');
-            showToast('Too late — the limited-time deal has ended.', 'error');
-          }
-          if (countdownInterval !== null) {
-            window.clearInterval(countdownInterval);
-            countdownInterval = null;
-          }
-          return;
-        }
-
-        const totalMinutes = Math.ceil(remainingMs / 60000);
-        const hours = Math.floor(totalMinutes / 60);
-        const minutes = totalMinutes % 60;
-        countdownValue.textContent = `${String(hours).padStart(2, '0')} Hr ${String(minutes).padStart(2, '0')} Min`;
-
-        const urgent = remainingMs <= 60 * 60 * 1000;
-        countdown.classList.toggle('is-urgent', urgent);
-        urgentNote.hidden = !urgent;
-        if (urgent && !urgentNotified) {
-          urgentNotified = true;
-          saveNotice(urgentNoticeKey, 'Revision deal warning notice could not be saved:');
-          showToast('Less than one hour remains on the revision sheet deal.', 'info');
-        }
-      };
-
-      updateCountdown();
-      if (!isRevisionDealExpired()) {
-        countdownInterval = window.setInterval(updateCountdown, 1000);
-      }
-    }
-
-    initializeRevisionDealCountdown();
 
     (function initializeDesktopViewNotice() {
       const modal = document.getElementById('desktop-notice-modal');
