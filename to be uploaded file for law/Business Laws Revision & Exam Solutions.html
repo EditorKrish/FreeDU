@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Laws — Handwritten Exam Revision Notes & Solutions</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for authentic handwritten notebook aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink-blue: #102a71;
+      --ink-dark: #1e293b;
+      --margin-red: #fca5a5;
+      --line-blue: #e2e8f0;
+      --paper-bg: #fffdf9;
+    }
+
+    body {
+      background-color: #cbd5e1;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-dark);
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Ruled Notebook Paper Container */
+    .notebook-sheet {
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(to right, transparent 62px, var(--margin-red) 62px, var(--margin-red) 64px, transparent 64px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--line-blue) 31px, var(--line-blue) 32px);
+      background-size: 100% 32px;
+      line-height: 32px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+      position: relative;
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(to right, transparent 24px, var(--margin-red) 24px, var(--margin-red) 25.5px, transparent 25.5px),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--line-blue) 31px, var(--line-blue) 32px);
+      }
+    }
+
+    /* Handwritten Title & Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+      letter-spacing: 0.02em;
+    }
+
+    .hand-heading {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+      display: inline-block;
+      border-bottom: 2.5px solid var(--ink-blue);
+      padding-bottom: 1px;
+    }
+
+    /* Wavy Orange Marker Underline like the screenshot */
+    .wavy-orange {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-decoration-color: #f59e0b;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 6px;
+    }
+
+    /* Yellow & Mint Marker Highlights */
+    .hl-yellow {
+      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.95) 2.4%, rgba(253, 224, 71, 0.85) 5.8%, rgba(254, 240, 138, 0.9) 93%, rgba(254, 240, 138, 0) 98%);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .hl-pink {
+      background-color: #ffe4e6;
+      border: 1.5px solid #fda4af;
+      color: #be123c;
+    }
+
+    .hl-gold-badge {
+      background-color: #fef08a;
+      border: 1.5px solid #facc15;
+      color: #854d0e;
+    }
+
+    .hl-green {
+      background-color: #dcfce7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #166534;
+    }
+
+    /* Sticky Note / Callout Box */
+    .sticky-box {
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--ink-blue);
+      border-radius: 16px;
+      box-shadow: 3px 3px 0px rgba(16, 42, 113, 0.15);
+    }
+
+    .diagram-card {
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1.8px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Handwritten Table Styling */
+    .hand-table th {
+      background-color: #102a71;
+      color: #ffffff;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+    }
+    .hand-table td, .hand-table th {
+      border: 1.5px solid #94a3b8;
+      padding: 8px 12px;
+      line-height: 1.45;
+    }
+    .hand-table tr:nth-child(even) td {
+      background-color: rgba(241, 245, 249, 0.75);
+    }
+
+    /* Print Optimizations */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body class="py-4 px-2 sm:px-6">
+
+  <!-- Top Floating Toolbar (Hidden on Print) -->
+  <div class="no-print max-w-4xl mx-auto mb-4 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-3 h-3 rounded-full bg-amber-400"></span>
+      <span class="font-sans text-sm font-semibold tracking-wide">DU B.Com. (Hons.) / DSC — Business Laws Revision &amp; Exam Solutions</span>
+    </div>
+
+    <!-- Quick Jump & Print Controls -->
+    <div class="flex flex-wrap items-center gap-2 font-sans text-xs">
+      <select id="unitFilter" onchange="filterSection(this.value)" class="bg-slate-800 text-white border border-slate-600 rounded-lg px-2.5 py-1.5 focus:outline-none">
+        <option value="all">Show All Sections (Complete)</option>
+        <option value="unit2">Unit II: Discharge &amp; Remedies (Featured)</option>
+        <option value="q1">Q1: True/False, Fraud vs Misrep, Contracts</option>
+        <option value="q2">Q2: Acceptance, Consideration &amp; Cases</option>
+        <option value="q3">Q3: Bailment, Agency &amp; LLP Notes</option>
+        <option value="q4">Q4: Sale of Goods, Caveat Emptor &amp; Cases</option>
+        <option value="q5">Q5: LLP Formation, Designated Partners &amp; Conversion</option>
+      </select>
+      <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-3.5 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        Print / Save PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Ruled Notebook Sheet -->
+  <main class="notebook-sheet max-w-4xl mx-auto rounded-2xl pt-8 pb-14 pl-9 pr-4 sm:pl-20 sm:pr-10">
+
+    <!-- ========================================================= -->
+    <!-- HEADER BANNER (Exact style from screenshot)               -->
+    <!-- ========================================================= -->
+    <header class="sticky-box p-4 sm:p-6 mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-dashed border-sky-300">
+        <span class="hl-pink font-sans text-xs sm:text-sm font-bold px-3 py-0.5 rounded-md uppercase tracking-wider">
+          UNIT I – V • COMPLETE NOTES &amp; Q.P. 7503
+        </span>
+        <span class="hl-gold-badge font-sans text-xs sm:text-sm font-bold px-3 py-0.5 rounded-md">
+          B.Com. (Prog.) / B.Com. (Hons.) — DU SOL / DSC
+        </span>
+      </div>
+
+      <div class="text-center">
+        <h1 class="hand-title text-2xl sm:text-4xl uppercase leading-snug">
+          <span class="wavy-orange">BUSINESS LAWS &amp; DISCHARGE OF CONTRACTS</span>
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg mt-3 leading-normal">
+          Complete Handwritten Exam Revision Notes • Sections 1 to 238, Sale of Goods Act 1930 &amp; LLP Act 2008 • Flowcharts &amp; Solved Paper (UPC: 2412091102)
+        </p>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: UNIT II FEATURED (Matches Screenshot Layout)   -->
+    <!-- ========================================================= -->
+    <section data-section="unit2" class="mb-10">
+      <h2 class="hand-heading text-2xl sm:text-3xl mb-3">
+        2.1 – 2.3 Meaning &amp; Modes of Discharge of a Contract
+      </h2>
+
+      <p class="text-lg sm:text-xl mb-5">
+        <strong class="text-slate-900">Meaning of Discharge:</strong> Discharge of a contract means
+        <span class="hl-yellow">termination of the contractual relationship</span> between the parties—i.e., when the rights and obligations created by the contract come to an end.
+      </p>
+
+      <!-- Diagram 2.1: 7 Modes of Discharge Flowchart (Exact Replica of Screenshot Concept) -->
+      <div class="diagram-card p-4 sm:p-6 mb-6">
+        <p class="text-center text-sm sm:text-base font-bold text-slate-700 underline mb-4">
+          Diagram 2.1: 7 Modes of Discharge of a Contract
+        </p>
+
+        <!-- Root Pill -->
+        <div class="flex justify-center">
+          <div class="bg-[#102a71] text-white hand-title text-lg sm:text-2xl px-6 py-2 rounded-xl shadow-md tracking-wide">
+            DISCHARGE OF CONTRACT
+          </div>
+        </div>
+
+        <!-- Connector Lines (Desktop) -->
+        <div class="hidden md:block">
+          <div class="mx-auto w-0.5 h-5 bg-slate-600"></div>
+          <div class="mx-auto w-[90%] h-0.5 bg-slate-600"></div>
+        </div>
+
+        <!-- 7 Branch Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-2.5 mt-3 md:mt-0 text-sm leading-snug">
+          <!-- 1. Performance -->
+          <div class="flex flex-col items-center">
+            <div class="hidden md:block w-0.5 h-4 bg-slate-600"></div>
+            <div class="w-full h-full rounded-xl border-2 border-emerald-500 bg-emerald-50/70 p-2.5">
+              <div class="font-bold text-emerald-800 text-base">1. Performance</div>
+              <div class="text-xs text-slate-600 mb-1">(Secs. 37–38)</div>
+              <ul class="list-disc pl-4 text-xs text-slate-800 space-y-0.5">
+                <li>Actual</li>
+                <li>Attempted (Tender)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 2. Agreement -->
+          <div class="flex flex-col items-center">
+            <div class="hidden md:block w-0.5 h-4 bg-slate-600"></div>
+            <div class="w-full h-full rounded-xl border-2 border-amber-500 bg-amber-50/70 p-2.5">
+              <div class="font-bold text-amber-800 text-base">2. Agreement</div>
+              <div class="text-xs text-slate-600 mb-1">(Secs. 62–64)</div>
+              <ul class="list-disc pl-4 text-xs text-slate-800 space-y-0.5">
+                <li>Novation</li>
+                <li>Rescission</li>
+                <li>Alteration</li>
+                <li>Remission</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 3. Lapse of Time -->
+          <div class="flex flex-col items-center">
+            <div class="hidden md:block w-0.5 h-4 bg-slate-600"></div>
+            <div class="w-full h-full rounded-xl border-2 border-blue-500 bg-blue-50/70 p-2.5">
+              <div class="font-bold text-blue-800 text-base">3. Lapse of Time</div>
+              <div class="text-xs text-slate-600 mb-1">(Limitation Act)</div>
+              <ul class="list-disc pl-4 text-xs text-slate-800 space-y-0.5">
+                <li>3 yrs for debt/breach</li>
+                <li>Remedy barred</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 4. Operation of Law -->
+          <div class="flex flex-col items-center">
+            <div class="hidden md:block w-0.5 h-4 bg-slate-600"></div>
+            <div class="w-full h-full rounded-xl border-2 border-pink-500 bg-pink-50/70 p-2.5">
+              <div class="font-bold text-pink-800 text-base">4. Operation of Law</div>
+              <ul class="list-disc pl-4 text-xs text-slate-800 space-y-0.5 mt-1">
+                <li>Death (personal)</li>
+                <li>Insolvency</li>
+                <li>Merger</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 5. Material Alteration -->
+          <div class="flex flex-col items-center">
+            <div class="hidden md:block w-0.5 h-4 bg-slate-600"></div>
+            <div class="w-full h-full rounded-xl border-2 border-purple-500 bg-purple-50/70 p-2.5">
+              <div class="font-bold text-purple-800 text-base">5. Material Alteration</div>
+              <ul class="list-disc pl-4 text-xs text-slate-800 space-y-0.5 mt-1">
+                <li>Written doc altered without consent</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 6. Supervening Impossibility -->
+          <div class="flex flex-col items-center">
+            <div class="hidden md:block w-0.5 h-4 bg-slate-600"></div>
+            <div class="w-full h-full rounded-xl border-2 border-cyan-500 bg-cyan-50/70 p-2.5">
+              <div class="font-bold text-cyan-800 text-base">6. Supervening Impossibility</div>
+              <div class="text-xs text-slate-600 mb-1">(Section 56)</div>
+              <ul class="list-disc pl-4 text-xs text-slate-800 space-y-0.5">
+                <li>Destruction</li>
+                <li>War / Law change</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 7. Breach of Contract -->
+          <div class="flex flex-col items-center">
+            <div class="hidden md:block w-0.5 h-4 bg-slate-600"></div>
+            <div class="w-full h-full rounded-xl border-2 border-rose-500 bg-rose-50/70 p-2.5">
+              <div class="font-bold text-rose-800 text-base">7. Breach of Contract</div>
+              <ul class="list-disc pl-4 text-xs text-slate-800 space-y-0.5 mt-1">
+                <li>Actual Breach</li>
+                <li>Anticipatory (Sec. 39)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Remedies Quick Diagram -->
+      <div class="diagram-card p-4 text-lg">
+        <p class="font-bold text-[#102a71] mb-1">Remedies for Breach of Contract (Secs. 73–75):</p>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-center text-sm leading-snug">
+          <div class="p-2 rounded-lg bg-amber-100/80 border border-amber-400"><strong>1. Rescission</strong><br/>(Sec. 39 &amp; 75)</div>
+          <div class="p-2 rounded-lg bg-sky-100/80 border border-sky-400"><strong>2. Damages</strong><br/>(Sec. 73 — <em>Hadley v. Baxendale</em>)</div>
+          <div class="p-2 rounded-lg bg-emerald-100/80 border border-emerald-400"><strong>3. Quantum Meruit</strong><br/>(As much as earned)</div>
+          <div class="p-2 rounded-lg bg-purple-100/80 border border-purple-400"><strong>4. Specific Performance</strong><br/>(Specific Relief Act)</div>
+          <div class="p-2 rounded-lg bg-rose-100/80 border border-rose-400"><strong>5. Injunction</strong><br/>(Negative covenant)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUESTION 1: EXAM SOLUTIONS (UPC 2412091102)               -->
+    <!-- ========================================================= -->
+    <section data-section="q1" class="mb-10 page-break">
+      <h2 class="hand-heading text-2xl sm:text-3xl mb-4">
+        Question 1 — Solved Exam Answers (18 Marks)
+      </h2>
+
+      <!-- Q1(a) -->
+      <div class="mb-6">
+        <h3 class="text-xl font-bold text-[#102a71] mb-2">1(a) State with reasons whether True or False (3 × 4 = 12 Marks):</h3>
+        <div class="space-y-3 text-lg">
+          <div class="diagram-card p-3.5">
+            <p><strong>(i) "A void contract is void-ab-initio."</strong> → <span class="hl-pink px-2 py-0.5 rounded font-bold">FALSE</span></p>
+            <p class="mt-1"><strong>Reason [Secs. 2(g) &amp; 2(j)]:</strong> A <span class="hl-yellow">void contract [Sec. 2(j)]</span> was valid and enforceable when made, but ceases to be enforceable later due to supervening impossibility (Sec. 56) or change in law. It is a <strong>void agreement [Sec. 2(g)]</strong> that is <em>void-ab-initio</em> (e.g., minor's agreement — <em>Mohori Bibee v. Dharmodas Ghose</em>).</p>
+          </div>
+
+          <div class="diagram-card p-3.5">
+            <p><strong>(ii) "Consideration need not be adequate."</strong> → <span class="hl-green font-bold">TRUE</span></p>
+            <p class="mt-1"><strong>Reason [Sec. 2(d) &amp; Expl. 2 to Sec. 25]:</strong> Law requires consideration to be <span class="hl-yellow">real and of some value</span>, not equal in market value. Under Explanation 2 to Sec. 25, an agreement with free consent is not void merely because consideration is inadequate (though inadequacy may help assess free consent).</p>
+          </div>
+
+          <div class="diagram-card p-3.5">
+            <p><strong>(iii) "A contract cannot be discharged due to strikes, lockouts or civil disorders."</strong> → <span class="hl-green font-bold">TRUE</span></p>
+            <p class="mt-1"><strong>Reason [Section 56]:</strong> Strikes, lockouts, and commercial hardships cause difficulty or expense, <span class="hl-yellow">not physical or legal impossibility</span> (<em>Jacobs v. Credit Lyonnais</em>). Unless covered by an express <em>force majeure</em> clause, the promisor is not discharged.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q1(b) Table -->
+      <div class="mb-6">
+        <h3 class="text-xl font-bold text-[#102a71] mb-2">1(b) Distinguish between Fraud [Sec. 17] and Misrepresentation [Sec. 18] (6 Marks):</h3>
+        <div class="overflow-x-auto">
+          <table class="hand-table w-full text-base sm:text-lg border-collapse">
+            <thead>
+              <tr>
+                <th class="w-1/4 text-left">Basis</th>
+                <th class="w-3/8 text-left">Fraud (Sec. 17)</th>
+                <th class="w-3/8 text-left">Misrepresentation (Sec. 18)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Intention</strong></td>
+                <td><span class="hl-yellow">Deliberate/wilful intention</span> to deceive the other party (<em>Derry v. Peek</em>).</td>
+                <td><strong>No intention to deceive</strong>; false statement made innocently believing it to be true.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Damages</strong></td>
+                <td>Aggrieved party can <strong>rescind AND sue for damages</strong>.</td>
+                <td>Aggrieved party can <strong>only rescind</strong> (no damages).</td>
+              </tr>
+              <tr>
+                <td><strong>3. Means of Truth</strong></td>
+                <td>Contract remains voidable even if party had means to discover truth (except fraudulent silence).</td>
+                <td><strong>Not voidable</strong> if party had means of discovering truth with ordinary diligence (Sec. 19 Exc.).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Criminal Liability</strong></td>
+                <td>May amount to cheating under criminal law.</td>
+                <td>Purely a civil wrong; no criminal liability.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Q1(c) & 1(d) OR Section -->
+      <div class="diagram-card p-4 text-lg">
+        <h3 class="text-xl font-bold text-[#102a71] mb-2">OR — 1(c) True/False &amp; 1(d) Contracts by Enforceability:</h3>
+        <ul class="space-y-2 mb-3">
+          <li><strong>1(c)(i) "A voidable contract cannot be enforced in court."</strong> → <span class="hl-pink px-2 rounded font-bold">FALSE</span>. Under <strong>Sec. 2(i)</strong>, it is enforceable at the option of the aggrieved party until rescinded.</li>
+          <li><strong>1(c)(ii) "Fraud is a willful misrepresentation of facts."</strong> → <span class="hl-green font-bold">TRUE</span>. Under <strong>Sec. 17</strong>, active/intentional misstatement with intent to deceive constitutes fraud.</li>
+          <li><strong>1(c)(iii) "Objective of damages is to punish defaulter."</strong> → <span class="hl-pink px-2 rounded font-bold">FALSE</span>. Under <strong>Sec. 73</strong>, damages are <span class="hl-yellow">compensatory, not punitive</span> (except breach of promise to marry &amp; wrongful dishonour of cheque).</li>
+        </ul>
+        <p class="font-bold text-[#102a71]">1(d) 5 Kinds of Contracts by Enforceability:</p>
+        <p>(1) <strong>Valid Contract [Sec. 10]</strong> (all essentials met); (2) <strong>Void Agreement [Sec. 2(g)]</strong> (void-ab-initio); (3) <strong>Void Contract [Sec. 2(j)]</strong> (becomes unenforceable later); (4) <strong>Voidable Contract [Sec. 2(i)]</strong> (valid until repudiated by aggrieved party); (5) <strong>Illegal &amp; Unenforceable Contracts</strong> (illegal taints collateral deals; unenforceable lacks technical formality like stamp/registration).</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUESTION 2: ACCEPTANCE, CONSIDERATION & CASE LAWS         -->
+    <!-- ========================================================= -->
+    <section data-section="q2" class="mb-10 page-break">
+      <h2 class="hand-heading text-2xl sm:text-3xl mb-4">
+        Question 2 — Acceptance, Consideration &amp; Case Studies (18 Marks)
+      </h2>
+
+      <!-- 2(a) Acceptance -->
+      <div class="mb-5 text-lg">
+        <h3 class="text-xl font-bold text-[#102a71]">2(a) Acceptance [Sec. 2(b)] &amp; Legal Rules (12 Marks):</h3>
+        <p class="mb-2"><strong>Definition [Sec. 2(b)]:</strong> <em>"When the person to whom the proposal is made signifies his assent thereto, the proposal is said to be accepted. A proposal, when accepted, becomes a promise."</em></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base leading-snug">
+          <div class="diagram-card p-3"><strong>1. By Offeree Only:</strong> Specific offer by offeree (<em>Boulton v. Jones</em>); general offer by anyone fulfilling terms (<em>Carlill v. Carbolic Smoke Ball Co.</em>).</div>
+          <div class="diagram-card p-3"><strong>2. Absolute &amp; Unqualified [Sec. 7(1)]:</strong> Mirror image rule. Conditional acceptance = <strong>counter-offer</strong> (<em>Hyde v. Wrench</em>).</div>
+          <div class="diagram-card p-3"><strong>3. Prescribed/Usual Mode [Sec. 7(2)]:</strong> Must follow prescribed manner or usual/reasonable manner.</div>
+          <div class="diagram-card p-3"><strong>4. Communicated to Offeror:</strong> Mental acceptance is invalid (<em>Brogden v. Metropolitan Rly.</em>; <em>Powell v. Lee</em>).</div>
+          <div class="diagram-card p-3"><strong>5. Silence ≠ Acceptance:</strong> Offeror cannot impose silence as acceptance (<em>Felthouse v. Bindley</em>).</div>
+          <div class="diagram-card p-3"><strong>6. Within Reasonable Time [Sec. 6]:</strong> Before offer lapses or is revoked (<em>Ramsgate Victoria Hotel</em>).</div>
+        </div>
+      </div>
+
+      <!-- 2(b) & 2(d) Case Studies Side by Side -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 text-lg">
+        <div class="sticky-box p-4">
+          <span class="hl-pink text-xs font-sans font-bold px-2 py-0.5 rounded">CASE 2(b) • 6 MARKS</span>
+          <h4 class="font-bold text-[#102a71] text-xl mt-1">Rahul &amp; The Thief (Stifling Prosecution)</h4>
+          <p class="text-base leading-snug mt-1"><strong>Provision:</strong> <strong>Section 23</strong> (Unlawful Consideration — Opposed to Public Policy).</p>
+          <p class="text-base leading-snug mt-1"><strong>Analysis:</strong> Dropping criminal prosecution for a non-compoundable offence (theft) in exchange for returning stolen goods amounts to <span class="hl-yellow">stifling prosecution</span>, which is against public policy.</p>
+          <p class="text-base leading-snug mt-1 font-bold text-rose-700">Conclusion: Agreement is VOID. Rahul cannot enforce this contract to recover the items.</p>
+        </div>
+
+        <div class="sticky-box p-4">
+          <span class="hl-pink text-xs font-sans font-bold px-2 py-0.5 rounded">CASE 2(d) • 6 MARKS</span>
+          <h4 class="font-bold text-[#102a71] text-xl mt-1">Anuj &amp; Tarun (Summoned Witness)</h4>
+          <p class="text-base leading-snug mt-1"><strong>Provision:</strong> <strong>Section 23</strong> &amp; <strong>Section 2(d)</strong> (Interference with Administration of Justice).</p>
+          <p class="text-base leading-snug mt-1"><strong>Analysis:</strong> Paying ₹50,000 to a summoned witness to abstain from trial obstructs justice and violates a public legal duty (<em>Collins v. Godefroy</em>).</p>
+          <p class="text-base leading-snug mt-1 font-bold text-rose-700">Conclusion: Agreement is VOID. Tarun cannot recover ₹50,000 from Anuj.</p>
+        </div>
+      </div>
+
+      <!-- 2(c) Consideration -->
+      <div class="diagram-card p-4 text-lg">
+        <h3 class="text-xl font-bold text-[#102a71]">OR — 2(c) Consideration [Sec. 2(d)] &amp; Legal Rules (12 Marks):</h3>
+        <p class="text-base leading-snug mt-1"><strong>Quid pro quo ("Something in return"):</strong> (1) Moves at <strong>desire of promisor</strong> (<em>Durga Prasad v. Baldeo</em>); (2) May move from <strong>promisee or any other person</strong> (<em>Chinaya v. Ramayya</em>); (3) May be <strong>past, present, or future</strong>; (4) Need <strong>not be adequate</strong> (Expl. 2 to Sec. 25); (5) Must be <strong>real &amp; lawful</strong> (Sec. 23); (6) Must go beyond an existing public/contractual duty.</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUESTION 3: BAILMENT, AGENCY & LLP SHORT NOTES            -->
+    <!-- ========================================================= -->
+    <section data-section="q3" class="mb-10 page-break">
+      <h2 class="hand-heading text-2xl sm:text-3xl mb-4">
+        Question 3 — Bailment, Agency &amp; LLP Notes (18 Marks)
+      </h2>
+
+      <!-- 3(a) Bailment -->
+      <div class="diagram-card p-4 mb-5 text-lg">
+        <h3 class="text-xl font-bold text-[#102a71]">3(a) Bailment [Sec. 148] — Duties &amp; Rights of Bailor (12 Marks):</h3>
+        <p class="text-base leading-snug mb-3"><strong>Definition [Sec. 148]:</strong> Delivery of goods by one person (Bailor) to another (Bailee) for some purpose, upon a contract that they shall, when the purpose is accomplished, be returned or disposed of according to bailor's directions.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base leading-snug">
+          <div class="bg-amber-50/80 p-3 rounded-xl border border-amber-300">
+            <h4 class="font-bold text-amber-900 underline mb-1">Duties of Bailor:</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Disclose known faults [Sec. 150]:</strong> Mandatory in gratuitous bailment; in bailment for reward, liable even if unaware (<em>Hyman v. Nye</em>).</li>
+              <li><strong>Bear extraordinary expenses [Sec. 158]:</strong> All necessary expenses in gratuitous; extraordinary expenses in non-gratuitous bailment.</li>
+              <li><strong>Indemnify for premature termination [Sec. 159]</strong> of gratuitous bailment.</li>
+              <li><strong>Indemnify for defective title [Sec. 164]</strong> &amp; <strong>receive back goods</strong> on time.</li>
+            </ul>
+          </div>
+          <div class="bg-sky-50/80 p-3 rounded-xl border border-sky-300">
+            <h4 class="font-bold text-sky-900 underline mb-1">Rights of Bailor:</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Enforce bailee's duties</strong> of reasonable care [Sec. 151] &amp; no unauthorized mixing [Secs. 155–157].</li>
+              <li><strong>Terminate bailment on inconsistent act [Sec. 153]</strong> (voidable at bailor's option).</li>
+              <li><strong>Demand return of goods</strong> at any time in gratuitous bailment [Sec. 159] or on expiry [Sec. 160].</li>
+              <li><strong>Right to increase/accretion [Sec. 163]</strong> &amp; <strong>sue third parties [Sec. 180]</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3(c) Agent Rights & Duties -->
+      <div class="diagram-card p-4 mb-5 text-lg">
+        <h3 class="text-xl font-bold text-[#102a71]">OR — 3(c) Duties &amp; Rights of an Agent [Secs. 211–225] (12 Marks):</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base leading-snug mt-2">
+          <div>
+            <p class="font-bold text-emerald-800 underline">Duties of Agent:</p>
+            <p>(1) Follow principal's directions/custom [Sec. 211 — <em>Lilley v. Doubleday</em>]; (2) Act with reasonable skill &amp; diligence [Sec. 212]; (3) Render proper accounts [Sec. 213]; (4) Communicate in difficulty [Sec. 214]; (5) Not deal on own account / make secret profit [Secs. 215–216]; (6) Pay sums received [Sec. 218]; (7) Not delegate authority [Sec. 190].</p>
+          </div>
+          <div>
+            <p class="font-bold text-purple-800 underline">Rights of Agent:</p>
+            <p>(1) Right of <strong>Retainer</strong> for advances, expenses &amp; remuneration [Sec. 217]; (2) Right to <strong>Remuneration</strong> on completion [Sec. 219]; (3) Right of <strong>Particular Lien</strong> [Sec. 221]; (4) Right to <strong>Indemnity</strong> for lawful acts [Sec. 222] &amp; acts in good faith [Sec. 223]; (5) Compensation for injury by principal's neglect [Sec. 225].</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3(b) & 3(d) LLP Short Notes -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base leading-snug">
+        <div class="sticky-box p-3.5">
+          <h4 class="font-bold text-[#102a71]">3(b)(i) Extent of Partner's Liability [Secs. 27–30]</h4>
+          <p>Limited to <strong>agreed contribution</strong> [Sec. 28(1)]. Not personally liable for other partners' wrongful acts [Sec. 28(2)]. <strong>Exception:</strong> Unlimited liability in case of <strong>fraud</strong> [Sec. 30].</p>
+        </div>
+        <div class="sticky-box p-3.5">
+          <h4 class="font-bold text-[#102a71]">3(b)(ii) Whistle-Blowing [Sec. 31, LLP Act]</h4>
+          <p>Court/NCLT may <strong>reduce or waive penalty</strong> against a partner/employee providing useful info leading to conviction/investigation [Sec. 31(1)], and protects them from dismissal/harassment [Sec. 31(2)].</p>
+        </div>
+        <div class="sticky-box p-3.5">
+          <h4 class="font-bold text-[#102a71]">3(d)(i) Partner as Agent of LLP [Sec. 26]</h4>
+          <p>Every partner is an agent of the <strong>LLP, NOT of other partners</strong> (no mutual agency). LLP not bound if partner lacks authority and third party knows it [Sec. 27(1)].</p>
+        </div>
+        <div class="sticky-box p-3.5">
+          <h4 class="font-bold text-[#102a71]">3(d)(ii) Change of LLP Name [Secs. 17–19]</h4>
+          <p>Voluntary change per LLP Agreement + filing <strong>Form 5</strong> within 30 days [Sec. 19]. Compulsory change within <strong>3 months</strong> on Central Govt. direction if identical/resembling existing name/trademark [Sec. 17].</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUESTION 4: SALE OF GOODS ACT, 1930                       -->
+    <!-- ========================================================= -->
+    <section data-section="q4" class="mb-10 page-break">
+      <h2 class="hand-heading text-2xl sm:text-3xl mb-4">
+        Question 4 — Sale of Goods Act, 1930 &amp; Case Laws (18 Marks)
+      </h2>
+
+      <!-- 4(a) Sale vs Agreement to Sell -->
+      <div class="mb-5">
+        <h3 class="text-xl font-bold text-[#102a71] mb-2">4(a) Contract of Sale [Sec. 4(1)] &amp; Sale vs. Agreement to Sell (6 Marks):</h3>
+        <div class="overflow-x-auto">
+          <table class="hand-table w-full text-base border-collapse">
+            <thead>
+              <tr>
+                <th>Basis</th>
+                <th>Sale [Sec. 4(3)]</th>
+                <th>Agreement to Sell [Sec. 4(3)]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Transfer of Ownership</strong></td>
+                <td>Passes <strong>immediately</strong> to buyer (Executed).</td>
+                <td>Passes at a <strong>future time</strong> / on condition (Executory).</td>
+              </tr>
+              <tr>
+                <td><strong>Risk of Loss [Sec. 26]</strong></td>
+                <td>Passes immediately to <strong>Buyer</strong> (<em>Res perit domino</em>).</td>
+                <td>Remains with <strong>Seller</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Buyer's Breach</strong></td>
+                <td>Seller can sue for <strong>price</strong> [Sec. 55].</td>
+                <td>Seller can sue only for <strong>damages</strong> [Sec. 56].</td>
+              </tr>
+              <tr>
+                <td><strong>Seller's Insolvency</strong></td>
+                <td>Buyer recovers specific goods from Official Receiver.</td>
+                <td>Buyer claims only rateable dividend for money paid.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4(b) & 4(d) Case Studies -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div class="sticky-box p-4">
+          <span class="hl-gold-badge text-xs font-sans font-bold px-2 py-0.5 rounded">CASE 4(b) • 12 MARKS</span>
+          <h4 class="font-bold text-[#102a71] text-xl mt-1">Neha &amp; Hair Dye Allergy (Caveat Emptor)</h4>
+          <p class="text-base leading-snug mt-1"><strong>Provision:</strong> <strong>Section 16(1)</strong> — Implied Condition as to Quality or Fitness (<em>Priest v. Last</em>).</p>
+          <p class="text-base leading-snug mt-1"><strong>Analysis:</strong> Neha disclosed her specific chemical allergy and relied on the chemist's skill/judgment. Selling dye with that chemical breached Sec. 16(1). <span class="hl-yellow">Caveat Emptor does NOT apply.</span> Neha can claim refund + damages.</p>
+          <p class="text-base leading-snug mt-1"><strong>Exceptions to Caveat Emptor:</strong> Fitness for purpose [Sec. 16(1)]; Merchantable quality [Sec. 16(2)]; Trade usage [Sec. 16(3)]; Sale by description [Sec. 15]; Sale by sample [Sec. 17]; Fraud/concealment.</p>
+        </div>
+
+        <div class="sticky-box p-4">
+          <span class="hl-gold-badge text-xs font-sans font-bold px-2 py-0.5 rounded">CASE 4(d) • 12 MARKS</span>
+          <h4 class="font-bold text-[#102a71] text-xl mt-1">Radha &amp; Two Wheat Parcels (Sale by Sample)</h4>
+          <p class="text-base leading-snug mt-1"><strong>Provision:</strong> <strong>Section 17(2)(b)</strong> &amp; Landmark Case <strong><em>Lorymer v. Smith</em> (1822)</strong>.</p>
+          <p class="text-base leading-snug mt-1"><strong>Analysis:</strong> Buyer has an implied condition to have a reasonable opportunity to compare the <strong>entire bulk</strong> with the sample. Refusing to show the 2nd parcel breaches this condition. <span class="hl-yellow">Yes, Radha is justified in rescinding the entire contract.</span></p>
+          <p class="text-base leading-snug mt-1"><strong>7 Implied Conditions:</strong> Title [14(a)], Description [15], Sample [17], Sample + Description [15], Fitness [16(1)], Merchantability [16(2)], Wholesomeness (food).</p>
+        </div>
+      </div>
+
+      <!-- 4(c) Property -->
+      <div class="diagram-card p-4 text-base leading-snug">
+        <h3 class="text-xl font-bold text-[#102a71]">OR — 4(c) 'Property' [Sec. 2(11)] &amp; Importance of Transfer Time (6 Marks):</h3>
+        <p><strong>Property [Sec. 2(11)]:</strong> Means <em>general property</em> (absolute ownership), not merely a special/possessory property. <strong>Why timing matters:</strong> (1) Risk follows ownership [Sec. 26]; (2) Right to sue third parties; (3) Seller's right to sue for price [Sec. 55]; (4) Rights of Official Receiver upon insolvency.</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUESTION 5: LLP ACT, 2008                                 -->
+    <!-- ========================================================= -->
+    <section data-section="q5" class="page-break">
+      <h2 class="hand-heading text-2xl sm:text-3xl mb-4">
+        Question 5 — Limited Liability Partnership Act, 2008 (18 Marks)
+      </h2>
+
+      <!-- 5(a) Formation Flowchart -->
+      <div class="diagram-card p-4 mb-5">
+        <h3 class="text-xl font-bold text-[#102a71] mb-2">5(a) LLP Formation &amp; Registration Process [Secs. 11–14 &amp; 23] (12 Marks):</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-center text-sm leading-snug mb-3">
+          <div class="p-2.5 rounded-xl bg-blue-50 border-2 border-blue-400">
+            <strong class="text-blue-900">Step 1</strong><br/>Obtain Class-3 <strong>DSC &amp; DPIN</strong> [Sec. 7(6)]
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-50 border-2 border-amber-400">
+            <strong class="text-amber-900">Step 2</strong><br/>Reserve Name via <strong>RUN-LLP</strong> [Sec. 16]
+          </div>
+          <div class="p-2.5 rounded-xl bg-purple-50 border-2 border-purple-400">
+            <strong class="text-purple-900">Step 3</strong><br/>File <strong>Form FiLLiP</strong> + Subscriber Sheet [Sec. 11]
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border-2 border-emerald-400">
+            <strong class="text-emerald-900">Step 4</strong><br/>RoC issues <strong>Cert. of Incorp. (Form 16)</strong> [Sec. 12]
+          </div>
+          <div class="p-2.5 rounded-xl bg-rose-50 border-2 border-rose-400">
+            <strong class="text-rose-900">Step 5</strong><br/>File <strong>LLP Agreement (Form 3)</strong> in 30 days [Sec. 23]
+          </div>
+        </div>
+        <p class="text-base leading-snug"><strong>Key Documents Filed:</strong> (1) Incorporation Document (Form FiLLiP); (2) Subscriber's Sheet (min. 2 subscribers, witnessed by CA/CS/CMA/Advocate); (3) Compliance Statement [Sec. 11(1)(c)]; (4) Prior consent of Designated Partners; (5) Registered office proof (utility bill + rent deed/NOC); (6) ID &amp; address proofs of partners.</p>
+      </div>
+
+      <!-- 5(b), 5(c), 5(d) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-base leading-snug">
+        <div class="sticky-box p-3.5">
+          <h4 class="font-bold text-[#102a71]">5(b) Designated Partners [Secs. 7–9]</h4>
+          <p class="mt-1">Responsible for statutory compliance &amp; penalties [Sec. 8]. <strong>Eligibility:</strong> Min. <strong>2 individuals</strong>; at least <strong>1 resident in India</strong> (≥ 120 days stay in FY); must hold <strong>DPIN</strong> &amp; give prior consent (Form 4 within 30 days). Vacancy filled in 30 days, else all partners deemed DPs [Sec. 9].</p>
+        </div>
+
+        <div class="sticky-box p-3.5">
+          <h4 class="font-bold text-[#102a71]">OR — 5(c) Pvt. Co. → LLP [Sec. 56 &amp; 3rd Sch.]</h4>
+          <p class="mt-1"><strong>Conditions:</strong> No subsisting security interest on assets + LLP partners = exact shareholders. <strong>Process:</strong> File <strong>Form 18</strong> + FiLLiP + Auditor-certified Statement of Assets/Liabilities + Creditor consents → RoC issues <strong>Form 19</strong> → Inform RoC in <strong>Form 14</strong> within 15 days. Company dissolves &amp; assets vest automatically.</p>
+        </div>
+
+        <div class="sticky-box p-3.5">
+          <h4 class="font-bold text-[#102a71]">5(d) Cessation of Partner [Sec. 24]</h4>
+          <p class="mt-1"><strong>Modes:</strong> Per LLP Agreement; <strong>30 days' written notice</strong>; or automatic on death, dissolution, unsound mind, or insolvency. <strong>Consequences:</strong> Liable to 3rd parties until notice to RoC (Form 4); past liabilities remain; entitled to capital + accumulated profits; no right to interfere in management.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Filter sections interactively on screen without affecting Print View
+    function filterSection(selected) {
+      const sections = document.querySelectorAll('section[data-section]');
+      sections.forEach(sec => {
+        if (selected === 'all' || sec.getAttribute('data-section') === selected) {
+          sec.style.display = 'block';
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
