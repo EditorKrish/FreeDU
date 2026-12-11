@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One-Shot Master Exam Notes - Business Laws (Units 1 to 5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Handwritten & Clean Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-blue: #163269;
+      --ink-black: #1e293b;
+      --ink-red: #b91c1c;
+      --ink-green: #15803d;
+      --ink-purple: #6d28d9;
+      --rule-line: #cbd5e1;
+      --margin-red: #fca5a5;
+    }
+
+    body {
+      background: #e2e8f0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ruled Notebook Sheet Styling */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 54px, var(--margin-red) 54px, var(--margin-red) 56px, transparent 56px),
+        repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      background-size: 100% 100%, 100% 32px;
+      line-height: 32px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .notebook-sheet {
+        background-image:
+          linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+      }
+    }
+
+    /* Handwritten Headings */
+    .hand-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+
+    .ink-blue { color: #163269; }
+    .ink-red { color: #b91c1c; }
+    .ink-green { color: #15803d; }
+    .ink-purple { color: #6d28d9; }
+
+    /* Highlighter Pen Effects */
+    .hl-yellow {
+      background-color: #fef08a;
+      padding: 0 2px;
+      border-bottom: 2px solid #eab308;
+    }
+
+    .hl-pink {
+      background-color: #fbcfe8;
+      padding: 0 2px;
+      border-bottom: 2px solid #ec4899;
+    }
+
+    .hl-green {
+      background-color: #bbf7d0;
+      padding: 0 2px;
+      border-bottom: 2px solid #22c55e;
+    }
+
+    .hl-blue {
+      background-color: #bfdbfe;
+      padding: 0 2px;
+      border-bottom: 2px solid #3b82f6;
+    }
+
+    /* Sticky Note Card */
+    .sticky-note {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(-0.3deg);
+    }
+
+    /* Handwritten Table */
+    .hand-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.92);
+      font-size: 0.96rem;
+      line-height: 1.4;
+    }
+
+    .hand-table th {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 1.5px solid #64748b;
+      padding: 7px 9px;
+      text-align: left;
+    }
+
+    .hand-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 6px 9px;
+      vertical-align: top;
+    }
+
+    .hand-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Single Centered Watermark Overlay (Active during Print) */
+    .watermark-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .notebook-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 12mm 12mm 12mm 18mm !important;
+      }
+      .watermark-layer {
+        display: flex !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200">
+
+  <!-- Single Centered Watermark Overlay (Active during Print) -->
+  <div id="watermarkOverlay" class="watermark-layer" aria-hidden="true">
+    <svg width="560" height="440" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.14; transform: rotate(-22deg);">
+      <g transform="translate(190, 12) scale(0.9)">
+        <polygon points="100,12 182,42 100,72 18,42" fill="#0A2540"/>
+        <path d="M54,58 L54,84 Q100,98 146,84 L146,58 L100,76 Z" fill="#0A2540"/>
+        <line x1="168" y1="47" x2="168" y2="76" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="78" r="5.5" fill="#F97316"/>
+        <polygon points="168,81 160,104 176,104" fill="#F97316"/>
+        <path d="M22,84 Q62,84 86,98 L86,184 Q58,172 22,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M178,84 Q138,84 114,98 L114,184 Q142,172 178,172 Z" fill="none" stroke="#0A2540" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M8,100 L8,188 Q58,188 100,206 Q142,188 192,188 L192,100" fill="none" stroke="#0B63B8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="62" y="102" width="76" height="10" rx="5" fill="#0B63B8"/>
+        <rect x="70" y="115" width="60" height="8" rx="4" fill="#0B63B8"/>
+        <line x1="80" y1="126" x2="80" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="100" y1="126" x2="100" y2="190" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="126" x2="120" y2="180" stroke="#0B63B8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <text x="280" y="268" text-anchor="middle" font-family="'Fredoka', 'Kalam', sans-serif" font-size="68" font-weight="700" fill="#0A2540" letter-spacing="4">FreeDU</text>
+      <text x="280" y="330" text-anchor="middle" font-family="'Patrick Hand', monospace" font-size="42" font-weight="700" fill="#0B63B8" letter-spacing="5">2412091102 BL</text>
+    </svg>
+  </div>
+
+  <!-- MAIN HANDWRITTEN NOTEBOOK CONTAINER -->
+  <main id="notesContainer" class="max-w-5xl mx-auto my-5 sm:my-7 rounded-2xl notebook-sheet pl-9 pr-4 sm:pl-20 sm:pr-10 py-8 text-[18px] sm:text-[19.5px]">
+
+    <!-- Top Notebook Header Box -->
+    <div class="border-2 border-blue-900 rounded-xl p-4 sm:p-5 bg-blue-50/80 mb-7 avoid-break">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-blue-300 pb-2 mb-2">
+        <span class="text-sm font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-md border border-red-300">One-Shot 90-Mark Exam Guide • Units 1 to 5</span>
+        <span class="text-sm font-bold text-blue-900 bg-yellow-200 px-3 py-0.5 rounded-md border border-amber-400">B.Com (Prog.) / B.Com (Hons.) Sem-I • DSC-2</span>
+      </div>
+      <h1 class="hand-title text-3xl sm:text-4xl text-center underline decoration-wavy decoration-amber-500 my-1">
+        BUSINESS LAWS — ALL 5 UNITS ONE-SHOT MASTER NOTES
+      </h1>
+      <p class="text-center text-slate-700 text-base sm:text-lg mt-1">
+        Aligned with DU SOL SLM PDF (Lessons 1–9) &amp; One-Shot Marathon • Guaranteed Exam Questions, Sections, Distinctions &amp; Case Laws
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- EXAM PAPER PATTERN & WEIGHTAGE BLUEPRINT                  -->
+    <!-- ========================================================= -->
+    <section class="mb-8 avoid-break">
+      <div class="bg-indigo-50/90 border-2 border-indigo-400 rounded-xl p-4">
+        <h2 class="hand-title text-2xl ink-purple underline mb-2">DU Semester-I Exam Blueprint (90 Marks Theory Paper — 5 Compulsory Questions with Internal Choice)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-[16.5px]">
+          <div class="bg-white p-2.5 rounded-lg border border-indigo-200">
+            <span class="font-bold ink-blue block">Q1. Unit I (18 Marks)</span>
+            Indian Contract Act, 1872 (Lesson 1: Offer, Minor, Consideration, Free Consent, Void/Wager)
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-indigo-200">
+            <span class="font-bold ink-green block">Q2. Unit II (18 Marks)</span>
+            Discharge &amp; Remedies (Lessons 2–3: Frustration Sec. 56, Damages Sec. 73, Contingent &amp; Quasi)
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-indigo-200">
+            <span class="font-bold ink-purple block">Q3. Unit III (18 Marks)</span>
+            Special Contracts (Lesson 4: Indemnity vs. Guarantee, Surety Rights, Bailment/Pledge, Agency)
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-indigo-200">
+            <span class="font-bold ink-red block">Q4. Unit IV (18 Marks)</span>
+            Sale of Goods Act, 1930 (Lessons 5–6: Conditions/Warranties, Caveat Emptor, Nemo Dat, Unpaid Seller)
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-indigo-200">
+            <span class="font-bold ink-blue block">Q5. Unit V (18 Marks)</span>
+            LLP Act, 2008 (Lessons 7–9: LLP vs. Partnership/Co., Incorp., Designated Partners, Small LLP, Conversion)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- UNIT I: INDIAN CONTRACT ACT, 1872 (LESSON 1)              -->
+    <!-- ========================================================= -->
+    <section class="mb-8">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        UNIT I: The Indian Contract Act, 1872 (Lesson 1 • Sections 1–30)
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3 text-[17px]">
+        <!-- Q1 -->
+        <div class="bg-amber-50/90 border border-amber-400 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-red text-lg">★ Sure-Shot Q1: "All contracts are agreements, but all agreements are not contracts." (Secs. 2(e), 2(h) &amp; 10)</p>
+          <p class="mt-1">
+            • <strong>Agreement [Sec. 2(e)]</strong> = Offer [2(a)] + Acceptance [2(b)]. Wider genus; includes social, domestic &amp; moral agreements.<br/>
+            • <strong>Contract [Sec. 2(h)]</strong> = Agreement + <span class="hl-yellow font-bold">Enforceability by Law</span> (Intention to create legal obligations + Sec. 10 essentials).<br/>
+            • <strong>Cases:</strong> <em>Balfour v. Balfour (1919)</em> (domestic husband-wife allowance not enforceable); <em>Merrit v. Merrit (1970)</em> (separated spouses' agreement IS enforceable); <em>Rose &amp; Frank Co. v. Crompton Bros.</em> (Honour Pledge Clause).
+          </p>
+        </div>
+
+        <!-- Q2 -->
+        <div class="bg-white/95 border border-blue-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">★ Sure-Shot Q2: Offer vs. Invitation to Offer &amp; Postal Rules (Secs. 3–9)</p>
+          <p class="mt-1">
+            • <strong>Offer vs. Invitation:</strong> Offer is final willingness to be bound; Invitation invites offers (catalogues, price tags in shop — <em>Pharmaceutical Society v. Boots</em>; lowest price quote — <em>Harvey v. Facey</em>; auction notice — <em>Harris v. Nickerson</em>).<br/>
+            • <strong>General Offer:</strong> Accepted by performing conditions (<em>Carlill v. Carbolic Smoke Ball Co.</em>). Cannot accept an unknown offer (<em>Lalman Shukla v. Gauri Dutt</em>). Silence ≠ acceptance (<em>Felthouse v. Bindley</em>).<br/>
+            • <strong>Postal Rule (Secs. 4–5):</strong> Acceptance complete vs. proposer when <em>posted</em>; vs. acceptor when <em>received</em>. Revocation of offer valid before posting of acceptance.
+          </p>
+        </div>
+
+        <!-- Q3 -->
+        <div class="bg-rose-50/90 border border-rose-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-red text-lg">★ Sure-Shot Q3: Law Relating to Minor's Agreements (Secs. 11 &amp; 68)</p>
+          <p class="mt-1">
+            • <strong>Void Ab Initio:</strong> <em>Mohori Bibee v. Dharmodas Ghose (1903)</em> — completely void from beginning; Secs. 64 &amp; 65 do not apply.<br/>
+            • <strong>Key Rules:</strong> (1) Can be a <em>promisee/beneficiary</em>; (2) <em>No ratification</em> at age 18; (3) <em>No estoppel</em> for age misrepresentation; (4) <em>Restitution</em> (Sec. 33, SRA) applies ONLY to traceable goods/money; (5) <strong>Necessaries (Sec. 68):</strong> Minor's <em>estate</em> (never minor personally) is liable for necessaries suited to his condition in life; (6) Can be admitted to partnership benefits (Sec. 30, Partnership Act) &amp; act as agent (Sec. 184).
+          </p>
+        </div>
+
+        <!-- Q4 -->
+        <div class="bg-emerald-50/90 border border-emerald-400 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-green text-lg">★ Sure-Shot Q4: "No Consideration, No Contract" (Sec. 25) &amp; Privity</p>
+          <p class="mt-1">
+            • <strong>Exceptions to Sec. 25:</strong> (1) <em>Natural Love &amp; Affection [Sec. 25(1)]</em> — written, registered, near relation, love/affection (<em>Rajlukhy Dabee case</em>); (2) <em>Past Voluntary Service [Sec. 25(2)]</em>; (3) <em>Time-Barred Debt [Sec. 25(3)]</em> — written &amp; signed; (4) Completed gift, Agency (Sec. 185), Remission (Sec. 63), Charity liability incurred (<em>Kedarnath v. Gorie Mohammad</em>).<br/>
+            • <strong>Privity Rule:</strong> Stranger to <em>consideration</em> CAN sue in India (<em>Chinnaya v. Ramayya</em>); Stranger to <em>contract</em> CANNOT sue (<em>Dunlop v. Selfridge</em>), except Trust, Marriage/Family settlement, Acknowledgement, Assignment, Agency.
+          </p>
+        </div>
+      </div>
+
+      <!-- Free Consent & Void/Wager Summary -->
+      <div class="bg-white/95 border border-slate-300 rounded-xl p-3.5 avoid-break text-[17px]">
+        <p class="font-bold ink-purple">★ Sure-Shot Q5 &amp; Q6: Free Consent (Secs. 14–22) &amp; Expressly Void / Wagering Agreements (Secs. 24–30):</p>
+        <p>
+          • <strong>Voidable (Secs. 19 &amp; 19A):</strong> <em>Coercion (Sec. 15)</em> [physical/IPC threat, even by/against stranger]; <em>Undue Influence (Sec. 16)</em> [mental/fiduciary dominance between parties]; <em>Fraud (Sec. 17)</em> [intentional deceit + damages; silence ≠ fraud unless duty to speak]; <em>Misrepresentation (Sec. 18)</em> [innocent false statement; no damages]. <strong>Mistake:</strong> Bilateral fact (Sec. 20) → <em>Void</em>; Unilateral fact (Sec. 22) &amp; Indian law (Sec. 21) → <em>Valid</em>.<br/>
+          • <strong>Expressly Void:</strong> Restraint of marriage (Sec. 26), Restraint of trade (Sec. 27 — exceptions: goodwill sale, partnership), Restraint of legal proceedings (Sec. 28 — exception: arbitration), Uncertain meaning (Sec. 29), <strong>Wager (Sec. 30)</strong> [mutual gain/loss on uncertain event; void, not illegal—collateral transactions valid except in MH &amp; GJ; horse race ≥ ₹500 is valid].
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- UNIT II: DISCHARGE, CONTINGENT & QUASI (LESSONS 2 & 3)    -->
+    <!-- ========================================================= -->
+    <section class="mb-8">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        UNIT II: Discharge of Contract, Contingent &amp; Quasi Contracts (Lessons 2 &amp; 3)
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3 text-[17px]">
+        <div class="sticky-note p-3.5 rounded-xl avoid-break">
+          <p class="font-bold ink-red text-lg">★ Sure-Shot Q7: Supervening Impossibility / Doctrine of Frustration (Sec. 56)</p>
+          <p class="mt-1">
+            Contract valid when made becomes <span class="hl-yellow font-bold">VOID [Sec. 2(j)]</span> due to unforeseen post-contractual impossibility:<br/>
+            • <strong>Applies (Discharged):</strong> (1) Destruction of subject-matter (<em>Taylor v. Caldwell</em>); (2) Failure of ultimate purpose (<em>Krell v. Henry</em>); (3) Death/illness in personal skill contract (<em>Robinson v. Davison</em>); (4) Change of law; (5) Outbreak of war.<br/>
+            • <strong>Does NOT Apply:</strong> Commercial hardship/price rise, longer route (<em>Tsakiroglou case</em>), third-party default, strikes/lock-outs, self-induced impossibility. <strong>Sec. 65:</strong> Benefit received under void contract must be restored!
+          </p>
+        </div>
+
+        <div class="bg-blue-50/90 border border-blue-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">★ Sure-Shot Q8: Modes of Discharge &amp; Remedies for Breach (Secs. 39, 62–64, 73–75)</p>
+          <p class="mt-1">
+            • <strong>Discharge by Agreement (Secs. 62–63):</strong> <em>Novation</em> (new contract/parties), <em>Alteration</em> (terms modified, same parties), <em>Rescission</em> (cancellation), <em>Remission</em> (accepting lesser sum — Sec. 63).<br/>
+            • <strong>Anticipatory Breach (Sec. 39):</strong> Repudiation before due date; promisee may sue at once (<em>Hochster v. De La Tour</em>) or wait (<em>Avery v. Bowden</em>).<br/>
+            • <strong>Remedies:</strong> (1) Rescission (Sec. 75); (2) <strong>Damages (Sec. 73 — <em>Hadley v. Baxendale</em>):</strong> Ordinary + Special (if communicated); NO remote damages; Vindictive only in breach of marriage promise &amp; wrongful cheque dishonour; <strong>Sec. 74:</strong> Reasonable compensation up to named penalty/liquidated damages; (3) <em>Quantum Meruit</em>; (4) Specific Performance; (5) Injunction (<em>Lumley v. Wagner</em>).
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-emerald-50/90 border border-emerald-400 rounded-xl p-3.5 avoid-break text-[17px]">
+        <p class="font-bold ink-green text-lg">★ Sure-Shot Q9: Contingent Contracts (Secs. 31–36) &amp; Quasi Contracts (Secs. 68–72)</p>
+        <p>
+          • <strong>Contingent Contract (Sec. 31):</strong> Contract to do/not do something if a <em>collateral uncertain future event</em> happens/does not happen (e.g., Insurance). Rules: Happening (Sec. 32), Non-happening (Sec. 33), Conduct of living person (Sec. 34), Fixed time [Sec. 35(1)&(2)], Impossible event → Void ab initio (Sec. 36).<br/>
+          • <strong>Quasi Contracts (Secs. 68–72 — Unjust Enrichment, <em>Moses v. Macferlan</em>):</strong> (1) <strong>Sec. 68:</strong> Necessaries to incapable person (estate liable); (2) <strong>Sec. 69:</strong> Payment by interested person of money another is bound by law to pay (<em>Exall v. Partridge</em>); (3) <strong>Sec. 70:</strong> Non-gratuitous lawful act enjoyed by other (<em>B.K. Mondal case</em>); (4) <strong>Sec. 71:</strong> Finder of lost goods (same duty as bailee; right to sell under Sec. 169 if perishable or charges ≥ <strong>2/3rd value</strong>); (5) <strong>Sec. 72:</strong> Money/goods delivered by mistake (fact or law — <em>Kanhaiya Lal case</em>) or coercion.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- UNIT III: SPECIAL CONTRACTS (LESSON 4)                    -->
+    <!-- ========================================================= -->
+    <section class="mb-8">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        UNIT III: Special Contracts — Indemnity, Guarantee, Bailment, Pledge &amp; Agency (Lesson 4)
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[17px]">
+        <div class="bg-white/95 border border-purple-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-purple text-lg">★ Sure-Shot Q10: Indemnity (Sec. 124) vs. Guarantee (Sec. 126) &amp; Surety's Rights</p>
+          <p class="mt-1">
+            • <strong>Indemnity:</strong> 2 parties (Indemnifier &amp; Indemnity-holder), 1 contract, primary liability, begins when liability becomes absolute (<em>Gajanan Moreshwar case</em>).<br/>
+            • <strong>Guarantee:</strong> 3 parties (Surety, Principal Debtor, Creditor), 3 contracts, secondary liability (co-extensive — Sec. 128). <strong>Continuing Guarantee (Sec. 129):</strong> Revoked for future by notice (Sec. 130) or death (Sec. 131).<br/>
+            • <strong>Surety's Rights:</strong> Subrogation (Sec. 140), Indemnity (Sec. 145), Benefit of Creditor's Securities (Sec. 141), Equal contribution from Co-sureties (Secs. 146–147).<br/>
+            • <strong>Discharge of Surety:</strong> Variance in terms without consent (Sec. 133), Release of debtor (Sec. 134), Giving time (Sec. 135), Loss of security (Sec. 141).
+          </p>
+        </div>
+
+        <div class="bg-amber-50/90 border border-amber-400 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-blue text-lg">★ Sure-Shot Q11: Bailment (Sec. 148), Pledge (Sec. 172) &amp; Agency (Secs. 182–238)</p>
+          <p class="mt-1">
+            • <strong>Bailment vs. Pledge:</strong> Bailment is delivery of movable goods for <em>any purpose</em> to be returned; Pledge (Pawnor/Pawnee) is bailment as <em>security for a debt</em> (Pawnee can sell on default after reasonable notice — Sec. 176). <strong>General Lien (Sec. 171):</strong> Only Bankers, Factors, Wharfingers, Attorneys &amp; Policy-brokers.<br/>
+            • <strong>Agency:</strong> Creation by Express/Implied agreement, Necessity, Ratification (Secs. 196–200), Operation of law. <strong>Sub-Agent (Sec. 191)</strong> works under original agent; <strong>Substituted Agent (Sec. 194)</strong> becomes direct agent of Principal. <strong>Agency Coupled with Interest (Sec. 202)</strong> is <em>irrevocable</em>. Personal liability of agent under Sec. 230 (foreign principal, undisclosed principal, incompetent principal).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- UNIT IV: THE SALE OF GOODS ACT, 1930 (LESSONS 5 & 6)      -->
+    <!-- ========================================================= -->
+    <section class="mb-8">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        UNIT IV: The Sale of Goods Act, 1930 (Lessons 5 &amp; 6 • Sections 1–64)
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[17px]">
+        <div class="sticky-note p-3.5 rounded-xl avoid-break">
+          <p class="font-bold ink-red text-lg">★ Sure-Shot Q12: Condition vs. Warranty (Sec. 12) &amp; Caveat Emptor (Sec. 16)</p>
+          <p class="mt-1">
+            • <strong>Sale vs. Agreement to Sell (Sec. 4):</strong> Immediate transfer of ownership + risk (<em>Res perit domino</em>, Sec. 26) + suit for price (Sec. 55) vs. Future transfer + risk with seller + suit for damages (Sec. 56).<br/>
+            • <strong>Condition [Sec. 12(2)] vs. Warranty [Sec. 12(3)]:</strong> Essential to main purpose (right to repudiate + damages) vs. Collateral (damages only). Implied Condition as to Title [Sec. 14(a) — <em>Rowland v. Divall</em>].<br/>
+            • <strong>Caveat Emptor ("Let the Buyer Beware" — Sec. 16):</strong> 7 Exceptions: Fitness for purpose [16(1) — <em>Priest v. Last</em>; patent name proviso — <em>Baldry v. Marshall</em>], Merchantable quality [16(2)], Sample (Sec. 17), Sample + Description (Sec. 15), Trade usage [16(3)], Fraud, Wholesomeness (<em>Frost v. Aylesbury</em>).
+          </p>
+        </div>
+
+        <div class="bg-pink-50/90 border border-pink-300 rounded-xl p-3.5 avoid-break">
+          <p class="font-bold ink-purple text-lg">★ Sure-Shot Q13: "Nemo Dat Quod Non Habet" (Secs. 27–30) &amp; Unpaid Seller (Secs. 45–54)</p>
+          <p class="mt-1">
+            • <strong>Nemo Dat (Sec. 27):</strong> Non-owner cannot give better title, EXCEPT: (1) Estoppel, (2) Mercantile Agent (<em>Folkes v. King</em>), (3) Joint Owner (Sec. 28), (4) Possession under Voidable Contract before rescission (Sec. 29 — <em>Phillips v. Brooks</em>), (5) Seller in possession [30(1)], (6) Buyer in possession [30(2)], (7) Unpaid Seller resale [54(3)], (8) Finder/Pawnee/Official Receiver.<br/>
+            • <strong>Unpaid Seller (Sec. 45):</strong> Against Goods: (1) <em>Lien (Secs. 47–49)</em> [retain possession; even if solvent]; (2) <em>Stoppage in Transit (Secs. 50–52)</em> [regain from carrier; ONLY if buyer insolvent]; (3) <em>Resale (Sec. 54)</em> [notice needed unless perishable]. Against Buyer: Suit for Price (55), Damages (56), Interest (61).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- UNIT V: THE LLP ACT, 2008 (LESSONS 7, 8 & 9)              -->
+    <!-- ========================================================= -->
+    <section class="mb-6">
+      <h2 class="hand-title text-2xl sm:text-3xl border-b-2 border-blue-800 inline-block mb-3">
+        UNIT V: The Limited Liability Partnership Act, 2008 (Lessons 7, 8 &amp; 9)
+      </h2>
+
+      <div class="bg-blue-50/90 border-2 border-blue-400 rounded-xl p-4 avoid-break text-[17px]">
+        <p class="font-bold ink-blue text-lg mb-1">★ Sure-Shot Q14 &amp; Q15: Hybrid Features, Comparisons, Designated Partners, Small LLP &amp; Conversion</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            • <strong>Hybrid Nature &amp; Features (Secs. 3–7):</strong> Body corporate, separate legal entity, perpetual succession, limited liability, min. 2 partners (no max limit), business for profit ONLY, <strong>no mutual agency</strong> (partner is agent of LLP only, not other partners — Sec. 26).<br/>
+            • <strong>LLP vs. Partnership vs. Company:</strong> Partnership has no separate entity, unlimited liability, max 50 partners, mutual agency; Company separates ownership &amp; management, min 2/7 members; LLP blends both!<br/>
+            • <strong>Incorporation (Secs. 11–16):</strong> DSC &amp; DPIN → Name reservation (RUN-LLP, <strong>3 months</strong>) → Form FiLLiP → Certificate within <strong>14 days</strong> → LLP Agreement in <strong>Form 3 within 30 days</strong> (else First Schedule applies).
+          </div>
+          <div>
+            • <strong>Designated Partners (Secs. 7–10):</strong> Min. <strong>2 individuals</strong>; at least <strong>1 Resident in India</strong> (stay ≥ <strong>120 days</strong>); DPIN mandatory; responsible for statutory compliance &amp; penalties.<br/>
+            • <strong>Extent of Liability (Secs. 27–30):</strong> Innocent partner NOT liable for another partner's fraud/wrongful act; <strong>Sec. 30:</strong> Unlimited liability for fraudulent intent; <strong>Sec. 6:</strong> Personal liability if partners &lt; 2 for &gt; 6 months.<br/>
+            • <strong>Small LLP [Sec. 2(1)(ta) — 2021 Amendment]:</strong> Contribution ≤ <span class="hl-yellow font-bold">₹25 Lakhs</span> AND Turnover ≤ <span class="hl-yellow font-bold">₹40 Lakhs</span> (50% reduced penalties under Sec. 76A).<br/>
+            • <strong>Conversion (Secs. 55–58):</strong> Partnership Firm (Form 17, Sch. II), Private Co. (Form 18, Sch. III), Unlisted Public Co. (Form 18, Sch. IV) → LLP. <strong>Foreign LLP (Sec. 59):</strong> Form 27 within 30 days + 2 authorized reps in India.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Exam Checklist Footer -->
+    <footer class="mt-5 pt-3 border-t-2 border-dashed border-slate-400 flex flex-wrap justify-between items-center text-sm text-slate-600 avoid-break">
+      <span><strong>Final Exam Mantra:</strong> Always structure answers as: <em>(1) Relevant Section &amp; Provision → (2) Landmark Case Law → (3) Application to Facts → (4) Clear Conclusion!</em></span>
+      <span class="font-bold ink-blue">Complete One-Shot Exam Sheet (Units 1–5)</span>
+    </footer>
+
+  </main>
+</body>
+</html>
