@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit I - Lesson 2: Accounting Standards | Handwritten Notes</title>
+    <!-- Google Fonts for authentic handwritten look + clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'hand-title': ['"Caveat"', 'cursive'],
+                        'hand-body': ['"Kalam"', 'cursive'],
+                        'hand-note': ['"Patrick Hand"', 'cursive'],
+                        'ui': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#fdfbf7',
+                        'paper-dark': '#f4efe6',
+                        ink: '#1e293b',
+                        'ink-blue': '#1d4ed8',
+                        'ink-red': '#dc2626',
+                        'ink-green': '#15803d',
+                        'hl-yellow': '#fef08a',
+                        'hl-pink': '#fbcfe8',
+                        'hl-blue': '#bae6fd',
+                        'hl-green': '#bbf7d0',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Paper & Handwritten Styles */
+        body {
+            background-color: #e5e0d8;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Realistic Lined Notebook Sheet */
+        .notebook-sheet {
+            background-color: #fdfbf7;
+            background-image: 
+                linear-gradient(90deg, transparent 54px, #fca5a5 54px, #fca5a5 56px, transparent 56px),
+                linear-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 100% 34px;
+            box-shadow: 
+                0 1px 1px rgba(0,0,0,0.08),
+                0 10px 30px rgba(0,0,0,0.12),
+                inset 0 0 60px rgba(245, 238, 220, 0.6);
+            position: relative;
+        }
+
+        @media (max-width: 640px) {
+            .notebook-sheet {
+                background-image: 
+                    linear-gradient(90deg, transparent 28px, #fca5a5 28px, #fca5a5 30px, transparent 30px),
+                    linear-gradient(#e2e8f0 1px, transparent 1px);
+            }
+        }
+
+        /* Binder Holes */
+        .binder-holes {
+            position: absolute;
+            left: 16px;
+            top: 0;
+            bottom: 0;
+            width: 24px;
+            background-image: radial-gradient(circle at 12px 45px, #d6d3cd 9px, #a8a29e 10px, transparent 11px);
+            background-size: 24px 120px;
+            pointer-events: none;
+        }
+
+        @media (max-width: 640px) {
+            .binder-holes { display: none; }
+        }
+
+        /* Organic Hand-Drawn Highlighter Strokes */
+        .highlight-yellow {
+            background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.6) 5.8%, rgba(254, 240, 138, 0.9) 93%, rgba(254, 240, 138, 0.7) 96%, rgba(254, 240, 138, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .highlight-pink {
+            background: linear-gradient(104deg, rgba(251, 207, 232, 0) 0.9%, rgba(251, 207, 232, 1) 2.4%, rgba(251, 207, 232, 0.7) 93%, rgba(251, 207, 232, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .highlight-blue {
+            background: linear-gradient(104deg, rgba(186, 230, 253, 0) 0.9%, rgba(186, 230, 253, 1) 2.4%, rgba(186, 230, 253, 0.7) 93%, rgba(186, 230, 253, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .highlight-green {
+            background: linear-gradient(104deg, rgba(187, 247, 208, 0) 0.9%, rgba(187, 247, 208, 1) 2.4%, rgba(187, 247, 208, 0.7) 93%, rgba(187, 247, 208, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        /* Hand-drawn Sketch Borders */
+        .sketch-box {
+            border: 2px solid #334155;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .sketch-box:hover {
+            transform: translateY(-3px) rotate(-0.4deg);
+            box-shadow: 4px 6px 0px rgba(30, 41, 59, 0.15);
+        }
+
+        /* Sticky Note Style */
+        .sticky-note {
+            background: #fef9c3;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.12);
+            transform: rotate(-1.2deg);
+            transition: transform 0.3s ease;
+            border-bottom-right-radius: 24px 6px;
+        }
+        .sticky-note:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animated SVG Paths */
+        .draw-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            transition: stroke-dashoffset 1.6s ease-in-out;
+        }
+        .visible .draw-path {
+            stroke-dashoffset: 0;
+        }
+
+        /* Interactive Flip Card */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #e5e0d8; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        /* Print optimization */
+        @media print {
+            body { background: white; }
+            .no-print { display: none !important; }
+            .notebook-sheet { box-shadow: none; border: none; }
+            .reveal-item { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-200 selection:text-slate-900">
+
+    <!-- Top Floating Study Toolbar -->
+    <header class="no-print sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-stone-300 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-100 border-2 border-slate-800 font-hand-title font-bold text-xl text-slate-900 shadow-sm">
+                    AS
+                </span>
+                <div>
+                    <p class="font-ui text-[11px] font-bold uppercase tracking-wider text-rose-600">DU B.Com (Prog./Hons.) • Sem I</p>
+                    <h1 class="font-hand-title text-xl sm:text-2xl font-bold text-slate-900 leading-none">Unit I • Lesson 2: Accounting Standards (AS & Ind AS)</h1>
+                </div>
+            </div>
+
+            <!-- Interactive Study Controls -->
+            <div class="flex items-center gap-2">
+                <button id="toggleHighlightBtn" class="font-ui text-xs font-semibold px-3 py-1.5 rounded-lg bg-yellow-200 hover:bg-yellow-300 border border-slate-700 text-slate-900 transition flex items-center gap-1.5 shadow-sm">
+                    <span>🖍️</span> <span id="hlBtnText">Highlighter: ON</span>
+                </button>
+                <button onclick="window.print()" class="font-ui text-xs font-semibold px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 border border-slate-700 text-slate-800 transition flex items-center gap-1.5 shadow-sm">
+                    <span>🖨️</span> <span class="hidden sm:inline">Print / PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Reading Progress Bar -->
+        <div class="w-full h-1 bg-stone-200">
+            <div id="readingProgress" class="h-full bg-gradient-to-r from-blue-600 via-emerald-500 to-amber-500 w-0 transition-all duration-150"></div>
+        </div>
+    </header>
+
+    <!-- Main Layout: Quick Jump Sidebar + Notebook Sheet -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-10 flex flex-col lg:flex-row gap-6 items-start">
+
+        <!-- Sticky Table of Contents (Index Tab) -->
+        <aside class="no-print w-full lg:w-64 lg:sticky lg:top-20 shrink-0 bg-paper rounded-2xl border-2 border-slate-800 p-4 shadow-md">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-stone-300 pb-2 mb-3">
+                <span class="font-hand-title text-2xl font-bold text-ink-blue">📑 Lesson 2 Index</span>
+                <span class="font-ui text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">12 Sections</span>
+            </div>
+            <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5 font-hand-note text-base">
+                <a href="#sec-intro" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">2.1-2.2 Meaning & Nature</a>
+                <a href="#sec-objectives" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">2.3-2.4 Objects & Need</a>
+                <a href="#sec-pros-cons" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">2.5-2.6 Benefits & Limits</a>
+                <a href="#sec-asb" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">2.7 ASB & Standard Setting</a>
+                <a href="#sec-scope" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">2.8 Scope & Compliance</a>
+                <a href="#sec-as-list" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">📋 List of 29 Indian AS</a>
+                <a href="#sec-global" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">2.9 IASB & IFRS</a>
+                <a href="#sec-indas" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">2.10 Convergence & Ind AS</a>
+                <a href="#sec-quiz" class="toc-link px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-ink-blue font-bold transition truncate">✍️ In-Text Practice Quiz</a>
+            </nav>
+        </aside>
+
+        <!-- Main Handwritten Notebook Container -->
+        <main class="notebook-sheet flex-1 w-full rounded-2xl border border-stone-300 pl-10 pr-5 sm:pl-20 sm:pr-10 py-8 sm:py-12 font-hand-body text-lg sm:text-[19px] leading-[34px]">
+            <div class="binder-holes"></div>
+
+            <!-- Notebook Header Banner -->
+            <div class="reveal-item border-b-2 border-slate-800 pb-5 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <div class="inline-block bg-sky-100 border border-sky-400 text-sky-900 font-ui text-xs font-bold px-3 py-0.5 rounded-full mb-2">
+                        UNIVERSITY OF DELHI • DSC-3 FINANCIAL ACCOUNTING
+                    </div>
+                    <h1 class="font-hand-title text-4xl sm:text-5xl font-bold text-ink-blue tracking-wide">
+                        UNIT I — LESSON 2
+                    </h1>
+                    <h2 class="font-hand-title text-2xl sm:text-3xl font-bold text-slate-800 mt-1">
+                        Accounting Standards (AS, IFRS & Ind AS)
+                    </h2>
+                </div>
+                <div class="sketch-box bg-amber-50 px-4 py-2 text-right shrink-0">
+                    <p class="font-hand-note text-sm text-slate-500">Course: B.Com (P) / (H)</p>
+                    <p class="font-hand-note text-base font-bold text-ink-red">Handwritten Study Notes</p>
+                </div>
+            </div>
+
+            <!-- 2.1 LEARNING OBJECTIVES -->
+            <section class="reveal-item mb-10">
+                <div class="sticky-note p-5 border border-amber-300 rounded-xl">
+                    <h3 class="font-hand-title text-2xl font-bold text-amber-900 flex items-center gap-2 mb-2">
+                        <span>🎯</span> 2.1 Learning Objectives
+                    </h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 font-hand-note text-lg text-slate-800">
+                        <li>✓ Meaning, nature & objectives of Accounting Standards</li>
+                        <li>✓ Benefits & limitations of Accounting Standards</li>
+                        <li>✓ Role of ICAI's Accounting Standards Board (ASB)</li>
+                        <li>✓ Complete list of Accounting Standards (AS 1 to AS 32)</li>
+                        <li>✓ International Financial Reporting Standards (IFRS)</li>
+                        <li>✓ Convergence of Indian AS with IFRS (Ind AS)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 2.2 INTRODUCTION & NATURE OF ACCOUNTING STANDARDS -->
+            <section id="sec-intro" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-4 flex items-center gap-2">
+                    <span class="text-ink-red">2.2</span> Meaning & Nature of Accounting Standards
+                </h2>
+
+                <div class="sketch-box bg-blue-50/70 p-5 border-ink-blue mb-5">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span class="font-ui text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded">Core Definition — Kohler</span>
+                        <span class="font-hand-note text-sm text-ink-red font-bold">★ Exam Favourite!</span>
+                    </div>
+                    <p class="mt-2 text-xl">
+                        <strong>Kohler:</strong> <em>"Accounting Standards are <span class="highlight-yellow font-bold">codes of conduct</span> imposed on accountants by <span class="highlight-green font-bold">custom, law or professional body</span>."</em>
+                    </p>
+                    <p class="mt-2 text-base text-slate-700">
+                        They are <strong>written policy documents</strong> issued by an expert accounting body or Government covering <strong>recognition, measurement, treatment, presentation, and disclosure</strong> of accounting transactions in financial statements.
+                    </p>
+                </div>
+
+                <!-- 5 Key Features of Nature -->
+                <h3 class="font-hand-title text-2xl font-bold text-slate-900 mb-3">📌 5 Key Points on Nature of Accounting Standards</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-base">
+                    <div class="sketch-box bg-white p-3.5">
+                        <strong class="text-ink-blue">1. Guidelines for Reliability:</strong> Provide norms to ensure financial statements are credible and reliable.
+                    </div>
+                    <div class="sketch-box bg-white p-3.5">
+                        <strong class="text-ink-blue">2. Bring Uniformity:</strong> Eliminate non-comparability by standardizing diverse accounting practices.
+                    </div>
+                    <div class="sketch-box bg-white p-3.5">
+                        <strong class="text-ink-blue">3. Best Possible Practice:</strong> Prescribe the preferred accounting treatment from available alternatives.
+                    </div>
+                    <div class="sketch-box bg-white p-3.5">
+                        <strong class="text-ink-blue">4. Boundaries of Operation:</strong> Define clear limits within which accountants must operate.
+                    </div>
+                    <div class="sketch-box bg-amber-50 p-3.5 sm:col-span-2">
+                        <strong class="text-ink-red">5. Law Prevails Over Standards:</strong> Accounting standards <strong>cannot override local statutes/laws</strong>. If a law conflicts with an AS, the law prevails!
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2.3 OBJECTIVES & 2.4 NEED FOR ACCOUNTING STANDARDS -->
+            <section id="sec-objectives" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-4">
+                    2.3 Objectives & 2.4 Need for Accounting Standards
+                </h2>
+
+                <!-- Visual SVG Flow Diagram -->
+                <div class="mb-6 p-4 bg-white/90 rounded-xl border-2 border-dashed border-slate-400">
+                    <p class="font-hand-title text-2xl font-bold text-center text-slate-800 mb-2">🎯 Core Objectives of Accounting Standards</p>
+                    <svg viewBox="0 0 720 190" class="w-full h-auto max-w-2xl mx-auto">
+                        <rect x="210" y="10" width="300" height="44" rx="12" fill="#dbeafe" stroke="#1e293b" stroke-width="2.5"/>
+                        <text x="360" y="38" text-anchor="middle" font-family="Caveat" font-size="24" font-weight="bold" fill="#1e293b">Accounting Standards</text>
+                        
+                        <path d="M 270 54 L 120 100" stroke="#dc2626" stroke-width="2.5" fill="none" class="draw-path"/>
+                        <path d="M 360 54 L 360 100" stroke="#dc2626" stroke-width="2.5" fill="none" class="draw-path"/>
+                        <path d="M 450 54 L 600 100" stroke="#dc2626" stroke-width="2.5" fill="none" class="draw-path"/>
+
+                        <rect x="15" y="102" width="210" height="72" rx="14" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
+                        <text x="120" y="132" text-anchor="middle" font-family="Kalam" font-size="17" font-weight="bold" fill="#1e293b">1. Standardise Practices</text>
+                        <text x="120" y="156" text-anchor="middle" font-family="Patrick Hand" font-size="15" fill="#334155">Remove diverse policies</text>
+
+                        <rect x="255" y="102" width="210" height="72" rx="14" fill="#bbf7d0" stroke="#1e293b" stroke-width="2.5"/>
+                        <text x="360" y="132" text-anchor="middle" font-family="Kalam" font-size="17" font-weight="bold" fill="#1e293b">2. Ensure Comparability</text>
+                        <text x="360" y="156" text-anchor="middle" font-family="Patrick Hand" font-size="15" fill="#334155">Inter-firm & Intra-firm</text>
+
+                        <rect x="495" y="102" width="210" height="72" rx="14" fill="#fbcfe8" stroke="#1e293b" stroke-width="2.5"/>
+                        <text x="600" y="132" text-anchor="middle" font-family="Kalam" font-size="17" font-weight="bold" fill="#1e293b">3. Enhance Credibility</text>
+                        <text x="600" y="156" text-anchor="middle" font-family="Patrick Hand" font-size="15" fill="#334155">True & Fair view for users</text>
+                    </svg>
+                </div>
+
+                <div class="sketch-box bg-white p-5">
+                    <h3 class="font-hand-title text-2xl font-bold text-slate-900 mb-2">💡 Why Do We Need Accounting Standards? (4 Reasons)</h3>
+                    <ul class="space-y-1.5 text-base">
+                        <li><strong>1. True & Fair View:</strong> Ensures financial statements present an honest, unbiased picture of profits and financial position.</li>
+                        <li><strong>2. Uniformity in Presentation:</strong> Makes it easy to compare financial statements of different companies across industries.</li>
+                        <li><strong>3. Globalisation & MNCs:</strong> Helps domestic and multinational enterprises raise capital across global markets.</li>
+                        <li><strong>4. Complex Transactions:</strong> Provides clear rules for modern transactions (leases, amalgamations, intangible assets, derivatives).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 2.5 BENEFITS & 2.6 LIMITATIONS -->
+            <section id="sec-pros-cons" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-4">
+                    2.5 Benefits vs. 2.6 Limitations of Accounting Standards
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Benefits -->
+                    <div class="sketch-box bg-green-50/80 p-5 border-ink-green">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-green border-b border-green-300 pb-1 mb-3">
+                            ✅ 5 Key Benefits
+                        </h3>
+                        <ul class="space-y-2 text-base">
+                            <li><strong>1. Eliminates Confusion:</strong> Reduces ambiguity caused by multiple accounting methods (e.g., inventory valuation).</li>
+                            <li><strong>2. Facilitates Comparison:</strong> Enables reliable intra-firm and inter-firm comparisons.</li>
+                            <li><strong>3. Prevents Manipulation:</strong> Curbs creative accounting and window dressing by management.</li>
+                            <li><strong>4. Assists Auditors:</strong> Gives auditors a clear benchmark to verify whether accounts show a <em>true and fair view</em>.</li>
+                            <li><strong>5. Investor Confidence:</strong> Mandates disclosure of key accounting policies even beyond statutory rules.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Limitations -->
+                    <div class="sketch-box bg-rose-50/80 p-5 border-ink-red">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-red border-b border-rose-300 pb-1 mb-3">
+                            ❌ 4 Key Limitations
+                        </h3>
+                        <ul class="space-y-2 text-base">
+                            <li><strong>1. Rigidity:</strong> Restricts accountants from choosing alternative methods better suited to a unique business.</li>
+                            <li><strong>2. Difficult Choice:</strong> Selecting one universal standard among competing alternatives is hard and sometimes arbitrary.</li>
+                            <li><strong>3. Cannot Override Statute:</strong> Bound by national laws; must be framed within existing legal limits.</li>
+                            <li><strong>4. Time-Consuming & Costly:</strong> Setting and updating standards takes long consultations and compliance costs.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2.7 ACCOUNTING STANDARDS BOARD (ASB) & STANDARD SETTING PROCESS -->
+            <section id="sec-asb" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-3">
+                    🏛️ 2.7 Accounting Standards Board (ASB) & Process in India
+                </h2>
+
+                <div class="sketch-box bg-amber-50 p-5 mb-6">
+                    <p class="text-lg">
+                        The <strong>Institute of Chartered Accountants of India (ICAI)</strong> constituted the <span class="highlight-yellow font-bold">Accounting Standards Board (ASB) on 21st April, 1977</span> to harmonise diverse accounting policies in India.
+                    </p>
+                    <p class="text-base mt-2 text-slate-700">
+                        <strong>Composition of ASB:</strong> Includes ICAI Council members + representatives from <strong>MCA, CBDT, CBIC, CAG, SEBI, RBI, CII, FICCI, ASSOCHAM, ICSI, ICMAI</strong>, and academic institutions (UGC/IIMs).
+                    </p>
+                </div>
+
+                <!-- 7-Step Standard Setting Flowchart -->
+                <h3 class="font-hand-title text-2xl font-bold text-slate-900 mb-3">🔄 7-Step Standard Setting Procedure of ASB</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-base">
+                    <div class="sketch-box bg-white p-3">
+                        <span class="font-ui text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">Step 1</span>
+                        <p class="font-bold mt-1">Identify Broad Areas</p>
+                        <p class="text-sm text-slate-600">ASB selects topics needing standards & sets priority.</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <span class="font-ui text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">Step 2</span>
+                        <p class="font-bold mt-1">Study Groups</p>
+                        <p class="text-sm text-slate-600">Constitutes study groups to prepare preliminary drafts.</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <span class="font-ui text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">Step 3</span>
+                        <p class="font-bold mt-1">Dialogue with Bodies</p>
+                        <p class="text-sm text-slate-600">Holds discussions with Govt, public sector & industry.</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <span class="font-ui text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">Step 4</span>
+                        <p class="font-bold mt-1">Exposure Draft (ED)</p>
+                        <p class="text-sm text-slate-600">Issues draft for public & ICAI member comments.</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <span class="font-ui text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">Step 5</span>
+                        <p class="font-bold mt-1">Finalise Draft</p>
+                        <p class="text-sm text-slate-600">Incorporates public feedback & submits to ICAI Council.</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <span class="font-ui text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">Step 6</span>
+                        <p class="font-bold mt-1">ICAI Council Review</p>
+                        <p class="text-sm text-slate-600">Council modifies (in consultation with ASB) & approves.</p>
+                    </div>
+                    <div class="sketch-box bg-green-100 p-3 sm:col-span-2">
+                        <span class="font-ui text-xs font-bold bg-green-700 text-white px-2 py-0.5 rounded">Step 7 (Final)</span>
+                        <p class="font-bold mt-1 text-ink-green">Issuance of Standard</p>
+                        <p class="text-sm text-slate-800">Issued under authority of ICAI Council (and notified by MCA on NFRA recommendation for companies).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2.8 SCOPE & COMPLIANCE OF ACCOUNTING STANDARDS -->
+            <section id="sec-scope" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-3">
+                    ⚖️ 2.8 Scope & Compliance (Companies Act, 2013)
+                </h2>
+                <div class="sketch-box bg-white p-5 space-y-2 text-base">
+                    <p>• Standards apply to <strong>general purpose financial statements</strong> (Balance Sheet, P&L Statement, Cash Flow Statement & Notes) of commercial, industrial, and business enterprises.</p>
+                    <p>• Under <span class="highlight-blue font-bold">Section 129 & Section 133 of the Companies Act, 2013</span>, every company must comply with Accounting Standards notified by the Central Government (MCA) in consultation with <strong>NFRA</strong> (National Financial Reporting Authority).</p>
+                    <p>• <strong>Auditor's Duty (Sec 143):</strong> Statutory auditors must report whether financial statements comply with applicable AS. Any deviation and its financial impact must be disclosed.</p>
+                    <p class="text-ink-red font-hand-note text-lg">★ Note: Charitable/religious organisations with NO commercial activity are exempt from mandatory AS compliance.</p>
+                </div>
+            </section>
+
+            <!-- COMPLETE LIST OF ACCOUNTING STANDARDS IN INDIA -->
+            <section id="sec-as-list" class="reveal-item mb-12 scroll-mt-24">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue">
+                        📋 Accounting Standards Issued by ICAI (AS 1 – AS 32)
+                    </h2>
+                    <span class="font-ui text-xs font-bold bg-rose-100 text-rose-800 px-3 py-1 rounded-full">
+                        29 Active Standards (AS 6, 8 & 30-32 Withdrawn)
+                    </span>
+                </div>
+
+                <!-- Interactive Search Filter for AS Table -->
+                <div class="no-print mb-3">
+                    <input type="text" id="asSearchInput" placeholder="🔍 Quick filter AS by number or name (e.g., Inventory, AS 10, Revenue)..." class="w-full font-ui text-sm px-4 py-2 rounded-xl border-2 border-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+                </div>
+
+                <div class="overflow-x-auto sketch-box bg-white p-2 max-h-[430px] overflow-y-auto">
+                    <table class="w-full text-left border-collapse text-base" id="asTable">
+                        <thead class="sticky top-0 bg-amber-100 border-b-2 border-slate-800 font-hand-title text-xl z-10">
+                            <tr>
+                                <th class="p-2.5 w-24">AS No.</th>
+                                <th class="p-2.5">Title / Subject Matter</th>
+                                <th class="p-2.5 w-32">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-200 text-sm sm:text-base" id="asTableBody">
+                            <!-- Populated cleanly via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 2.9 INTERNATIONAL ACCOUNTING STANDARDS (IASB & IFRS) -->
+            <section id="sec-global" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-4">
+                    🌍 2.9 International Accounting Standards (IASC, IASB & IFRS)
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="sketch-box bg-sky-50 p-4">
+                        <span class="font-ui text-xs font-bold bg-sky-200 text-sky-900 px-2 py-0.5 rounded">1973 – 2001</span>
+                        <h3 class="font-hand-title text-2xl font-bold text-slate-900 mt-1">IASC & IAS</h3>
+                        <p class="text-base mt-1"><strong>International Accounting Standards Committee (IASC)</strong> was formed on <strong>29th June, 1973</strong> (HQ: London) by accounting bodies of 9 countries (including ICAI India). It issued <strong>41 IAS</strong>.</p>
+                    </div>
+                    <div class="sketch-box bg-indigo-50 p-4">
+                        <span class="font-ui text-xs font-bold bg-indigo-200 text-indigo-900 px-2 py-0.5 rounded">2001 – Present</span>
+                        <h3 class="font-hand-title text-2xl font-bold text-slate-900 mt-1">IASB & IFRS</h3>
+                        <p class="text-base mt-1">In <strong>April 2001</strong>, IASC was restructured into the <strong>International Accounting Standards Board (IASB)</strong>. New standards issued by IASB are called <strong>IFRS</strong> (International Financial Reporting Standards).</p>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 border-l-4 border-amber-500 p-4 rounded-r-xl text-base">
+                    <strong>What does IFRS encompass?</strong> (1) Standards issued by IASB (IFRS), (2) Standards issued by IASC (IAS), (3) Interpretations by IFRIC, and (4) Interpretations by SIC. They are <strong>principle-based</strong>, globally accepted, and emphasize <strong>Fair Value accounting</strong>.
+                </div>
+            </section>
+
+            <!-- 2.10 CONVERGENCE OF INDIAN AS WITH IFRS (Ind AS) -->
+            <section id="sec-indas" class="reveal-item mb-12 scroll-mt-24">
+                <div class="sketch-box bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-yellow-300">
+                            🇮🇳 2.10 Convergence with IFRS & Ind AS
+                        </h2>
+                        <span class="font-ui text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400 px-3 py-1 rounded-full">
+                            Convergence ≠ Blind Adoption!
+                        </span>
+                    </div>
+
+                    <p class="text-slate-200 text-base mb-4">
+                        Instead of 100% blind adoption, India chose <span class="text-yellow-300 font-bold">Convergence</span>—designing <strong>Indian Accounting Standards (Ind AS)</strong> aligned with IFRS, with minor modifications (called <em>"carve-outs"</em> & <em>"carve-ins"</em>) to suit Indian economic and legal conditions.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
+                        <div class="bg-white/10 p-4 rounded-xl border border-white/15">
+                            <p class="font-hand-title text-2xl text-emerald-300 font-bold mb-1">📅 MCA Implementation Roadmap</p>
+                            <ul class="space-y-1 text-sm text-slate-200">
+                                <li>• <strong>Voluntary Phase:</strong> From 1st April, 2015</li>
+                                <li>• <strong>Phase I (Mandatory):</strong> From <strong>1st April, 2016</strong> — All companies (listed/unlisted) with Net Worth ≥ <strong>₹500 Crore</strong></li>
+                                <li>• <strong>Phase II (Mandatory):</strong> From <strong>1st April, 2017</strong> — All listed companies + unlisted companies with Net Worth ≥ <strong>₹250 Crore</strong></li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-xl border border-white/15">
+                            <p class="font-hand-title text-2xl text-sky-300 font-bold mb-1">⚖️ AS vs. Ind AS (Key Shifts)</p>
+                            <ul class="space-y-1 text-sm text-slate-200">
+                                <li>• <strong>Valuation:</strong> AS uses Historical Cost; Ind AS emphasizes <strong>Fair Value</strong> & Time Value of Money.</li>
+                                <li>• <strong>Approach:</strong> AS is rule-oriented; Ind AS is <strong>principle-based</strong> (substance over form).</li>
+                                <li>• <strong>Numbering:</strong> Ind AS numbers correspond directly to IAS/IFRS numbers (e.g., Ind AS 1 = IAS 1, Ind AS 115 = IFRS 15).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INTERACTIVE IN-TEXT PRACTICE QUIZ -->
+            <section id="sec-quiz" class="reveal-item scroll-mt-24">
+                <div class="sketch-box bg-blue-50/90 p-6 border-2 border-ink-blue">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b-2 border-dashed border-blue-300 pb-3">
+                        <div>
+                            <h2 class="font-hand-title text-3xl font-bold text-ink-blue">✍️ Check Your Understanding (DU Lesson 2 Quiz)</h2>
+                            <p class="font-hand-note text-base text-slate-600">Test your grasp on Accounting Standards, ASB, IFRS & Ind AS</p>
+                        </div>
+                        <button id="checkQuizBtn" class="font-ui text-xs font-bold px-4 py-2 rounded-xl bg-ink-blue text-white hover:bg-blue-800 transition shadow">
+                            Check Answers ✓
+                        </button>
+                    </div>
+
+                    <div id="quizContainer" class="space-y-4 text-base">
+                        <!-- Questions populated via JS -->
+                    </div>
+                    <div id="quizScoreBox" class="hidden mt-5 p-4 rounded-xl bg-white border-2 border-slate-800 text-center font-hand-title text-2xl font-bold"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Bottom Navigation Footer -->
+    <footer class="no-print max-w-6xl mx-auto px-6 pb-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-hand-note text-lg text-slate-700">
+        <p>📘 Financial Accounting (DSC-3) • Unit I, Lesson 2 Handwritten Study Sheet</p>
+        <p class="text-ink-blue font-bold">Ready for Lesson 3 (Accounting Process: Journal, Ledger & Trial Balance)? Say "Continue"!</p>
+    </footer>
+
+    <script>
+        // 1. Scroll Reveal & Reading Progress Bar
+        const revealElements = document.querySelectorAll('.reveal-item');
+        const progressBar = document.getElementById('readingProgress');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            progressBar.style.width = scrolled + '%';
+        });
+
+        // 2. Toggle Highlighter Mode
+        const toggleHlBtn = document.getElementById('toggleHighlightBtn');
+        const hlBtnText = document.getElementById('hlBtnText');
+        let hlEnabled = true;
+
+        toggleHlBtn.addEventListener('click', () => {
+            hlEnabled = !hlEnabled;
+            const highlights = document.querySelectorAll('.highlight-yellow, .highlight-pink, .highlight-blue, .highlight-green');
+            highlights.forEach(el => {
+                el.style.background = hlEnabled ? '' : 'transparent';
+            });
+            hlBtnText.textContent = hlEnabled ? 'Highlighter: ON' : 'Highlighter: OFF';
+            toggleHlBtn.classList.toggle('bg-yellow-200', hlEnabled);
+            toggleHlBtn.classList.toggle('bg-stone-200', !hlEnabled);
+        });
+
+        // 3. Complete List of Indian Accounting Standards (AS 1 to AS 32)
+        const asList = [
+            { no: "AS 1", title: "Disclosure of Accounting Policies", status: "Mandatory" },
+            { no: "AS 2", title: "Valuation of Inventories", status: "Mandatory" },
+            { no: "AS 3", title: "Cash Flow Statements", status: "Mandatory" },
+            { no: "AS 4", title: "Contingencies and Events Occurring After the Balance Sheet Date", status: "Mandatory" },
+            { no: "AS 5", title: "Net Profit or Loss for the Period, Prior Period Items and Changes in Accounting Policies", status: "Mandatory" },
+            { no: "AS 6", title: "Depreciation Accounting (Merged with AS 10)", status: "Withdrawn" },
+            { no: "AS 7", title: "Construction Contracts", status: "Mandatory" },
+            { no: "AS 8", title: "Accounting for Research and Development (Merged with AS 26)", status: "Withdrawn" },
+            { no: "AS 9", title: "Revenue Recognition", status: "Mandatory" },
+            { no: "AS 10", title: "Property, Plant and Equipment (Revised)", status: "Mandatory" },
+            { no: "AS 11", title: "The Effects of Changes in Foreign Exchange Rates", status: "Mandatory" },
+            { no: "AS 12", title: "Accounting for Government Grants", status: "Mandatory" },
+            { no: "AS 13", title: "Accounting for Investments", status: "Mandatory" },
+            { no: "AS 14", title: "Accounting for Amalgamations", status: "Mandatory" },
+            { no: "AS 15", title: "Employee Benefits", status: "Mandatory" },
+            { no: "AS 16", title: "Borrowing Costs", status: "Mandatory" },
+            { no: "AS 17", title: "Segment Reporting", status: "Mandatory" },
+            { no: "AS 18", title: "Related Party Disclosures", status: "Mandatory" },
+            { no: "AS 19", title: "Leases", status: "Mandatory" },
+            { no: "AS 20", title: "Earnings Per Share (EPS)", status: "Mandatory" },
+            { no: "AS 21", title: "Consolidated Financial Statements", status: "Mandatory" },
+            { no: "AS 22", title: "Accounting for Taxes on Income", status: "Mandatory" },
+            { no: "AS 23", title: "Accounting for Investments in Associates in Consolidated Financial Statements", status: "Mandatory" },
+            { no: "AS 24", title: "Discontinuing Operations", status: "Mandatory" },
+            { no: "AS 25", title: "Interim Financial Reporting", status: "Mandatory" },
+            { no: "AS 26", title: "Intangible Assets", status: "Mandatory" },
+            { no: "AS 27", title: "Financial Reporting of Interests in Joint Ventures", status: "Mandatory" },
+            { no: "AS 28", title: "Impairment of Assets", status: "Mandatory" },
+            { no: "AS 29", title: "Provisions, Contingent Liabilities and Contingent Assets", status: "Mandatory" },
+            { no: "AS 30-32", title: "Financial Instruments: Recognition, Measurement, Presentation & Disclosures", status: "Withdrawn" }
+        ];
+
+        const asTableBody = document.getElementById('asTableBody');
+        function renderASTable(filterText = '') {
+            const q = filterText.toLowerCase().trim();
+            const filtered = asList.filter(item =>
+                item.no.toLowerCase().includes(q) || item.title.toLowerCase().includes(q)
+            );
+            asTableBody.innerHTML = filtered.map(item => `
+                <tr class="${item.status === 'Withdrawn' ? 'bg-rose-50/50 text-slate-500' : 'hover:bg-blue-50/40'}">
+                    <td class="p-2.5 font-bold ${item.status === 'Withdrawn' ? 'line-through' : 'text-ink-blue'}">${item.no}</td>
+                    <td class="p-2.5">${item.title}</td>
+                    <td class="p-2.5">
+                        <span class="font-ui text-xs font-bold px-2 py-0.5 rounded-full ${item.status === 'Withdrawn' ? 'bg-rose-100 text-rose-700' : 'bg-green-100 text-green-800'}">
+                            ${item.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        renderASTable();
+
+        document.getElementById('asSearchInput').addEventListener('input', (e) => {
+            renderASTable(e.target.value);
+        });
+
+        // 4. Interactive Quiz Data
+        const quizData = [
+            {
+                q: "1. Who constituted the Accounting Standards Board (ASB) in India on 21st April, 1977?",
+                options: ["SEBI", "ICAI", "RBI"],
+                answer: "ICAI"
+            },
+            {
+                q: "2. If there is a conflict between an Accounting Standard and a local law (e.g., Companies Act), which one prevails?",
+                options: ["Accounting Standard", "Local Law / Statute", "Auditors decide"],
+                answer: "Local Law / Statute"
+            },
+            {
+                q: "3. Which Accounting Standard deals with 'Valuation of Inventories'?",
+                options: ["AS 1", "AS 2", "AS 9"],
+                answer: "AS 2"
+            },
+            {
+                q: "4. Standards issued by the International Accounting Standards Board (IASB) since 2001 are known as:",
+                options: ["GAAP", "IFRS", "ASB"],
+                answer: "IFRS"
+            },
+            {
+                q: "5. Phase I of mandatory Ind AS implementation (from 1st April 2016) applied to companies with Net Worth of:",
+                options: ["₹100 Crore or more", "₹250 Crore or more", "₹500 Crore or more"],
+                answer: "₹500 Crore or more"
+            },
+            {
+                q: "6. Accounting Standards are mandatory for purely charitable organisations with no commercial activity. (True / False)",
+                options: ["True", "False"],
+                answer: "False"
+            }
+        ];
+
+        const quizContainer = document.getElementById('quizContainer');
+        quizData.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'bg-white p-3.5 rounded-xl border border-stone-300';
+            card.innerHTML = `
+                <p class="font-bold text-slate-900 mb-2">${item.q}</p>
+                <div class="flex flex-wrap gap-2">
+                    ${item.options.map(opt => `
+                        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 transition text-sm font-ui">
+                            <input type="radio" name="q${idx}" value="${opt}" class="accent-blue-600">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <p id="feedback-${idx}" class="hidden mt-2 text-sm font-ui font-semibold"></p>
+            `;
+            quizContainer.appendChild(card);
+        });
+
+        document.getElementById('checkQuizBtn').addEventListener('click', () => {
+            let score = 0;
+            quizData.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                const fb = document.getElementById(`feedback-${idx}`);
+                fb.classList.remove('hidden', 'text-green-700', 'text-rose-600');
+                if (selected && selected.value === item.answer) {
+                    score++;
+                    fb.textContent = `✓ Correct! (${item.answer})`;
+                    fb.classList.add('text-green-700');
+                } else {
+                    fb.textContent = `✗ Correct Answer: ${item.answer}`;
+                    fb.classList.add('text-rose-600');
+                }
+            });
+            const scoreBox = document.getElementById('quizScoreBox');
+            scoreBox.classList.remove('hidden');
+            scoreBox.textContent = `🎉 You scored ${score} out of ${quizData.length}!`;
+        });
+    </script>
+</body>
+</html>

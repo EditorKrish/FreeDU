@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03. Object Click Momentum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        card: '#121216'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#070709] text-[#f4f4f6] antialiased min-h-screen flex items-center justify-center p-4 sm:p-8">
+
+    <!-- 03. OBJECT CLICK MOMENTUM (Inspired by lusion.co) -->
+    <section class="w-full max-w-5xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2">
+            <div>
+                <span class="text-xs font-mono text-pink-400">03 / LUSION</span>
+                <h1 class="text-2xl font-bold tracking-tight">Object Click Momentum</h1>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400">Click or tap anywhere inside the arena to launch high-inertia spring bodies.</p>
+        </div>
+        <div class="relative w-full h-[380px] rounded-2xl overflow-hidden border border-white/10 bg-card">
+            <canvas id="momentum-canvas" class="w-full h-full cursor-pointer"></canvas>
+            <div class="absolute top-4 left-4 pointer-events-none bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 text-xs font-mono text-zinc-300">
+                Click / Tap to apply impulse force
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('momentum-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                width = canvas.width = rect.width;
+                height = canvas.height = rect.height;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const colors = ['#ec4899', '#8b5cf6', '#3b82f6', '#10b981', '#f59e0b'];
+            const orbs = Array.from({ length: 14 }, (_, i) => ({
+                x: Math.random() * 600 + 50,
+                y: Math.random() * 250 + 50,
+                vx: (Math.random() - 0.5) * 4,
+                vy: (Math.random() - 0.5) * 4,
+                r: Math.random() * 18 + 16,
+                color: colors[i % colors.length],
+                scale: 1
+            }));
+
+            function applyImpulse(ix, iy) {
+                orbs.forEach(orb => {
+                    const dx = orb.x - ix;
+                    const dy = orb.y - iy;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    const force = Math.min(28, 3200 / dist);
+                    orb.vx += (dx / dist) * force;
+                    orb.vy += (dy / dist) * force;
+                    orb.scale = 1.35;
+                });
+            }
+
+            canvas.addEventListener('mousedown', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                applyImpulse(e.clientX - rect.left, e.clientY - rect.top);
+            });
+            canvas.addEventListener('touchstart', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const t = e.touches[0];
+                applyImpulse(t.clientX - rect.left, t.clientY - rect.top);
+            }, { passive: true });
+
+            function update() {
+                ctx.clearRect(0, 0, width, height);
+                orbs.forEach(orb => {
+                    orb.vx *= 0.96;
+                    orb.vy *= 0.96;
+                    orb.x += orb.vx;
+                    orb.y += orb.vy;
+                    orb.scale += (1 - orb.scale) * 0.12;
+
+                    if (orb.x - orb.r < 0) { orb.x = orb.r; orb.vx *= -0.85; }
+                    if (orb.x + orb.r > width) { orb.x = width - orb.r; orb.vx *= -0.85; }
+                    if (orb.y - orb.r < 0) { orb.y = orb.r; orb.vy *= -0.85; }
+                    if (orb.y + orb.r > height) { orb.y = height - orb.r; orb.vy *= -0.85; }
+
+                    const radius = orb.r * orb.scale;
+                    const grad = ctx.createRadialGradient(
+                        orb.x - radius * 0.3, orb.y - radius * 0.3, radius * 0.1,
+                        orb.x, orb.y, radius
+                    );
+                    grad.addColorStop(0, '#ffffff');
+                    grad.addColorStop(0.35, orb.color);
+                    grad.addColorStop(1, '#09090b');
+
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(orb.x, orb.y, radius, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                requestAnimationFrame(update);
+            }
+            update();
+        });
+    </script>
+</body>
+</html>

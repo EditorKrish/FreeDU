@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07. Hyperspace Warp Tunnel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#070709] text-[#f4f4f6] antialiased min-h-screen flex items-center justify-center p-4 sm:p-8">
+
+    <!-- 07. HYPERSPACE TUNNEL (Inspired by joshpuckett.me) -->
+    <section class="w-full max-w-5xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2">
+            <div>
+                <span class="text-xs font-mono text-blue-400">07 / JOSH PUCKETT</span>
+                <h1 class="text-2xl font-bold tracking-tight">Hyperspace Warp Tunnel</h1>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400">Hold down click/touch inside the viewport to engage warp velocity.</p>
+        </div>
+        <div class="relative w-full h-[380px] rounded-2xl overflow-hidden border border-white/10 bg-black">
+            <canvas id="hyperspace-canvas" class="w-full h-full cursor-pointer"></canvas>
+            <div class="absolute bottom-4 inset-x-0 text-center pointer-events-none">
+                <span id="warp-status" class="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-mono text-blue-200">
+                    Press & Hold to Engage Warp Drive
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('hyperspace-canvas');
+            const ctx = canvas.getContext('2d');
+            const status = document.getElementById('warp-status');
+            let width, height;
+            let warping = false;
+            let speed = 2;
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                width = canvas.width = rect.width;
+                height = canvas.height = rect.height;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const stars = Array.from({ length: 220 }, () => ({
+                x: (Math.random() - 0.5) * 1600,
+                y: (Math.random() - 0.5) * 1600,
+                z: Math.random() * 1000
+            }));
+
+            const startWarp = () => { warping = true; status.textContent = 'WARP FACTOR 9.8 ENGAGED'; };
+            const stopWarp = () => { warping = false; status.textContent = 'Press & Hold to Engage Warp Drive'; };
+
+            canvas.addEventListener('mousedown', startWarp);
+            window.addEventListener('mouseup', stopWarp);
+            canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startWarp(); }, { passive: false });
+            window.addEventListener('touchend', stopWarp);
+
+            function renderWarp() {
+                const targetSpeed = warping ? 34 : 2.5;
+                speed += (targetSpeed - speed) * 0.08;
+
+                ctx.fillStyle = warping ? 'rgba(0, 0, 0, 0.25)' : 'rgba(0, 0, 0, 0.65)';
+                ctx.fillRect(0, 0, width, height);
+
+                const cx = width / 2;
+                const cy = height / 2;
+
+                stars.forEach(s => {
+                    const prevZ = s.z;
+                    s.z -= speed;
+                    if (s.z <= 1) {
+                        s.x = (Math.random() - 0.5) * 1600;
+                        s.y = (Math.random() - 0.5) * 1600;
+                        s.z = 1000;
+                        return;
+                    }
+
+                    const sx = cx + (s.x / s.z) * 320;
+                    const sy = cy + (s.y / s.z) * 320;
+                    const px = cx + (s.x / prevZ) * 320;
+                    const py = cy + (s.y / prevZ) * 320;
+
+                    const alpha = 1 - s.z / 1000;
+                    ctx.strokeStyle = warping ? `rgba(125, 211, 252, ${alpha})` : `rgba(255, 255, 255, ${alpha})`;
+                    ctx.lineWidth = warping ? 2.2 : 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(sx, sy);
+                    ctx.stroke();
+                });
+
+                requestAnimationFrame(renderWarp);
+            }
+            renderWarp();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit I - Lesson 3: Accounting Process (Journal, Ledger & Trial Balance) | Handwritten Notes</title>
+    <!-- Google Fonts for authentic handwritten look + clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'hand-title': ['"Caveat"', 'cursive'],
+                        'hand-body': ['"Kalam"', 'cursive'],
+                        'hand-note': ['"Patrick Hand"', 'cursive'],
+                        'ui': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#fdfbf7',
+                        'paper-dark': '#f4efe6',
+                        ink: '#1e293b',
+                        'ink-blue': '#1d4ed8',
+                        'ink-red': '#dc2626',
+                        'ink-green': '#15803d',
+                        'hl-yellow': '#fef08a',
+                        'hl-pink': '#fbcfe8',
+                        'hl-blue': '#bae6fd',
+                        'hl-green': '#bbf7d0',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Paper & Handwritten Styles */
+        body {
+            background-color: #e5e0d8;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Realistic Lined Notebook Sheet */
+        .notebook-sheet {
+            background-color: #fdfbf7;
+            background-image: 
+                linear-gradient(90deg, transparent 54px, #fca5a5 54px, #fca5a5 56px, transparent 56px),
+                linear-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 100% 34px;
+            box-shadow: 
+                0 1px 1px rgba(0,0,0,0.08),
+                0 10px 30px rgba(0,0,0,0.12),
+                inset 0 0 60px rgba(245, 238, 220, 0.6);
+            position: relative;
+        }
+
+        @media (max-width: 640px) {
+            .notebook-sheet {
+                background-image: 
+                    linear-gradient(90deg, transparent 28px, #fca5a5 28px, #fca5a5 30px, transparent 30px),
+                    linear-gradient(#e2e8f0 1px, transparent 1px);
+            }
+        }
+
+        /* Binder Holes */
+        .binder-holes {
+            position: absolute;
+            left: 16px;
+            top: 0;
+            bottom: 0;
+            width: 24px;
+            background-image: radial-gradient(circle at 12px 45px, #d6d3cd 9px, #a8a29e 10px, transparent 11px);
+            background-size: 24px 120px;
+            pointer-events: none;
+        }
+
+        @media (max-width: 640px) {
+            .binder-holes { display: none; }
+        }
+
+        /* Organic Hand-Drawn Highlighter Strokes */
+        .highlight-yellow {
+            background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.6) 5.8%, rgba(254, 240, 138, 0.9) 93%, rgba(254, 240, 138, 0.7) 96%, rgba(254, 240, 138, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .highlight-pink {
+            background: linear-gradient(104deg, rgba(251, 207, 232, 0) 0.9%, rgba(251, 207, 232, 1) 2.4%, rgba(251, 207, 232, 0.7) 93%, rgba(251, 207, 232, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .highlight-blue {
+            background: linear-gradient(104deg, rgba(186, 230, 253, 0) 0.9%, rgba(186, 230, 253, 1) 2.4%, rgba(186, 230, 253, 0.7) 93%, rgba(186, 230, 253, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .highlight-green {
+            background: linear-gradient(104deg, rgba(187, 247, 208, 0) 0.9%, rgba(187, 247, 208, 1) 2.4%, rgba(187, 247, 208, 0.7) 93%, rgba(187, 247, 208, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        /* Hand-drawn Sketch Borders */
+        .sketch-box {
+            border: 2px solid #334155;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .sketch-box:hover {
+            transform: translateY(-3px) rotate(-0.4deg);
+            box-shadow: 4px 6px 0px rgba(30, 41, 59, 0.15);
+        }
+
+        /* Sticky Note Style */
+        .sticky-note {
+            background: #fef9c3;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.12);
+            transform: rotate(-1.2deg);
+            transition: transform 0.3s ease;
+            border-bottom-right-radius: 24px 6px;
+        }
+        .sticky-note:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animated SVG Paths */
+        .draw-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            transition: stroke-dashoffset 1.6s ease-in-out;
+        }
+        .visible .draw-path {
+            stroke-dashoffset: 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #e5e0d8; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        /* Print optimization */
+        @media print {
+            body { background: white; }
+            .no-print { display: none !important; }
+            .notebook-sheet { box-shadow: none; border: none; }
+            .reveal-item { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-200 selection:text-slate-900">
+
+    <!-- Top Floating Study Toolbar -->
+    <header class="no-print sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-stone-300 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-100 border-2 border-slate-800 font-hand-title font-bold text-xl text-slate-900 shadow-sm">
+                    AP
+                </span>
+                <div>
+                    <p class="font-ui text-[11px] font-bold uppercase tracking-wider text-rose-600">DU B.Com (Prog./Hons.) • Sem I</p>
+                    <h1 class="font-hand-title text-xl sm:text-2xl font-bold text-slate-900 leading-none">Unit I • Lesson 3: Journal, Ledger & Trial Balance</h1>
+                </div>
+            </div>
+
+            <!-- Interactive Study Controls -->
+            <div class="flex items-center gap-2">
+                <button id="toggleHighlightBtn" class="font-ui text-xs font-semibold px-3 py-1.5 rounded-lg bg-yellow-200 hover:bg-yellow-300 border border-slate-700 text-slate-900 transition flex items-center gap-1.5 shadow-sm">
+                    <span>🖍️</span> <span id="hlBtnText">Highlighter: ON</span>
+                </button>
+                <button onclick="window.print()" class="font-ui text-xs font-semibold px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 border border-slate-700 text-slate-800 transition flex items-center gap-1.5 shadow-sm">
+                    <span>🖨️</span> <span class="hidden sm:inline">Print / PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Reading Progress Bar -->
+        <div class="w-full h-1 bg-stone-200">
+            <div id="readingProgress" class="h-full bg-gradient-to-r from-emerald-500 via-blue-600 to-rose-500 w-0 transition-all duration-150"></div>
+        </div>
+    </header>
+
+    <!-- Main Layout: Quick Jump Sidebar + Notebook Sheet -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-10 flex flex-col lg:flex-row gap-6 items-start">
+
+        <!-- Sticky Table of Contents (Index Tab) -->
+        <aside class="no-print w-full lg:w-64 lg:sticky lg:top-20 shrink-0 bg-paper rounded-2xl border-2 border-slate-800 p-4 shadow-md">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-stone-300 pb-2 mb-3">
+                <span class="font-hand-title text-2xl font-bold text-ink-blue">📑 Lesson 3 Index</span>
+                <span class="font-ui text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">10 Sections</span>
+            </div>
+            <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5 font-hand-note text-base">
+                <a href="#sec-cycle" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">3.1-3.2 Accounting Cycle</a>
+                <a href="#sec-journal" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">3.3 Journal & Format</a>
+                <a href="#sec-journal-rules" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">🏷️ Discount, Bad Debts & GST</a>
+                <a href="#sec-subsidiary" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">3.4 8 Subsidiary Books</a>
+                <a href="#sec-ledger" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">3.5 Ledger & Balancing</a>
+                <a href="#sec-trial-balance" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">3.6 Trial Balance & Methods</a>
+                <a href="#sec-errors" class="toc-link px-2.5 py-1 rounded-lg hover:bg-amber-100 transition text-slate-700 hover:text-slate-950 truncate">⚠️ Errors & Suspense A/c</a>
+                <a href="#sec-quiz" class="toc-link px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-ink-blue font-bold transition truncate">✍️ In-Text Practice Quiz</a>
+            </nav>
+        </aside>
+
+        <!-- Main Handwritten Notebook Container -->
+        <main class="notebook-sheet flex-1 w-full rounded-2xl border border-stone-300 pl-10 pr-5 sm:pl-20 sm:pr-10 py-8 sm:py-12 font-hand-body text-lg sm:text-[19px] leading-[34px]">
+            <div class="binder-holes"></div>
+
+            <!-- Notebook Header Banner -->
+            <div class="reveal-item border-b-2 border-slate-800 pb-5 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <div class="inline-block bg-emerald-100 border border-emerald-400 text-emerald-900 font-ui text-xs font-bold px-3 py-0.5 rounded-full mb-2">
+                        UNIVERSITY OF DELHI • DSC-3 FINANCIAL ACCOUNTING
+                    </div>
+                    <h1 class="font-hand-title text-4xl sm:text-5xl font-bold text-ink-blue tracking-wide">
+                        UNIT I — LESSON 3
+                    </h1>
+                    <h2 class="font-hand-title text-2xl sm:text-3xl font-bold text-slate-800 mt-1">
+                        Accounting Process: Journal, Ledger & Trial Balance
+                    </h2>
+                </div>
+                <div class="sketch-box bg-amber-50 px-4 py-2 text-right shrink-0">
+                    <p class="font-hand-note text-sm text-slate-500">Course: B.Com (P) / (H)</p>
+                    <p class="font-hand-note text-base font-bold text-ink-red">Handwritten Study Notes</p>
+                </div>
+            </div>
+
+            <!-- 3.1 LEARNING OBJECTIVES -->
+            <section class="reveal-item mb-10">
+                <div class="sticky-note p-5 border border-amber-300 rounded-xl">
+                    <h3 class="font-hand-title text-2xl font-bold text-amber-900 flex items-center gap-2 mb-2">
+                        <span>🎯</span> 3.1 Learning Objectives
+                    </h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 font-hand-note text-lg text-slate-800">
+                        <li>✓ Steps in the complete Accounting Cycle</li>
+                        <li>✓ Recording transactions in Journal & Subsidiary Books</li>
+                        <li>✓ Treatment of Trade/Cash Discount, Bad Debts & GST</li>
+                        <li>✓ Posting into Ledger Accounts & Balancing</li>
+                        <li>✓ Preparation & methods of Trial Balance</li>
+                        <li>✓ Errors disclosed vs. NOT disclosed by Trial Balance</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 3.2 THE ACCOUNTING CYCLE -->
+            <section id="sec-cycle" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-4 flex items-center gap-2">
+                    <span class="text-ink-red">3.2</span> The Accounting Process / Cycle
+                </h2>
+                <p class="mb-4">
+                    The <strong>Accounting Cycle</strong> is the sequential flow of steps followed in every accounting period to convert raw business transactions into final financial statements:
+                </p>
+
+                <!-- Animated SVG Accounting Cycle -->
+                <div class="p-4 bg-white/90 rounded-xl border-2 border-dashed border-slate-400">
+                    <svg viewBox="0 0 740 210" class="w-full h-auto max-w-3xl mx-auto">
+                        <!-- Top Row -->
+                        <rect x="10" y="15" width="155" height="55" rx="12" fill="#fef08a" stroke="#1e293b" stroke-width="2.2"/>
+                        <text x="87" y="40" text-anchor="middle" font-family="Kalam" font-size="15" font-weight="bold" fill="#1e293b">1. Source Docs</text>
+                        <text x="87" y="59" text-anchor="middle" font-family="Patrick Hand" font-size="13" fill="#334155">Invoices & Vouchers</text>
+
+                        <path d="M 165 42 L 195 42" stroke="#dc2626" stroke-width="2.5" class="draw-path" marker-end="url(#arr)"/>
+
+                        <rect x="198" y="15" width="155" height="55" rx="12" fill="#bae6fd" stroke="#1e293b" stroke-width="2.2"/>
+                        <text x="275" y="40" text-anchor="middle" font-family="Kalam" font-size="15" font-weight="bold" fill="#1e293b">2. Journal</text>
+                        <text x="275" y="59" text-anchor="middle" font-family="Patrick Hand" font-size="13" fill="#334155">Original Entry Book</text>
+
+                        <path d="M 353 42 L 383 42" stroke="#dc2626" stroke-width="2.5" class="draw-path" marker-end="url(#arr)"/>
+
+                        <rect x="386" y="15" width="155" height="55" rx="12" fill="#bbf7d0" stroke="#1e293b" stroke-width="2.2"/>
+                        <text x="463" y="40" text-anchor="middle" font-family="Kalam" font-size="15" font-weight="bold" fill="#1e293b">3. Ledger Posting</text>
+                        <text x="463" y="59" text-anchor="middle" font-family="Patrick Hand" font-size="13" fill="#334155">Principal Book (T-A/cs)</text>
+
+                        <path d="M 541 42 L 571 42" stroke="#dc2626" stroke-width="2.5" class="draw-path" marker-end="url(#arr)"/>
+
+                        <rect x="574" y="15" width="155" height="55" rx="12" fill="#fbcfe8" stroke="#1e293b" stroke-width="2.2"/>
+                        <text x="651" y="40" text-anchor="middle" font-family="Kalam" font-size="15" font-weight="bold" fill="#1e293b">4. Trial Balance</text>
+                        <text x="651" y="59" text-anchor="middle" font-family="Patrick Hand" font-size="13" fill="#334155">Arithmetical Check</text>
+
+                        <!-- Connector Down -->
+                        <path d="M 651 70 L 651 125" stroke="#dc2626" stroke-width="2.5" class="draw-path" marker-end="url(#arr)"/>
+
+                        <!-- Bottom Row (Right to Left) -->
+                        <rect x="540" y="128" width="190" height="60" rx="12" fill="#e0e7ff" stroke="#1e293b" stroke-width="2.2"/>
+                        <text x="635" y="154" text-anchor="middle" font-family="Kalam" font-size="15" font-weight="bold" fill="#1e293b">5. Adjustments</text>
+                        <text x="635" y="174" text-anchor="middle" font-family="Patrick Hand" font-size="13" fill="#334155">Outstanding, Prepaid, Dep.</text>
+
+                        <path d="M 540 158 L 485 158" stroke="#dc2626" stroke-width="2.5" class="draw-path" marker-end="url(#arr)"/>
+
+                        <rect x="275" y="128" width="205" height="60" rx="12" fill="#fed7aa" stroke="#1e293b" stroke-width="2.2"/>
+                        <text x="377" y="154" text-anchor="middle" font-family="Kalam" font-size="15" font-weight="bold" fill="#1e293b">6. Final Accounts</text>
+                        <text x="377" y="174" text-anchor="middle" font-family="Patrick Hand" font-size="13" fill="#334155">Trading, P&L & Balance Sheet</text>
+
+                        <path d="M 275 158 L 220 158" stroke="#dc2626" stroke-width="2.5" class="draw-path" marker-end="url(#arr)"/>
+
+                        <rect x="25" y="128" width="190" height="60" rx="12" fill="#ccfbf1" stroke="#1e293b" stroke-width="2.2"/>
+                        <text x="120" y="154" text-anchor="middle" font-family="Kalam" font-size="15" font-weight="bold" fill="#1e293b">7. Closing & Analysis</text>
+                        <text x="120" y="174" text-anchor="middle" font-family="Patrick Hand" font-size="13" fill="#334155">Closing Entries & Reporting</text>
+
+                        <defs>
+                            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- 3.3 JOURNAL & ITS FORMAT -->
+            <section id="sec-journal" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-3">
+                    📖 3.3 Journal (Book of Original / Prime Entry)
+                </h2>
+                <p class="mb-4">
+                    Derived from the French word <em>"Jour"</em> meaning <strong>a day</strong>. It is a chronological daily record of transactions. Recording in the Journal is called <span class="highlight-yellow font-bold">Journalising</span>, and each record is a <strong>Journal Entry</strong> (accompanied by a brief explanation in brackets called <span class="highlight-green font-bold">Narration</span>).
+                </p>
+
+                <!-- Standard 5-Column Journal Specimen -->
+                <div class="overflow-x-auto sketch-box bg-white p-3 mb-5">
+                    <p class="font-hand-title text-2xl font-bold text-center text-slate-900 mb-2">Specimen of Journal (5 Columns)</p>
+                    <table class="w-full text-left border-collapse text-sm sm:text-base border border-slate-800">
+                        <thead class="bg-amber-100 border-b-2 border-slate-800 font-hand-title text-xl">
+                            <tr>
+                                <th class="p-2 border-r border-slate-700 w-24">Date</th>
+                                <th class="p-2 border-r border-slate-700">Particulars</th>
+                                <th class="p-2 border-r border-slate-700 w-14 text-center">L.F.</th>
+                                <th class="p-2 border-r border-slate-700 w-28 text-right">Debit (₹)</th>
+                                <th class="p-2 w-28 text-right">Credit (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-300">
+                            <tr>
+                                <td class="p-2 border-r border-slate-700 align-top">2026<br>Apr 01</td>
+                                <td class="p-2 border-r border-slate-700">
+                                    <span class="font-bold">Cash A/c</span> <span class="float-right font-bold text-ink-red">Dr.</span><br>
+                                    <span class="pl-6">To Capital A/c</span><br>
+                                    <span class="text-xs sm:text-sm text-slate-600 italic">(Being business started with cash)</span>
+                                </td>
+                                <td class="p-2 border-r border-slate-700 text-center text-slate-400">1</td>
+                                <td class="p-2 border-r border-slate-700 text-right font-bold">1,00,000</td>
+                                <td class="p-2 text-right font-bold">—</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border-r border-slate-700"></td>
+                                <td class="p-2 border-r border-slate-700 text-xs text-slate-500">↑ L.F. = Ledger Folio (page number in Ledger)</td>
+                                <td class="p-2 border-r border-slate-700 text-center text-slate-400">2</td>
+                                <td class="p-2 border-r border-slate-700 text-right">—</td>
+                                <td class="p-2 text-right font-bold">1,00,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Simple vs Compound Entry -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-base">
+                    <div class="sketch-box bg-sky-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-blue">1. Simple Journal Entry</h3>
+                        <p>Involves only <strong>two accounts</strong>: one account is debited and one account is credited for an equal amount.</p>
+                    </div>
+                    <div class="sketch-box bg-purple-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-purple-900">2. Compound Journal Entry</h3>
+                        <p>Involves <strong>two or more accounts debited or credited</strong> on the same date (e.g., Cash + Discount Allowed Dr. to Debtor A/c).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SPECIAL JOURNAL RULES: DISCOUNTS, BAD DEBTS, DRAWINGS & GST -->
+            <section id="sec-journal-rules" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-4">
+                    🏷️ Crucial Journal Rules (Discounts, Bad Debts & GST)
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                    <!-- Trade Discount vs Cash Discount -->
+                    <div class="sketch-box bg-yellow-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-amber-900">1. Trade Discount vs. Cash Discount</h3>
+                        <ul class="space-y-1.5 text-base mt-1">
+                            <li>• <span class="highlight-yellow font-bold">Trade Discount:</span> Allowed on bulk purchases from list price. <strong>NEVER recorded separately</strong> in books; entry is passed at <em>Net Price</em>.</li>
+                            <li>• <span class="highlight-green font-bold">Cash Discount:</span> Allowed for prompt/early cash payment. <strong>ALWAYS recorded</strong> in books (<em>Discount Allowed</em> = Dr. Expense; <em>Discount Received</em> = Cr. Income).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bad Debts & Recovery -->
+                    <div class="sketch-box bg-rose-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-red">2. Bad Debts & Bad Debts Recovered</h3>
+                        <ul class="space-y-1.5 text-base mt-1">
+                            <li>• <strong>Irrecoverable Debt:</strong> <em>Bad Debts A/c Dr. To Debtor's Personal A/c</em>.</li>
+                            <li>• <strong>Partial Recovery:</strong> <em>Cash A/c Dr. (received), Bad Debts A/c Dr. (unpaid) To Debtor A/c</em>.</li>
+                            <li>• <strong>Later Recovery of Written-off Debt:</strong> <em>Cash A/c Dr. To Bad Debts Recovered A/c</em> (Never credit debtor's personal A/c!).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Drawings & Free Samples -->
+                    <div class="sketch-box bg-green-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-green">3. Goods Given Away / Personal Use</h3>
+                        <ul class="space-y-1.5 text-base mt-1">
+                            <li>• <strong>Personal Use:</strong> <em>Drawings A/c Dr. To Purchases A/c</em> (at cost).</li>
+                            <li>• <strong>Free Samples / Charity:</strong> <em>Advertisement / Charity A/c Dr. To Purchases A/c</em>.</li>
+                            <li>• <strong>Loss by Fire / Theft:</strong> <em>Loss by Fire/Theft A/c Dr. To Purchases A/c</em>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- GST Journal Rules -->
+                    <div class="sketch-box bg-blue-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-blue">4. Accounting for GST (Goods & Services Tax)</h3>
+                        <ul class="space-y-1.5 text-base mt-1">
+                            <li>• <strong>On Purchases (Asset):</strong> <em>Input CGST / SGST / IGST A/c</em> is <strong>Debited</strong>.</li>
+                            <li>• <strong>On Sales (Liability):</strong> <em>Output CGST / SGST / IGST A/c</em> is <strong>Credited</strong>.</li>
+                            <li>• <strong>Intra-state:</strong> CGST + SGST (split 50:50). <strong>Inter-state:</strong> IGST (100%).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3.4 SUB-DIVISION OF JOURNAL (8 SUBSIDIARY BOOKS) -->
+            <section id="sec-subsidiary" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-3">
+                    📚 3.4 Sub-Division of Journal (8 Subsidiary / Special Books)
+                </h2>
+                <p class="mb-4 text-base">
+                    In large businesses, recording every transaction in a single Journal is bulky. So the Journal is subdivided into <strong>8 Special Purpose Books</strong>:
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-base">
+                    <div class="sketch-box bg-emerald-50 p-3">
+                        <strong class="text-ink-green">1. Cash Book</strong>
+                        <p class="text-sm mt-1">Records all cash & bank receipts and payments (acts as both Journal & Ledger).</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <strong class="text-ink-blue">2. Purchases Book</strong>
+                        <p class="text-sm mt-1">Records <strong>credit purchases of goods</strong> only (excludes cash purchases & fixed assets).</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <strong class="text-ink-blue">3. Sales Book</strong>
+                        <p class="text-sm mt-1">Records <strong>credit sales of goods</strong> only (excludes cash sales & old assets).</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <strong class="text-ink-blue">4. Purchases Return Book</strong>
+                        <p class="text-sm mt-1">Returns Outward to suppliers (backed by a <strong>Debit Note</strong>).</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <strong class="text-ink-blue">5. Sales Return Book</strong>
+                        <p class="text-sm mt-1">Returns Inward from customers (backed by a <strong>Credit Note</strong>).</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <strong class="text-ink-blue">6. Bills Receivable Book</strong>
+                        <p class="text-sm mt-1">Records promissory notes & bills of exchange drawn on debtors.</p>
+                    </div>
+                    <div class="sketch-box bg-white p-3">
+                        <strong class="text-ink-blue">7. Bills Payable Book</strong>
+                        <p class="text-sm mt-1">Records bills accepted in favour of creditors.</p>
+                    </div>
+                    <div class="sketch-box bg-amber-50 p-3">
+                        <strong class="text-ink-red">8. Journal Proper</strong>
+                        <p class="text-sm mt-1">Residuary book for Opening, Closing, Rectification, Adjustment & Credit Asset entries.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3.5 LEDGER & BALANCING OF ACCOUNTS -->
+            <section id="sec-ledger" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-3">
+                    🗂️ 3.5 Ledger (Principal Book of Final Entry)
+                </h2>
+                <p class="mb-4">
+                    A <strong>Ledger</strong> is a master register containing all Personal, Real, and Nominal accounts in classified form. Transferring entries from Journal to Ledger is called <span class="highlight-blue font-bold">Posting</span>.
+                </p>
+
+                <!-- Journal vs Ledger Quick Comparison -->
+                <div class="sketch-box bg-white p-4 mb-5">
+                    <h3 class="font-hand-title text-2xl font-bold text-slate-900 mb-2">⚖️ Journal vs. Ledger (4 Key Differences)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-base">
+                        <div class="bg-amber-50 p-3 rounded-xl">
+                            <p class="font-bold text-amber-900 underline">Journal</p>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>Book of <strong>Original (Primary) Entry</strong>.</li>
+                                <li>Transactions recorded <strong>chronologically</strong> (date-wise).</li>
+                                <li>Process is called <strong>Journalising</strong>.</li>
+                                <li>Cannot be balanced; shows narration.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-sky-50 p-3 rounded-xl">
+                            <p class="font-bold text-sky-900 underline">Ledger</p>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>Book of <strong>Final (Principal) Entry</strong>.</li>
+                                <li>Transactions classified <strong>analytically</strong> (account-wise).</li>
+                                <li>Process is called <strong>Posting</strong>.</li>
+                                <li>Accounts are balanced; basis for Trial Balance.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Balancing Rules Box -->
+                <div class="bg-yellow-50 border-l-4 border-amber-500 p-4 rounded-r-xl text-base">
+                    <strong>How Accounts Are Closed / Balanced at Year-End:</strong>
+                    <p class="mt-1">1. <strong>Personal & Real Accounts:</strong> Balanced by writing <em>"By Balance c/d"</em> (if Debit > Credit = <strong>Debit Balance</strong>) or <em>"To Balance c/d"</em> (if Credit > Debit = <strong>Credit Balance</strong>) and carried forward (b/d) to next year.</p>
+                    <p class="mt-1">2. <strong>Nominal Accounts (Expenses & Incomes):</strong> <strong>Never balanced c/d!</strong> Instead, they are closed by transferring directly to <strong>Trading Account or Profit & Loss Account</strong>.</p>
+                </div>
+            </section>
+
+            <!-- 3.6 TRIAL BALANCE & ITS METHODS -->
+            <section id="sec-trial-balance" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-3">
+                    ⚖️ 3.6 Trial Balance & Methods of Preparation
+                </h2>
+                <p class="mb-4">
+                    A <strong>Trial Balance</strong> is a <em>statement</em> (not an account) prepared on a specific date with debit and credit balances (or totals) of all ledger accounts to verify the <span class="highlight-yellow font-bold">arithmetical accuracy</span> of double-entry posting.
+                </p>
+
+                <!-- 3 Methods -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5 text-base">
+                    <div class="sketch-box bg-green-50 p-4">
+                        <span class="font-ui text-xs font-bold bg-green-200 text-green-900 px-2 py-0.5 rounded">Most Popular</span>
+                        <h3 class="font-hand-title text-2xl font-bold text-slate-900 mt-1">1. Balance Method</h3>
+                        <p class="text-sm mt-1">Only the <strong>net Debit or Credit balances</strong> of each ledger account are listed. Used in practice to prepare Final Accounts.</p>
+                    </div>
+                    <div class="sketch-box bg-white p-4">
+                        <span class="font-ui text-xs font-bold bg-stone-200 text-slate-800 px-2 py-0.5 rounded">Method 2</span>
+                        <h3 class="font-hand-title text-2xl font-bold text-slate-900 mt-1">2. Total Method</h3>
+                        <p class="text-sm mt-1">The gross <strong>Debit total and Credit total</strong> of every ledger account (even closed accounts) are entered side-by-side.</p>
+                    </div>
+                    <div class="sketch-box bg-white p-4">
+                        <span class="font-ui text-xs font-bold bg-stone-200 text-slate-800 px-2 py-0.5 rounded">Method 3</span>
+                        <h3 class="font-hand-title text-2xl font-bold text-slate-900 mt-1">3. Total-cum-Balance</h3>
+                        <p class="text-sm mt-1">Combines both methods using 4 amount columns (Debit Total, Credit Total, Debit Balance, Credit Balance).</p>
+                    </div>
+                </div>
+
+                <!-- Golden Shortcut Rule for Trial Balance Columns -->
+                <div class="sketch-box bg-slate-900 text-white p-5">
+                    <h3 class="font-hand-title text-2xl font-bold text-yellow-300 mb-2">⚡ Exam Shortcut: Which Column Does an Account Go Into?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-base">
+                        <div class="bg-white/10 p-3 rounded-xl border border-emerald-400/40">
+                            <p class="font-bold text-emerald-300">DEBIT BALANCES COLUMN (Dr.)</p>
+                            <p class="text-sm text-slate-200 mt-1">• All <strong>Assets</strong> (Cash, Bank, Furniture, Debtors, Closing Stock if adjusted)<br>• All <strong>Expenses & Losses</strong> (Purchases, Rent, Salaries, Bad Debts, Sales Return, Drawings)</p>
+                        </div>
+                        <div class="bg-white/10 p-3 rounded-xl border border-rose-400/40">
+                            <p class="font-bold text-rose-300">CREDIT BALANCES COLUMN (Cr.)</p>
+                            <p class="text-sm text-slate-200 mt-1">• All <strong>Liabilities & Capital</strong> (Creditors, Bank Overdraft, Loans, Reserves, Provisions)<br>• All <strong>Incomes & Gains</strong> (Sales, Purchases Return, Discount Received, Commission Earned)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ERRORS & SUSPENSE ACCOUNT -->
+            <section id="sec-errors" class="reveal-item mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-3">
+                    ⚠️ Limitations of Trial Balance: Errors & Suspense A/c
+                </h2>
+                <p class="mb-4 text-base">
+                    Agreement of a Trial Balance is <strong>not conclusive proof</strong> of 100% accuracy! Certain errors still allow the Trial Balance to tally:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 text-base">
+                    <div class="sketch-box bg-amber-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-amber-900 mb-2">🙈 5 Errors NOT Disclosed by Trial Balance</h3>
+                        <ul class="space-y-1.5">
+                            <li><strong>1. Error of Complete Omission:</strong> Transaction completely omitted from Journal (neither Dr. nor Cr. posted).</li>
+                            <li><strong>2. Error of Commission (Wrong A/c):</strong> Correct amount posted on the correct side, but in the <em>wrong personal/nominal account</em> (e.g., debited Ravi instead of Raj).</li>
+                            <li><strong>3. Error of Principle:</strong> Violating accounting principles—treating <em>Capital Expenditure as Revenue</em> (e.g., Machinery repair debited to Machinery A/c).</li>
+                            <li><strong>4. Compensating Errors:</strong> Two or more errors that cancel each other's net debit/credit effect.</li>
+                            <li><strong>5. Error of Original Entry:</strong> Recording a wrong figure in the Journal itself (e.g., ₹540 recorded as ₹450 in both Dr. & Cr.).</li>
+                        </ul>
+                    </div>
+
+                    <div class="sketch-box bg-rose-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-red mb-2">🚨 Errors Disclosed by Trial Balance (One-Sided)</h3>
+                        <ul class="space-y-1.5">
+                            <li>• Posting only one aspect (Debit without Credit or vice versa).</li>
+                            <li>• Posting on the <strong>wrong side</strong> of an account (e.g., Debit entry posted to Credit side).</li>
+                            <li>• Posting a <strong>wrong amount</strong> in one ledger account.</li>
+                            <li>• Wrong totalling (casting) of Subsidiary Books or wrong balancing of a Ledger account.</li>
+                            <li>• Omitting a ledger balance while copying into Trial Balance.</li>
+                        </ul>
+                        <div class="mt-3 p-2.5 bg-white rounded-lg border border-rose-300 text-sm">
+                            <strong>Suspense Account:</strong> If Trial Balance still disagrees despite rechecking, the difference is temporarily placed in a <strong>Suspense A/c</strong> to avoid delaying Final Accounts, and later closed once errors are rectified!
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INTERACTIVE IN-TEXT PRACTICE QUIZ -->
+            <section id="sec-quiz" class="reveal-item scroll-mt-24">
+                <div class="sketch-box bg-blue-50/90 p-6 border-2 border-ink-blue">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b-2 border-dashed border-blue-300 pb-3">
+                        <div>
+                            <h2 class="font-hand-title text-3xl font-bold text-ink-blue">✍️ Check Your Understanding (DU Lesson 3 Quiz)</h2>
+                            <p class="font-hand-note text-base text-slate-600">Test your mastery of Journal, Subsidiary Books, Ledger & Trial Balance</p>
+                        </div>
+                        <button id="checkQuizBtn" class="font-ui text-xs font-bold px-4 py-2 rounded-xl bg-ink-blue text-white hover:bg-blue-800 transition shadow">
+                            Check Answers ✓
+                        </button>
+                    </div>
+
+                    <div id="quizContainer" class="space-y-4 text-base">
+                        <!-- Questions populated via JS -->
+                    </div>
+                    <div id="quizScoreBox" class="hidden mt-5 p-4 rounded-xl bg-white border-2 border-slate-800 text-center font-hand-title text-2xl font-bold"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Bottom Navigation Footer -->
+    <footer class="no-print max-w-6xl mx-auto px-6 pb-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-hand-note text-lg text-slate-700">
+        <p>📘 Financial Accounting (DSC-3) • Unit I, Lesson 3 Handwritten Study Sheet</p>
+        <p class="text-ink-blue font-bold">Unit I Complete! Ready for Unit II (Business Income, Depreciation & Inventory)? Say "Continue"!</p>
+    </footer>
+
+    <script>
+        // 1. Scroll Reveal & Reading Progress Bar
+        const revealElements = document.querySelectorAll('.reveal-item');
+        const progressBar = document.getElementById('readingProgress');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            progressBar.style.width = scrolled + '%';
+        });
+
+        // 2. Toggle Highlighter Mode
+        const toggleHlBtn = document.getElementById('toggleHighlightBtn');
+        const hlBtnText = document.getElementById('hlBtnText');
+        let hlEnabled = true;
+
+        toggleHlBtn.addEventListener('click', () => {
+            hlEnabled = !hlEnabled;
+            const highlights = document.querySelectorAll('.highlight-yellow, .highlight-pink, .highlight-blue, .highlight-green');
+            highlights.forEach(el => {
+                el.style.background = hlEnabled ? '' : 'transparent';
+            });
+            hlBtnText.textContent = hlEnabled ? 'Highlighter: ON' : 'Highlighter: OFF';
+            toggleHlBtn.classList.toggle('bg-yellow-200', hlEnabled);
+            toggleHlBtn.classList.toggle('bg-stone-200', !hlEnabled);
+        });
+
+        // 3. Interactive Quiz Data for Lesson 3
+        const quizData = [
+            {
+                q: "1. Which discount is NEVER recorded separately in the books of account?",
+                options: ["Cash Discount", "Trade Discount", "Both Discounts"],
+                answer: "Trade Discount"
+            },
+            {
+                q: "2. Credit purchase of furniture by a cloth merchant is recorded in:",
+                options: ["Purchases Book", "Cash Book", "Journal Proper"],
+                answer: "Journal Proper"
+            },
+            {
+                q: "3. Which column in a Trial Balance shows 'Purchases Return' and 'Provision for Doubtful Debts'?",
+                options: ["Debit Column", "Credit Column", "Neither Column"],
+                answer: "Credit Column"
+            },
+            {
+                q: "4. Wages paid for installation of new machinery debited to Wages Account is an example of:",
+                options: ["Error of Principle", "Error of Omission", "Compensating Error"],
+                answer: "Error of Principle"
+            },
+            {
+                q: "5. Nominal accounts are closed at the end of the accounting year by transferring their balances to:",
+                options: ["Balance Sheet", "Trading & P&L Account", "Suspense Account"],
+                answer: "Trading & P&L Account"
+            },
+            {
+                q: "6. A Trial Balance is a conclusive proof of the complete accuracy of books of account. (True / False)",
+                options: ["True", "False"],
+                answer: "False"
+            }
+        ];
+
+        const quizContainer = document.getElementById('quizContainer');
+        quizData.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'bg-white p-3.5 rounded-xl border border-stone-300';
+            card.innerHTML = `
+                <p class="font-bold text-slate-900 mb-2">${item.q}</p>
+                <div class="flex flex-wrap gap-2">
+                    ${item.options.map(opt => `
+                        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 transition text-sm font-ui">
+                            <input type="radio" name="q${idx}" value="${opt}" class="accent-blue-600">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <p id="feedback-${idx}" class="hidden mt-2 text-sm font-ui font-semibold"></p>
+            `;
+            quizContainer.appendChild(card);
+        });
+
+        document.getElementById('checkQuizBtn').addEventListener('click', () => {
+            let score = 0;
+            quizData.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                const fb = document.getElementById(`feedback-${idx}`);
+                fb.classList.remove('hidden', 'text-green-700', 'text-rose-600');
+                if (selected && selected.value === item.answer) {
+                    score++;
+                    fb.textContent = `✓ Correct! (${item.answer})`;
+                    fb.classList.add('text-green-700');
+                } else {
+                    fb.textContent = `✗ Correct Answer: ${item.answer}`;
+                    fb.classList.add('text-rose-600');
+                }
+            });
+            const scoreBox = document.getElementById('quizScoreBox');
+            scoreBox.classList.remove('hidden');
+            scoreBox.textContent = `🎉 You scored ${score} out of ${quizData.length}!`;
+        });
+    </script>
+</body>
+</html>

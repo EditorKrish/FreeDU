@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10. AI Agent Swarm — Website Rebuild Animation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth hardware-accelerated cursor glide */
+        .agent-cursor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 40;
+            will-change: transform;
+            transition: opacity 0.25s ease;
+        }
+
+        /* Block construction states inside the simulated webpage */
+        .build-block {
+            opacity: 0;
+            transform: scale(0.96) translateY(6px);
+            outline: 1px dashed rgba(255, 255, 255, 0.14);
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.35s ease,
+                        outline-color 0.35s ease;
+        }
+
+        .build-block.wireframe {
+            opacity: 0.45;
+            transform: scale(1) translateY(0);
+            outline: 1px dashed rgba(139, 92, 246, 0.55);
+            background-color: rgba(139, 92, 246, 0.05) !important;
+        }
+
+        .build-block.built {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            outline: 1px solid transparent;
+        }
+
+        /* Subtle blueprint grid background */
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-[#070709] text-[#f4f4f6] antialiased min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-violet-500/30">
+
+    <section class="w-full max-w-6xl space-y-4">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+                <span class="text-xs font-mono text-violet-400">10 / SAAI.PRO // SWARM REBUILD</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Your sites, rebuilt by an AI agent swarm.</h1>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400">Pick a preset snapshot, set cursor count & speed, and watch agents assemble the DOM live.</p>
+        </div>
+
+        <!-- Swarm Control Bar (Matching Reference Controls) -->
+        <div class="rounded-2xl border border-white/10 bg-[#0d0e13] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+            <!-- Site Preset Selector -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <button data-preset="portfolio" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-violet-500/20 text-violet-200 border border-violet-500/40 transition">
+                    01 Studio Portfolio
+                </button>
+                <button data-preset="saas" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/5 text-zinc-400 border border-white/10 hover:text-white transition">
+                    02 AI Cloud Platform
+                </button>
+                <button data-preset="commerce" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/5 text-zinc-400 border border-white/10 hover:text-white transition">
+                    03 Spatial Storefront
+                </button>
+            </div>
+
+            <!-- Sliders & Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
+                <!-- Agents Count (1–32) -->
+                <label class="flex items-center gap-2 text-zinc-300">
+                    <span class="text-zinc-500">Agents</span>
+                    <input id="agent-count-slider" type="range" min="1" max="32" value="12" class="w-20 sm:w-24 accent-violet-500 cursor-pointer">
+                    <span id="agent-count-val" class="w-6 text-right text-violet-300 font-semibold">12</span>
+                </label>
+
+                <!-- Speed Multiplier -->
+                <label class="flex items-center gap-2 text-zinc-300">
+                    <span class="text-zinc-500">Speed</span>
+                    <input id="speed-slider" type="range" min="0.5" max="4" step="0.5" value="1.5" class="w-20 sm:w-24 accent-emerald-400 cursor-pointer">
+                    <span id="speed-val" class="w-8 text-right text-emerald-300 font-semibold">1.5×</span>
+                </label>
+
+                <!-- Follow Build Toggle -->
+                <button id="follow-btn" class="px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-zinc-300 hover:bg-white/10 transition flex items-center gap-1.5">
+                    <span id="follow-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+                    Follow build
+                </button>
+
+                <!-- Start / Rebuild Swarm Button -->
+                <button id="start-swarm-btn" class="px-4 py-1.5 rounded-lg bg-white text-black font-semibold hover:bg-zinc-200 active:scale-95 transition shadow-md">
+                    ▶ Start swarm
+                </button>
+            </div>
+        </div>
+
+        <!-- Simulated Browser Viewport Stage -->
+        <div class="rounded-2xl border border-white/10 bg-[#090a0e] overflow-hidden shadow-2xl">
+            <!-- Browser Chrome Header -->
+            <div class="h-10 bg-[#111218] border-b border-white/10 px-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <div class="flex-1 max-w-md bg-black/50 border border-white/10 rounded-md px-3 py-1 text-[11px] font-mono text-zinc-400 flex items-center justify-between">
+                    <span id="browser-url">https://studio-kinetic.design</span>
+                    <span id="build-progress-text" class="text-violet-400">0% assembled</span>
+                </div>
+                <div class="text-[11px] font-mono text-zinc-500 hidden sm:block" id="active-workers-label">
+                    12 cursors active
+                </div>
+            </div>
+
+            <!-- Interactive Live Canvas Container -->
+            <div id="swarm-viewport" class="relative w-full h-[500px] sm:h-[540px] overflow-y-auto overflow-x-hidden blueprint-grid p-5 sm:p-8 scroll-smooth">
+                <!-- Dynamic Webpage Blocks Injected Here -->
+                <div id="site-canvas" class="max-w-4xl mx-auto space-y-5 pb-12"></div>
+
+                <!-- Floating Multiplayer AI Cursors Layer -->
+                <div id="cursors-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const siteCanvas = document.getElementById('site-canvas');
+            const cursorsLayer = document.getElementById('cursors-layer');
+            const viewport = document.getElementById('swarm-viewport');
+            const urlDisplay = document.getElementById('browser-url');
+            const progressText = document.getElementById('build-progress-text');
+            const activeWorkersLabel = document.getElementById('active-workers-label');
+
+            const countSlider = document.getElementById('agent-count-slider');
+            const countVal = document.getElementById('agent-count-val');
+            const speedSlider = document.getElementById('speed-slider');
+            const speedVal = document.getElementById('speed-val');
+            const startBtn = document.getElementById('start-swarm-btn');
+            const followBtn = document.getElementById('follow-btn');
+            const followDot = document.getElementById('follow-dot');
+            const presetBtns = document.querySelectorAll('.preset-btn');
+
+            let currentPreset = 'portfolio';
+            let followBuild = false;
+            let animationFrameId = null;
+            let agents = [];
+            let blocks = [];
+            let builtCount = 0;
+
+            // Distinct multiplayer agent personas & colors
+            const agentPalette = [
+                { name: 'Layout-01', color: '#8b5cf6' },
+                { name: 'CSS-Grid', color: '#10b981' },
+                { name: 'Type-Bot', color: '#f59e0b' },
+                { name: 'Shader-AI', color: '#ec4899' },
+                { name: 'DOM-Sync', color: '#06b6d4' },
+                { name: 'Motion-04', color: '#f97316' },
+                { name: 'Asset-Gen', color: '#6366f1' },
+                { name: 'A11y-Node', color: '#14b8a6' }
+            ];
+
+            // Prepared site snapshots (mirrors reference site snapshots)
+            const presets = {
+                portfolio: {
+                    url: 'https://studio-kinetic.design',
+                    html: `
+                        <!-- Navbar -->
+                        <div class="build-block rounded-xl bg-white/[0.04] border border-white/10 px-5 py-3.5 flex items-center justify-between">
+                            <div class="font-bold tracking-tight text-white flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-sm bg-violet-500"></span> KINETIC.STUDIO
+                            </div>
+                            <div class="flex gap-4 text-xs font-mono text-zinc-400">
+                                <span>Work</span><span>Lab</span><span>Contact</span>
+                            </div>
+                        </div>
+                        <!-- Hero Split -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="build-block md:col-span-2 rounded-2xl bg-gradient-to-br from-violet-600/25 via-indigo-950/50 to-zinc-900 border border-violet-500/30 p-6 sm:p-8 flex flex-col justify-between min-h-[210px]">
+                                <span class="text-[11px] font-mono text-violet-300 uppercase tracking-widest">Creative Engineering</span>
+                                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-3">Interfaces with tactile physics & soul.</h2>
+                                <div class="mt-5 flex gap-2.5">
+                                    <span class="px-3.5 py-1.5 rounded-lg bg-white text-black text-xs font-semibold">Explore Archive</span>
+                                    <span class="px-3.5 py-1.5 rounded-lg bg-white/10 text-white text-xs font-mono">2026 Reel</span>
+                                </div>
+                            </div>
+                            <div class="build-block rounded-2xl bg-gradient-to-tr from-fuchsia-600/30 to-amber-500/20 border border-white/15 p-6 flex flex-col justify-between min-h-[210px]">
+                                <span class="text-xs font-mono text-amber-300">LIVE METRIC</span>
+                                <div>
+                                    <div class="text-4xl font-black text-white">60 FPS</div>
+                                    <p class="text-xs text-zinc-300 mt-1">Zero-layout-shift GPU compositing.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 3-Column Bento Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="build-block rounded-xl bg-zinc-900/90 border border-white/10 p-5 space-y-2">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-mono text-xs">01</div>
+                                <h3 class="font-bold text-white text-sm">Spatial Typography</h3>
+                                <p class="text-xs text-zinc-400 leading-relaxed">Variable font axes driven by real-time cursor velocity.</p>
+                            </div>
+                            <div class="build-block rounded-xl bg-zinc-900/90 border border-white/10 p-5 space-y-2">
+                                <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-mono text-xs">02</div>
+                                <h3 class="font-bold text-white text-sm">WebGL Fluid Masks</h3>
+                                <p class="text-xs text-zinc-400 leading-relaxed">Custom fragment shaders with damped spring inertia.</p>
+                            </div>
+                            <div class="build-block rounded-xl bg-zinc-900/90 border border-white/10 p-5 space-y-2">
+                                <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-mono text-xs">03</div>
+                                <h3 class="font-bold text-white text-sm">Autonomous DOM</h3>
+                                <p class="text-xs text-zinc-400 leading-relaxed">Multi-agent parallel component hydration.</p>
+                            </div>
+                        </div>
+                        <!-- Footer Banner -->
+                        <div class="build-block rounded-xl bg-white/[0.03] border border-white/10 p-4 flex items-center justify-between text-xs font-mono text-zinc-400">
+                            <span>READY FOR DEPLOYMENT</span>
+                            <span class="text-emerald-400">● ALL NODES VERIFIED</span>
+                        </div>
+                    `
+                },
+                saas: {
+                    url: 'https://nebula-compute.ai',
+                    html: `
+                        <div class="build-block rounded-xl bg-zinc-900/90 border border-white/10 px-5 py-3.5 flex items-center justify-between">
+                            <span class="font-mono font-bold text-emerald-400 text-sm">▲ NEBULA.AI</span>
+                            <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-mono">CLUSTER ONLINE</span>
+                        </div>
+                        <div class="build-block rounded-2xl bg-gradient-to-r from-emerald-950/80 via-zinc-900 to-cyan-950/70 border border-emerald-500/30 p-7 text-center space-y-3">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono text-emerald-300">DISTRIBUTED INFERENCE</span>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Sub-millisecond Agent Orchestration</h2>
+                            <p class="text-xs sm:text-sm text-zinc-300 max-w-xl mx-auto">Spawn parallel reasoning workers across global edge regions with automatic state reconciliation.</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="build-block rounded-xl bg-zinc-900 border border-white/10 p-4">
+                                <div class="text-[11px] font-mono text-zinc-500">LATENCY</div>
+                                <div class="text-xl font-bold text-white mt-1">11.4 ms</div>
+                            </div>
+                            <div class="build-block rounded-xl bg-zinc-900 border border-white/10 p-4">
+                                <div class="text-[11px] font-mono text-zinc-500">THROUGHPUT</div>
+                                <div class="text-xl font-bold text-emerald-400 mt-1">1.4M tok/s</div>
+                            </div>
+                            <div class="build-block rounded-xl bg-zinc-900 border border-white/10 p-4">
+                                <div class="text-[11px] font-mono text-zinc-500">UPTIME</div>
+                                <div class="text-xl font-bold text-white mt-1">99.998%</div>
+                            </div>
+                            <div class="build-block rounded-xl bg-zinc-900 border border-white/10 p-4">
+                                <div class="text-[11px] font-mono text-zinc-500">ACTIVE SWARMS</div>
+                                <div class="text-xl font-bold text-cyan-400 mt-1">4,820</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="build-block rounded-xl bg-black/60 border border-white/10 p-5 font-mono text-xs text-zinc-300 space-y-1.5">
+                                <div class="text-emerald-400">$ swarm deploy --regions=all</div>
+                                <div class="text-zinc-500">› Provisioning vector memory shards...</div>
+                                <div class="text-zinc-400">› 32 worker cursors synchronized.</div>
+                            </div>
+                            <div class="build-block rounded-xl bg-zinc-900/90 border border-white/10 p-5 flex flex-col justify-between">
+                                <div class="text-sm font-bold text-white">Zero-Config Edge Routing</div>
+                                <p class="text-xs text-zinc-400 mt-1">Traffic automatically shifts to lowest-latency inference nodes.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                commerce: {
+                    url: 'https://objects.supply/drop-09',
+                    html: `
+                        <div class="build-block rounded-xl bg-white/[0.04] border border-white/10 px-5 py-3.5 flex items-center justify-between">
+                            <span class="font-extrabold tracking-widest text-xs uppercase text-white">OBJECTS // SUPPLY</span>
+                            <span class="text-xs font-mono text-amber-300">CART (02)</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="build-block rounded-2xl bg-gradient-to-br from-amber-500/30 via-orange-600/20 to-zinc-900 border border-amber-400/30 p-6 flex flex-col justify-between min-h-[220px]">
+                                <span class="text-xs font-mono text-amber-300">LIMITED EDITION // 09</span>
+                                <div>
+                                    <h2 class="text-2xl sm:text-3xl font-black text-white">Tactile Field Synthesizer</h2>
+                                    <p class="text-xs text-zinc-300 mt-1">CNC-machined aluminum enclosure with OLED waveform display.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="build-block rounded-xl bg-zinc-900 border border-white/10 p-4 flex flex-col justify-between">
+                                    <span class="text-[11px] font-mono text-zinc-500">MODULE A</span>
+                                    <div class="text-sm font-bold text-white">Analog Filter</div>
+                                </div>
+                                <div class="build-block rounded-xl bg-zinc-900 border border-white/10 p-4 flex flex-col justify-between">
+                                    <span class="text-[11px] font-mono text-zinc-500">MODULE B</span>
+                                    <div class="text-sm font-bold text-white">FM Drum Core</div>
+                                </div>
+                                <div class="build-block col-span-2 rounded-xl bg-amber-400 text-black p-4 flex items-center justify-between">
+                                    <span class="font-bold text-sm">Pre-Order Hardware</span>
+                                    <span class="font-mono text-xs font-bold">$480 USD →</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="build-block rounded-xl bg-zinc-900/90 border border-white/10 p-4 flex items-center justify-between text-xs font-mono text-zinc-400">
+                            <span>FREE GLOBAL EXPRESS SHIPPING</span>
+                            <span class="text-white">BATCH #04 IN PRODUCTION</span>
+                        </div>
+                    `
+                }
+            };
+
+            // Create SVG cursor element for each AI agent
+            function createCursorEl(persona, index) {
+                const el = document.createElement('div');
+                el.className = 'agent-cursor flex items-start gap-1';
+                el.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="${persona.color}" stroke="#070709" stroke-width="2">
+                        <path d="M4 2L20 10L12 13L9 21L4 2Z"/>
+                    </svg>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold text-black shadow-md whitespace-nowrap" style="background:${persona.color}">
+                        ${persona.name}-${String(index + 1).padStart(2, '0')}
+                    </span>
+                `;
+                return el;
+            }
+
+            // Initialize and run the swarm build simulation
+            function startSwarm() {
+                if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+                const preset = presets[currentPreset];
+                urlDisplay.textContent = preset.url;
+                siteCanvas.innerHTML = preset.html;
+                cursorsLayer.innerHTML = '';
+                viewport.scrollTop = 0;
+
+                // Gather all target DOM blocks to construct
+                const blockEls = Array.from(siteCanvas.querySelectorAll('.build-block'));
+                blocks = blockEls.map((el, idx) => ({
+                    el,
+                    idx,
+                    state: 'pending', // 'pending' -> 'wireframe' -> 'built'
+                    workDone: 0,
+                    workRequired: 100
+                }));
+
+                builtCount = 0;
+                progressText.textContent = '0% assembled';
+
+                const numAgents = parseInt(countSlider.value, 10);
+                activeWorkersLabel.textContent = `${numAgents} cursor${numAgents > 1 ? 's' : ''} active`;
+
+                const vpRect = viewport.getBoundingClientRect();
+                agents = [];
+
+                for (let i = 0; i < numAgents; i++) {
+                    const persona = agentPalette[i % agentPalette.length];
+                    const cursorEl = createCursorEl(persona, i);
+                    cursorsLayer.appendChild(cursorEl);
+
+                    agents.push({
+                        el: cursorEl,
+                        x: Math.random() * (vpRect.width - 80) + 20,
+                        y: Math.random() * 200 + 20,
+                        targetBlock: null,
+                        offsetX: (Math.random() - 0.5) * 60,
+                        offsetY: (Math.random() - 0.5) * 24,
+                        wobblePhase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                // Assign initial blocks to agents
+                agents.forEach((agent, i) => {
+                    if (blocks.length > 0) {
+                        agent.targetBlock = blocks[i % blocks.length];
+                    }
+                });
+
+                let lastTime = performance.now();
+
+                function tick(now) {
+                    const dt = Math.min(0.05, (now - lastTime) / 1000);
+                    lastTime = now;
+                    const speedMult = parseFloat(speedSlider.value);
+
+                    const vpRect = viewport.getBoundingClientRect();
+                    const unfinished = blocks.filter(b => b.state !== 'built');
+
+                    // Follow build auto-scroll to active frontier
+                    if (followBuild && unfinished.length > 0) {
+                        const frontierEl = unfinished[0].el;
+                        const targetScroll = Math.max(0, frontierEl.offsetTop - 120);
+                        viewport.scrollTop += (targetScroll - viewport.scrollTop) * 0.08;
+                    }
+
+                    agents.forEach((agent) => {
+                        agent.wobblePhase += dt * 7 * speedMult;
+
+                        // Pick a new unfinished block if needed
+                        if (!agent.targetBlock || agent.targetBlock.state === 'built') {
+                            if (unfinished.length > 0) {
+                                // Bias toward earlier blocks so the page builds top-to-bottom naturally
+                                const poolSize = Math.min(unfinished.length, 4);
+                                agent.targetBlock = unfinished[Math.floor(Math.random() * poolSize)];
+                                agent.offsetX = (Math.random() - 0.5) * 70;
+                                agent.offsetY = (Math.random() - 0.5) * 24;
+                            } else {
+                                // Idle orbit once build finishes
+                                agent.x += Math.cos(agent.wobblePhase * 0.4) * 0.8;
+                                agent.y += Math.sin(agent.wobblePhase * 0.4) * 0.8;
+                                agent.el.style.transform = `translate3d(${agent.x}px, ${agent.y}px, 0)`;
+                                return;
+                            }
+                        }
+
+                        const b = agent.targetBlock;
+                        const bRect = b.el.getBoundingClientRect();
+
+                        // Target coordinates relative to the scrollable viewport container
+                        const targetX = (bRect.left - vpRect.left) + bRect.width * 0.5 + agent.offsetX + Math.sin(agent.wobblePhase) * 14;
+                        const targetY = (bRect.top - vpRect.top) + viewport.scrollTop + bRect.height * 0.5 + agent.offsetY + Math.cos(agent.wobblePhase) * 8;
+
+                        // Smooth spring-like cursor movement
+                        const lerpFactor = Math.min(1, dt * 7.5 * speedMult);
+                        agent.x += (targetX - agent.x) * lerpFactor;
+                        agent.y += (targetY - agent.y) * lerpFactor;
+
+                        agent.el.style.transform = `translate3d(${agent.x}px, ${agent.y}px, 0)`;
+
+                        // Check proximity to apply build work
+                        const dist = Math.hypot(targetX - agent.x, targetY - agent.y);
+                        if (dist < 45 && b.state !== 'built') {
+                            b.workDone += dt * 115 * speedMult;
+
+                            if (b.state === 'pending' && b.workDone >= 25) {
+                                b.state = 'wireframe';
+                                b.el.classList.add('wireframe');
+                            } else if (b.state === 'wireframe' && b.workDone >= b.workRequired) {
+                                b.state = 'built';
+                                b.el.classList.remove('wireframe');
+                                b.el.classList.add('built');
+                                builtCount++;
+                                const pct = Math.round((builtCount / blocks.length) * 100);
+                                progressText.textContent = pct === 100 ? '100% complete ✓' : `${pct}% assembled`;
+                            }
+                        }
+                    });
+
+                    // Fade cursors out gently once 100% assembled
+                    if (builtCount === blocks.length) {
+                        agents.forEach(a => a.el.style.opacity = '0.35');
+                    }
+
+                    animationFrameId = requestAnimationFrame(tick);
+                }
+
+                animationFrameId = requestAnimationFrame(tick);
+            }
+
+            // UI Event Listeners
+            countSlider.addEventListener('input', (e) => {
+                countVal.textContent = e.target.value;
+            });
+            countSlider.addEventListener('change', startSwarm);
+
+            speedSlider.addEventListener('input', (e) => {
+                speedVal.textContent = `${parseFloat(e.target.value).toFixed(1).replace('.0', '')}×`;
+            });
+
+            startBtn.addEventListener('click', startSwarm);
+
+            followBtn.addEventListener('click', () => {
+                followBuild = !followBuild;
+                followDot.className = followBuild
+                    ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse'
+                    : 'w-2 h-2 rounded-full bg-zinc-500';
+                followBtn.classList.toggle('border-emerald-500/40', followBuild);
+                followBtn.classList.toggle('text-emerald-300', followBuild);
+            });
+
+            presetBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentPreset = btn.dataset.preset;
+                    presetBtns.forEach(b => {
+                        const active = b === btn;
+                        b.className = active
+                            ? 'preset-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-violet-500/20 text-violet-200 border border-violet-500/40 transition'
+                            : 'preset-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/5 text-zinc-400 border border-white/10 hover:text-white transition';
+                    });
+                    startSwarm();
+                });
+            });
+
+            // Launch on load
+            startSwarm();
+        });
+    </script>
+</body>
+</html>

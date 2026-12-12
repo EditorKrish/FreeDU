@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04. Particle Disintegration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#070709] text-[#f4f4f6] antialiased min-h-screen flex items-center justify-center p-4 sm:p-8">
+
+    <!-- 04. PARTICLE DISINTEGRATION (Inspired by igloo.inc) -->
+    <section class="w-full max-w-5xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2">
+            <div>
+                <span class="text-xs font-mono text-cyan-400">04 / IGLOO.INC</span>
+                <h1 class="text-2xl font-bold tracking-tight">Particle Disintegration</h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <p class="text-xs sm:text-sm text-zinc-400 hidden sm:block">Brush across the ice monolith or toggle dissolve.</p>
+                <button id="disintegrate-btn" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-mono hover:bg-cyan-500/30 transition">
+                    Disintegrate / Reform
+                </button>
+            </div>
+        </div>
+        <div class="relative w-full h-[380px] rounded-2xl overflow-hidden border border-white/10 bg-[#05080f]">
+            <canvas id="particle-canvas" class="w-full h-full cursor-crosshair"></canvas>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            const btn = document.getElementById('disintegrate-btn');
+            let width, height;
+            let particles = [];
+            let disintegrated = false;
+
+            function initParticles() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                width = canvas.width = rect.width;
+                height = canvas.height = rect.height;
+                particles = [];
+
+                const cols = Math.floor(Math.min(width * 0.65, 420) / 7);
+                const rows = Math.floor(Math.min(height * 0.55, 190) / 7);
+                const startX = (width - cols * 7) / 2;
+                const startY = (height - rows * 7) / 2;
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const ox = startX + c * 7;
+                        const oy = startY + r * 7;
+                        particles.push({
+                            ox, oy,
+                            x: ox, y: oy,
+                            vx: 0, vy: 0,
+                            size: 3.2,
+                            hue: 185 + (c / cols) * 35
+                        });
+                    }
+                }
+            }
+            initParticles();
+            window.addEventListener('resize', initParticles);
+
+            function scatter(mx, my) {
+                particles.forEach(p => {
+                    const dx = p.x - mx;
+                    const dy = p.y - my;
+                    const d = Math.hypot(dx, dy);
+                    if (d < 70) {
+                        const angle = Math.atan2(dy, dx);
+                        const force = (70 - d) * 0.35;
+                        p.vx += Math.cos(angle) * force;
+                        p.vy += Math.sin(angle) * force - 1.5;
+                    }
+                });
+            }
+
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                scatter(e.clientX - rect.left, e.clientY - rect.top);
+            });
+            canvas.addEventListener('touchmove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const t = e.touches[0];
+                scatter(t.clientX - rect.left, t.clientY - rect.top);
+            }, { passive: true });
+
+            btn.addEventListener('click', () => {
+                disintegrated = !disintegrated;
+                if (disintegrated) {
+                    particles.forEach(p => {
+                        p.vx = (Math.random() - 0.5) * 14;
+                        p.vy = (Math.random() - 0.7) * 14;
+                    });
+                }
+            });
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    if (!disintegrated) {
+                        p.vx += (p.ox - p.x) * 0.06;
+                        p.vy += (p.oy - p.y) * 0.06;
+                        p.vx *= 0.85;
+                        p.vy *= 0.85;
+                    } else {
+                        p.vy -= 0.05;
+                        p.vx *= 0.98;
+                        p.vy *= 0.98;
+                    }
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    ctx.fillStyle = `hsla(${p.hue}, 90%, 68%, 0.9)`;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        });
+    </script>
+</body>
+</html>

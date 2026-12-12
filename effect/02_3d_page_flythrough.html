@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02. 3D Page Flythrough</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .preserve-3d { transform-style: preserve-3d; }
+    </style>
+</head>
+<body class="bg-[#070709] text-[#f4f4f6] antialiased min-h-screen flex items-center justify-center p-4 sm:p-8">
+
+    <!-- 02. 3D PAGE FLYTHROUGH (Inspired by shopify.com/editions) -->
+    <section class="w-full max-w-5xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2">
+            <div>
+                <span class="text-xs font-mono text-emerald-400">02 / SHOPIFY EDITIONS</span>
+                <h1 class="text-2xl font-bold tracking-tight">3D Page Flythrough</h1>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400">Zoom out into Z-space to inspect stacked architectural DOM layers.</p>
+        </div>
+        <div class="relative w-full h-[420px] rounded-2xl overflow-hidden border border-white/10 bg-[#0b0d12] flex flex-col items-center justify-center perspective-1000 p-6">
+            <div id="flythrough-stage" class="relative w-full max-w-2xl h-64 preserve-3d transition-transform duration-700 ease-out">
+                <!-- Layer 1 (Back) -->
+                <div id="fly-layer-1" class="absolute inset-0 rounded-2xl bg-gradient-to-r from-emerald-950/90 to-teal-950/90 border border-emerald-500/30 p-6 flex flex-col justify-between shadow-2xl transition-all duration-700">
+                    <span class="text-xs font-mono text-emerald-400">Z-INDEX: -200px // INFRASTRUCTURE</span>
+                    <div class="text-xl font-bold text-white">Global Edge Checkout Engine</div>
+                </div>
+                <!-- Layer 2 (Mid) -->
+                <div id="fly-layer-2" class="absolute inset-0 rounded-2xl bg-gradient-to-r from-zinc-900/95 to-neutral-900/95 border border-white/15 p-6 flex flex-col justify-between shadow-2xl transition-all duration-700">
+                    <span class="text-xs font-mono text-amber-400">Z-INDEX: -100px // COMMERCE OS</span>
+                    <div class="text-xl font-bold text-white">Unified Retail & AI Storefronts</div>
+                </div>
+                <!-- Layer 3 (Front) -->
+                <div id="fly-layer-3" class="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 border border-white/30 p-6 flex flex-col justify-between shadow-2xl transition-all duration-700">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-100 bg-black/20 px-2.5 py-1 rounded-full">EDITIONS // FALL 2026</span>
+                        <span class="text-xs font-mono text-white/80">100+ UPDATES</span>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Spatial Architecture</h2>
+                        <p class="text-indigo-100 text-xs sm:text-sm mt-1">Click the button below to explode the layers into 3D Z-space.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom-left signature trigger button -->
+            <button id="flythrough-trigger" class="absolute bottom-5 left-5 z-20 flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white text-black font-semibold text-xs sm:text-sm shadow-xl hover:scale-105 active:scale-95 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                <span id="flythrough-label">Enter 3D Flythrough</span>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const trigger = document.getElementById('flythrough-trigger');
+            const label = document.getElementById('flythrough-label');
+            const stage = document.getElementById('flythrough-stage');
+            const l1 = document.getElementById('fly-layer-1');
+            const l2 = document.getElementById('fly-layer-2');
+            const l3 = document.getElementById('fly-layer-3');
+            let exploded = false;
+
+            function toggleLayers() {
+                exploded = !exploded;
+                if (exploded) {
+                    stage.style.transform = 'rotateX(22deg) rotateY(-24deg) scale(0.85)';
+                    l1.style.transform = 'translateZ(-130px) translateX(-45px) translateY(-30px)';
+                    l2.style.transform = 'translateZ(0px)';
+                    l3.style.transform = 'translateZ(130px) translateX(45px) translateY(30px)';
+                    label.textContent = 'Collapse Stack';
+                } else {
+                    stage.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+                    l1.style.transform = 'translateZ(0px)';
+                    l2.style.transform = 'translateZ(0px)';
+                    l3.style.transform = 'translateZ(0px)';
+                    label.textContent = 'Enter 3D Flythrough';
+                }
+            }
+
+            trigger.addEventListener('click', toggleLayers);
+        });
+    </script>
+</body>
+</html>

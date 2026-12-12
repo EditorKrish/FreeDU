@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DU Financial Accounting PYQ Analysis (Jan 2024 & Jan 2025) | Exam Blueprint</title>
+    <!-- Google Fonts for authentic handwritten look + clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'hand-title': ['"Caveat"', 'cursive'],
+                        'hand-body': ['"Kalam"', 'cursive'],
+                        'hand-note': ['"Patrick Hand"', 'cursive'],
+                        'ui': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#fdfbf7',
+                        'paper-dark': '#f4efe6',
+                        ink: '#1e293b',
+                        'ink-blue': '#1d4ed8',
+                        'ink-red': '#dc2626',
+                        'ink-green': '#15803d',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #e5e0d8;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .notebook-sheet {
+            background-color: #fdfbf7;
+            background-image: 
+                linear-gradient(90deg, transparent 54px, #fca5a5 54px, #fca5a5 56px, transparent 56px),
+                linear-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 100% 34px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.08), 0 10px 30px rgba(0,0,0,0.12), inset 0 0 60px rgba(245, 238, 220, 0.6);
+            position: relative;
+        }
+        @media (max-width: 640px) {
+            .notebook-sheet {
+                background-image: 
+                    linear-gradient(90deg, transparent 28px, #fca5a5 28px, #fca5a5 30px, transparent 30px),
+                    linear-gradient(#e2e8f0 1px, transparent 1px);
+            }
+        }
+        .binder-holes {
+            position: absolute;
+            left: 16px;
+            top: 0;
+            bottom: 0;
+            width: 24px;
+            background-image: radial-gradient(circle at 12px 45px, #d6d3cd 9px, #a8a29e 10px, transparent 11px);
+            background-size: 24px 120px;
+            pointer-events: none;
+        }
+        @media (max-width: 640px) { .binder-holes { display: none; } }
+
+        .highlight-yellow {
+            background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.6) 5.8%, rgba(254, 240, 138, 0.9) 93%, rgba(254, 240, 138, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .highlight-pink {
+            background: linear-gradient(104deg, rgba(251, 207, 232, 0) 0.9%, rgba(251, 207, 232, 1) 2.4%, rgba(251, 207, 232, 0.7) 93%, rgba(251, 207, 232, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .highlight-blue {
+            background: linear-gradient(104deg, rgba(186, 230, 253, 0) 0.9%, rgba(186, 230, 253, 1) 2.4%, rgba(186, 230, 253, 0.7) 93%, rgba(186, 230, 253, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .highlight-green {
+            background: linear-gradient(104deg, rgba(187, 247, 208, 0) 0.9%, rgba(187, 247, 208, 1) 2.4%, rgba(187, 247, 208, 0.7) 93%, rgba(187, 247, 208, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .sketch-box {
+            border: 2px solid #334155;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .sketch-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 3px 5px 0px rgba(30, 41, 59, 0.14);
+        }
+        .sticky-note {
+            background: #fef9c3;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.12);
+            transform: rotate(-1deg);
+            border-bottom-right-radius: 24px 6px;
+        }
+        .no-hl .highlight-yellow, .no-hl .highlight-pink, .no-hl .highlight-blue, .no-hl .highlight-green {
+            background: transparent !important;
+        }
+        @media print {
+            body { background: white; }
+            .no-print { display: none !important; }
+            .notebook-sheet { box-shadow: none; border: none; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-200 selection:text-slate-900">
+
+    <!-- Top Floating PYQ Analysis Toolbar -->
+    <header class="no-print sticky top-0 z-50 bg-paper/95 backdrop-blur-md border-b border-stone-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-rose-100 border-2 border-slate-800 font-hand-title font-bold text-xl text-rose-700 shadow-sm">
+                    PYQ
+                </span>
+                <div>
+                    <p class="font-ui text-[11px] font-bold uppercase tracking-wider text-rose-600">NEP-UGCF Paper Code: 2412091103 • Jan 2024 & Jan 2025 Papers</p>
+                    <h1 class="font-hand-title text-xl sm:text-2xl font-bold text-slate-900 leading-none">DU Financial Accounting (DSC) • PYQ Deep Analysis</h1>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="toggleHighlightBtn" class="font-ui text-xs font-semibold px-3 py-2 rounded-lg bg-yellow-200 hover:bg-yellow-300 border border-slate-700 text-slate-900 transition flex items-center gap-1.5 shadow-sm">
+                    <span>🖍️</span> <span id="hlBtnText">Highlighter: ON</span>
+                </button>
+                <button onclick="window.print()" class="font-ui text-xs font-bold px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-900 text-white transition flex items-center gap-1.5 shadow-sm">
+                    <span>🖨️</span> <span>Print / Save Analysis PDF</span>
+                </button>
+            </div>
+        </div>
+        <div class="w-full h-1 bg-stone-200">
+            <div id="readingProgress" class="h-full bg-gradient-to-r from-rose-500 via-amber-500 to-blue-600 w-0 transition-all duration-150"></div>
+        </div>
+    </header>
+
+    <!-- Main Layout: Sidebar + PYQ Breakdown Sheet -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex flex-col lg:flex-row gap-6 items-start">
+
+        <!-- Left Sidebar: Quick Navigation -->
+        <aside class="no-print w-full lg:w-72 lg:sticky lg:top-20 shrink-0 bg-paper rounded-2xl border-2 border-slate-800 p-4 shadow-md">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-stone-300 pb-2 mb-3">
+                <span class="font-hand-title text-2xl font-bold text-ink-blue">🔍 PYQ Map</span>
+                <span class="font-ui text-[10px] font-bold bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full">90 Marks</span>
+            </div>
+            <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5 font-hand-note text-base">
+                <a href="#pattern-overview" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">📊 90-Mark NEP Blueprint</a>
+                <a href="#q1-analysis" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">1️⃣ Q1: True/False & Short Notes</a>
+                <a href="#q2-analysis" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">2️⃣ Q2: AS-10 Dep. vs AS-2 FIFO</a>
+                <a href="#q3-analysis" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">3️⃣ Q3: Final A/cs vs NPO + GST</a>
+                <a href="#q4-analysis" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">4️⃣ Q4: Branch Accounting (18M)</a>
+                <a href="#q5-analysis" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">5️⃣ Q5: Dept. A/cs & Lease (AS-19)</a>
+                <a href="#tf-solutions" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-bold transition truncate">✅ Solved PYQ True/False Bank</a>
+            </nav>
+
+            <!-- Golden Takeaways Box -->
+            <div class="mt-4 pt-3 border-t-2 border-dashed border-stone-300 font-ui text-xs text-slate-700 space-y-2">
+                <p class="font-bold text-rose-700 uppercase tracking-wider">⚡ 3 Major Revelations</p>
+                <p>1. <strong>NEP Code 2412091103</strong> is <strong>90 Marks</strong> (5 Questions × 18 Marks each).</p>
+                <p>2. <strong>Lease Financing (AS-19)</strong> appears in Q5 (Theory + GIL/UFI numerical!).</p>
+                <p>3. <strong>GST Set-off Order</strong> (IGST/CGST/SGST) is asked in BOTH Q1 and Q3!</p>
+            </div>
+        </aside>
+
+        <!-- Main Handwritten Notebook Sheet -->
+        <main class="notebook-sheet flex-1 w-full rounded-2xl border border-stone-300 pl-10 pr-5 sm:pl-20 sm:pr-10 py-8 sm:py-12 font-hand-body text-lg sm:text-[19px] leading-[34px]">
+            <div class="binder-holes"></div>
+
+            <!-- Header Banner -->
+            <div class="border-b-2 border-slate-800 pb-5 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <div class="inline-block bg-rose-100 border border-rose-400 text-rose-900 font-ui text-xs font-bold px-3 py-0.5 rounded-full mb-2">
+                        VERIFIED ANALYSIS OF JAN 2024 (SR. 1506) & JAN 2025 (SR. 887) PAPERS
+                    </div>
+                    <h1 class="font-hand-title text-4xl sm:text-5xl font-bold text-ink-blue tracking-wide">
+                        PYQ TREND & TOPIC ANALYSIS
+                    </h1>
+                    <h2 class="font-hand-title text-2xl sm:text-3xl font-bold text-slate-800 mt-1">
+                        B.Com (NEP-UGCF) • Financial Accounting (UPC: 2412091103)
+                    </h2>
+                </div>
+                <div class="sketch-box bg-amber-50 px-4 py-2 text-right shrink-0">
+                    <p class="font-hand-note text-sm text-slate-500">Total Marks: 90 (3 Hours)</p>
+                    <p class="font-hand-note text-base font-bold text-ink-red">5 Questions × 18 Marks</p>
+                </div>
+            </div>
+
+            <!-- IMPORTANT NOTE ON OLD VS NEW SYLLABUS -->
+            <section class="mb-8">
+                <div class="sticky-note p-5 border border-amber-300 rounded-xl">
+                    <h3 class="font-hand-title text-2xl font-bold text-amber-900 mb-1">📌 Crucial Note on the 3 PDFs You Uploaded</h3>
+                    <p class="text-base">
+                        • <strong>File 1 (`Financial Accounting.pdf` — Sr. 887, Jan 2025)</strong> and <strong>File 2 (`Financial Accounting I 1506.pdf` — Sr. 1506, Jan 2024)</strong> are the exact <strong>Current NEP Syllabus (UPC 2412091103, 90 Marks)</strong> papers!<br>
+                        • <strong>File 3 (`Financial Accounting PYQ.pdf` — Sr. 8401, UPC 52411101)</strong> is the <em>old CBCS 75-mark paper</em> (which included Partnership Dissolution/Garner vs. Murray—now moved out of Sem I DSC). However, its <strong>Final Accounts, NPO, Depreciation, Inventory, and Branch/Dept. questions</strong> follow the exact same adjustment style!
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 1: EXACT 90-MARK QUESTION PAPER BLUEPRINT         -->
+            <!-- ========================================================= -->
+            <section id="pattern-overview" class="mb-12 scroll-mt-24">
+                <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue mb-3">
+                    📊 Exact 90-Mark Paper Structure (100% Consistent Across 2024 & 2025)
+                </h2>
+                <p class="text-base mb-4">
+                    In both the Jan 2024 and Jan 2025 papers, the examiner followed an <strong>identical unit-by-unit structure</strong>. Every question carries <strong>18 Marks</strong> with internal choice (`OR`):
+                </p>
+
+                <div class="overflow-x-auto sketch-box bg-white p-3">
+                    <table class="w-full text-left border-collapse text-sm sm:text-base">
+                        <thead class="bg-amber-100 border-b-2 border-slate-800 font-hand-title text-xl">
+                            <tr>
+                                <th class="p-2.5">Q. No.</th>
+                                <th class="p-2.5">Marks Split</th>
+                                <th class="p-2.5">Primary Option</th>
+                                <th class="p-2.5">Internal Choice (OR)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-300">
+                            <tr>
+                                <td class="p-2.5 font-bold text-ink-blue">Q1</td>
+                                <td class="p-2.5 font-bold">12 + 6 = 18</td>
+                                <td class="p-2.5"><strong>(a)</strong> True/False with Reasons (Any 6 of 8/9 × 2M = 12M)</td>
+                                <td class="p-2.5"><strong>(b)</strong> Short Notes (Any 2 of 3 × 3M = 6M) — <em>No full OR</em></td>
+                            </tr>
+                            <tr class="bg-blue-50/40">
+                                <td class="p-2.5 font-bold text-ink-green">Q2</td>
+                                <td class="p-2.5 font-bold">6 + 12 = 18</td>
+                                <td class="p-2.5"><strong>(a)</strong> AS-2 Theory (6M) + <strong>(b)</strong> <strong>Machinery A/c (Depreciation AS-10)</strong> (12M)</td>
+                                <td class="p-2.5"><strong>(a)</strong> AS-10 Theory (6M) + <strong>(b)</strong> <strong>Perpetual Inventory (FIFO / W.Avg)</strong> (12M)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 font-bold text-purple-800">Q3</td>
+                                <td class="p-2.5 font-bold">18 or 12+6</td>
+                                <td class="p-2.5"><strong>Final Accounts of Sole Trader</strong> with Adjustments (+ GST ITC Set-off)</td>
+                                <td class="p-2.5"><strong>Not-for-Profit Organisation (NPO)</strong>: Income & Exp. + Balance Sheet (+ Fund A/c)</td>
+                            </tr>
+                            <tr class="bg-amber-50/50">
+                                <td class="p-2.5 font-bold text-amber-900">Q4</td>
+                                <td class="p-2.5 font-bold">6+12 or 18</td>
+                                <td class="p-2.5"><strong>Inland Branch: Debtors System</strong> (Theory 6M + Practical 12M or full 18M)</td>
+                                <td class="p-2.5"><strong>Inland Branch: Stock & Debtors System</strong> (18M Practical at Invoice Price)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 font-bold text-ink-red">Q5</td>
+                                <td class="p-2.5 font-bold">12 + 6 = 18</td>
+                                <td class="p-2.5"><strong>(a) Departmental Trading & P&L A/c</strong> (12M) + <strong>(b) Lease Theory (AS-19)</strong> (6M)</td>
+                                <td class="p-2.5"><strong>(a) Lease Numerical (GIL & UFI)</strong> (12M) + <strong>(b) Dept. Accounting Theory</strong> (6M)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- QUESTION-BY-QUESTION DEEP ANALYSIS                        -->
+            <!-- ========================================================= -->
+
+            <!-- Q1 ANALYSIS -->
+            <section id="q1-analysis" class="mb-10 scroll-mt-24">
+                <div class="flex items-center gap-2 border-b-2 border-ink-blue pb-1 mb-3">
+                    <span class="bg-ink-blue text-white font-ui text-xs font-bold px-2.5 py-1 rounded-lg">QUESTION 1 (18 MARKS)</span>
+                    <h2 class="font-hand-title text-3xl font-bold text-ink-blue">Conceptual Framework, Accounting Standards & GST Rules</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
+                    <div class="sketch-box bg-white p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-slate-900 mb-1">🎯 High-Frequency True/False Traps (2 Marks Each)</h3>
+                        <ul class="space-y-1.5 text-sm sm:text-base">
+                            <li>• <strong>Qualitative vs. Quantitative:</strong> Relevance, Reliability, Understandability & Comparability are <span class="highlight-yellow font-bold">Qualitative</span> (NOT quantitative!) characteristics.</li>
+                            <li>• <strong>AS-29 Provisions vs. Contingent Liabilities:</strong> Provisions require a <em>reliable estimate</em>; Contingent liabilities are <em>possible</em> (not always probable) obligations shown in <strong>Footnotes</strong>, NOT inside Balance Sheet liabilities!</li>
+                            <li>• <strong>AS-5 Extraordinary vs. Prior Period Items:</strong> Fire/Earthquake = <em>Extraordinary</em>; Theft/Error of last year detected this year = <em>Prior Period Item</em> (not extraordinary!).</li>
+                            <li>• <strong>GST ITC Set-Off Priority:</strong> Input IGST → Output IGST first, then CGST/SGST. Input SGST → Output IGST first, then SGST (NEVER CGST!).</li>
+                        </ul>
+                    </div>
+
+                    <div class="sketch-box bg-blue-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-blue mb-1">📝 Repeated Short Notes (3 Marks Each)</h3>
+                        <ul class="space-y-1.5 text-sm sm:text-base">
+                            <li>1. <strong>Fundamental Accounting Assumptions (AS-1):</strong> Going Concern, Consistency, Accrual.</li>
+                            <li>2. <strong>AS vs. Ind AS & Need for IFRS:</strong> Historical cost vs. Fair Value; Rule-based vs. Principle-based; Carve-outs.</li>
+                            <li>3. <strong>Adjusting vs. Non-Adjusting Events (AS-4):</strong> Events after Balance Sheet date providing evidence of conditions existing on B/S date (e.g., insolvency of a debtor) vs. new conditions arising later (e.g., fire after B/S date).</li>
+                            <li>4. <strong>GAAP & Prior Period Items (AS-5).</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q2 ANALYSIS -->
+            <section id="q2-analysis" class="mb-10 scroll-mt-24">
+                <div class="flex items-center gap-2 border-b-2 border-ink-green pb-1 mb-3">
+                    <span class="bg-ink-green text-white font-ui text-xs font-bold px-2.5 py-1 rounded-lg">QUESTION 2 (18 MARKS)</span>
+                    <h2 class="font-hand-title text-3xl font-bold text-ink-green">AS-10 Depreciation (Machinery A/c) vs. AS-2 Inventory Valuation</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
+                    <div class="sketch-box bg-green-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-green mb-1">⚙️ Machinery A/c Pattern (12 Marks)</h3>
+                        <ul class="space-y-1.5 text-sm sm:text-base">
+                            <li>• <strong>Capitalised Cost Trap:</strong> Always add <code>Purchase Price + Custom Duty + Freight + Installation/Erection</code> (e.g., ₹4L + ₹80k + ₹1.2L = ₹6,00,000 in Jan 2025 paper!).</li>
+                            <li>• <strong>Part-Sale of Machine:</strong> Separate the 1/3rd sold portion from day 1 in working notes so profit/loss on sale is exact.</li>
+                            <li>• <strong>Method Change (2024 Paper):</strong> WDV 10% changed to SLM 15% on 1 Apr 2022 → Apply <strong>Prospectively</strong> on the WDV as on 1 Apr 2022!</li>
+                        </ul>
+                    </div>
+
+                    <div class="sketch-box bg-amber-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-amber-900 mb-1">📦 Stores Ledger / FIFO & W.Avg Traps (12 Marks)</h3>
+                        <ul class="space-y-1.5 text-sm sm:text-base">
+                            <li>• <strong>Loss by Fire (Abnormal Loss — 2025 Paper):</strong> Treated like an issue at FIFO cost; <strong>excluded from COGS</strong> (debited to P&L).</li>
+                            <li>• <strong>Normal Loss (2024 Paper):</strong> Reduces available quantity WITHOUT reducing total cost → automatically inflates per-unit cost of good units!</li>
+                            <li>• <strong>Purchase Return (2024 Paper):</strong> Returned at the exact rate of the specific purchase batch (e.g., 200 units returned from 20.02.2023 batch @ ₹50).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q3 ANALYSIS -->
+            <section id="q3-analysis" class="mb-10 scroll-mt-24">
+                <div class="flex items-center gap-2 border-b-2 border-purple-700 pb-1 mb-3">
+                    <span class="bg-purple-700 text-white font-ui text-xs font-bold px-2.5 py-1 rounded-lg">QUESTION 3 (18 MARKS)</span>
+                    <h2 class="font-hand-title text-3xl font-bold text-purple-900">Final Accounts (Sole Trader) vs. NPO + GST Set-off</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
+                    <div class="sketch-box bg-white p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-blue mb-1">📊 Final Accounts Killer Adjustments</h3>
+                        <ul class="space-y-1.5 text-sm sm:text-base">
+                            <li>• <strong>Sale on Approval Basis (2025 Paper):</strong> Deduct <strong>Selling Price (₹1,600)</strong> from Sales & Debtors; add <strong>Cost Price (₹1,400)</strong> to Closing Stock!</li>
+                            <li>• <strong>Unrecorded Credit Sale/Purchase + IGST (2024 Paper):</strong> Add taxable value to Sales/Purchases, add IGST to Output/Input IGST, and add <em>Total (Value + IGST)</em> to Debtors/Creditors!</li>
+                            <li>• <strong>Drawings Hidden in Trial Balance:</strong> <em>Income Tax</em> & <em>Life Insurance Premium</em> are personal → deduct from Capital!</li>
+                            <li>• <strong>Provision Sequence:</strong> <code>Debtors − Further Bad Debts → New Provision for Doubtful Debts (5%) → Provision for Discount on Debtors (2%)</code>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sketch-box bg-rose-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-red mb-1">🏥 NPO & GST Statement (6 Marks)</h3>
+                        <ul class="space-y-1.5 text-sm sm:text-base">
+                            <li>• <strong>Member × Fee Trap (2025 Paper):</strong> <code>2,160 members × ₹250 = ₹5,40,000</code> goes directly to Income & Expenditure Cr.; difference vs. ₹4,86,000 received = ₹54,000 Current Year Outstanding Subscription!</li>
+                            <li>• <strong>Hidden Interest on Fixed Deposit / Investment:</strong> Compare actual interest received against <code>Principal × Rate%</code> to catch accrued interest!</li>
+                            <li>• <strong>Prize Endowment Fund (2025 Q3b):</strong> Fund (₹14L) + Donation (₹2L) + Interest Recd (₹84k) + <strong>Accrued Interest (₹28k, since 8% of 14L = ₹1,12,000!)</strong> − Prize Awarded (₹1.4L) = ₹15,72,000 on Liabilities side!</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q4 ANALYSIS -->
+            <section id="q4-analysis" class="mb-10 scroll-mt-24">
+                <div class="flex items-center gap-2 border-b-2 border-amber-700 pb-1 mb-3">
+                    <span class="bg-amber-700 text-white font-ui text-xs font-bold px-2.5 py-1 rounded-lg">QUESTION 4 (18 MARKS)</span>
+                    <h2 class="font-hand-title text-3xl font-bold text-amber-900">Inland Branch Accounting (Debtors vs. Stock & Debtors System)</h2>
+                </div>
+
+                <div class="sketch-box bg-amber-50 p-4 text-base">
+                    <p class="mb-2"><strong>100% Guaranteed 18-Mark Question on Dependent Inland Branches at Invoice Price:</strong></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base">
+                        <div class="bg-white p-3 rounded-xl border border-amber-200">
+                            <strong class="text-ink-blue">Option A: Debtors System (Branch A/c)</strong>
+                            <p class="mt-1">• Convert Cost Price stock to Invoice Price if needed (2024 Paper gave Cost Price!).<br>• Prepare Memorandum <em>Branch Debtors A/c</em> to find missing Closing Debtors or Cash Collected.<br>• Reverse Loading on Opening Stock, Net Goods Sent & Closing Stock.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-amber-200">
+                            <strong class="text-ink-green">Option B: Stock & Debtors System</strong>
+                            <p class="mt-1">• Prepare: <em>Branch Stock A/c</em> (at IP), <em>Branch Debtors A/c</em>, <em>Branch Petty Cash A/c</em>, <em>Branch Adjustment A/c</em> (for Gross Profit & Loading), and <em>Branch P&L A/c</em> (for Net Profit).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q5 ANALYSIS -->
+            <section id="q5-analysis" class="mb-10 scroll-mt-24">
+                <div class="flex items-center gap-2 border-b-2 border-cyan-700 pb-1 mb-3">
+                    <span class="bg-cyan-700 text-white font-ui text-xs font-bold px-2.5 py-1 rounded-lg">QUESTION 5 (18 MARKS)</span>
+                    <h2 class="font-hand-title text-3xl font-bold text-cyan-900">Departmental Accounting & Lease Accounting (AS-19)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
+                    <div class="sketch-box bg-teal-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-teal-900 mb-1">🏬 Departmental Accounting (12M + 6M)</h3>
+                        <ul class="space-y-1.5 text-sm sm:text-base">
+                            <li>• <strong>2024 Paper Pattern:</strong> Standard Departmental Trading & P&L with common expenses apportioned by Light Points, Asset Value, Floor Area, Workers, and Net Sales.</li>
+                            <li>• <strong>2025 Paper Pattern (Uniform GP Ratio Trick!):</strong> Given Purchase Units, Sales Units, Selling Price/Unit & Total Purchases (₹19,18,000) → First find <em>Opening Stock Units</em> (<code>Sales + Closing − Purchases</code>), compute total sales value of all purchased units to find uniform GP%, then deduce per-unit cost price for each department!</li>
+                        </ul>
+                    </div>
+
+                    <div class="sketch-box bg-sky-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-blue mb-1">📑 Lease Accounting AS-19 (12M Numerical + 6M Theory)</h3>
+                        <p class="text-sm sm:text-base mb-1">Appeared in <strong>BOTH 2024 & 2025</strong> with exact same formula:</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-sky-200 text-sm space-y-1">
+                            <p>1. <strong>Gross Investment in Lease (GIL):</strong><br><code>(Annual Lease Rental × Lease Period) + GRV + UGRV</code></p>
+                            <p>2. <strong>Net Investment in Lease (NIL):</strong><br><code>Present Value (PV) of (Lease Rentals + GRV + UGRV) discounted at IRR (15%)</code></p>
+                            <p>3. <strong>Unearned Finance Income (UFI):</strong><br><code>GIL − NIL</code></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SOLVED PYQ TRUE/FALSE ANSWER KEY (JAN 2024 & JAN 2025)    -->
+            <!-- ========================================================= -->
+            <section id="tf-solutions" class="scroll-mt-24">
+                <div class="sketch-box bg-slate-900 text-white p-6">
+                    <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-yellow-300 mb-3">
+                        ✅ Solved PYQ True/False Bank (From Jan 2024 & Jan 2025 Papers)
+                    </h2>
+                    <div class="space-y-2.5 text-sm sm:text-base">
+                        <div class="bg-white/10 p-3 rounded-xl border border-white/15">
+                            <p><strong class="text-rose-300">1. "Relevance is one of the quantitative characteristics of financial statements."</strong> → <span class="text-rose-400 font-bold">FALSE.</span> Relevance is a <em>qualitative</em> characteristic (along with Reliability, Understandability & Comparability).</p>
+                        </div>
+                        <div class="bg-white/10 p-3 rounded-xl border border-white/15">
+                            <p><strong class="text-emerald-300">2. "Provisions can't be made when a reliable estimate of the amount can't be made."</strong> → <span class="text-emerald-400 font-bold">TRUE.</span> Under AS-29, a provision is recognised only when a reliable estimate of the obligation can be made; otherwise it is disclosed as a contingent liability.</p>
+                        </div>
+                        <div class="bg-white/10 p-3 rounded-xl border border-white/15">
+                            <p><strong class="text-rose-300">3. "Contingent items are always probable items."</strong> → <span class="text-rose-400 font-bold">FALSE.</span> Under AS-29, contingent liabilities are <em>possible</em> obligations (or present obligations where outflow is not probable or cannot be reliably estimated).</p>
+                        </div>
+                        <div class="bg-white/10 p-3 rounded-xl border border-white/15">
+                            <p><strong class="text-rose-300">4. "Convention of materiality recommends full, fair, and adequate disclosure."</strong> → <span class="text-rose-400 font-bold">FALSE.</span> That is the <em>Convention of Full Disclosure</em>; Materiality states that only significant items influencing user decisions should be disclosed separately.</p>
+                        </div>
+                        <div class="bg-white/10 p-3 rounded-xl border border-white/15">
+                            <p><strong class="text-emerald-300">5. "Input IGST can be utilized to offset Output IGST before Output CGST and SGST."</strong> → <span class="text-emerald-400 font-bold">TRUE.</span> Input IGST must first be completely exhausted against Output IGST before adjusting against Output CGST/SGST.</p>
+                        </div>
+                        <div class="bg-white/10 p-3 rounded-xl border border-white/15">
+                            <p><strong class="text-rose-300">6. "Detection of theft of stock related to previous financial year in current year is an extraordinary item."</strong> → <span class="text-rose-400 font-bold">FALSE.</span> Under AS-5, errors/omissions of earlier years discovered in the current year are <em>Prior Period Items</em>, not extraordinary items.</p>
+                        </div>
+                        <div class="bg-white/10 p-3 rounded-xl border border-white/15">
+                            <p><strong class="text-rose-300">7. "Pending lawsuit against a firm is shown in Balance Sheet under liability head."</strong> → <span class="text-rose-400 font-bold">FALSE.</span> A pending lawsuit is a <em>Contingent Liability</em> and is disclosed outside the Balance Sheet in <strong>Footnotes / Notes to Accounts</strong>.</p>
+                        </div>
+                        <div class="bg-white/10 p-3 rounded-xl border border-white/15">
+                            <p><strong class="text-rose-300">8. "Prior period items are those that occurred and got settled in the past."</strong> → <span class="text-rose-400 font-bold">FALSE.</span> Under AS-5, prior period items are incomes or expenses that arise in the <em>current period</em> as a result of errors or omissions in the preparation of financial statements of one or more prior periods.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const progressBar = document.getElementById('readingProgress');
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progressBar.style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
+        });
+
+        let hlEnabled = true;
+        document.getElementById('toggleHighlightBtn').addEventListener('click', () => {
+            hlEnabled = !hlEnabled;
+            document.body.classList.toggle('no-hl', !hlEnabled);
+            document.getElementById('hlBtnText').textContent = hlEnabled ? 'Highlighter: ON' : 'Highlighter: OFF';
+        });
+    </script>
+</body>
+</html>

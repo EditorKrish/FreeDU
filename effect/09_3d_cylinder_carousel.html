@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09. 3D Cylinder Carousel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .preserve-3d { transform-style: preserve-3d; }
+    </style>
+</head>
+<body class="bg-[#070709] text-[#f4f4f6] antialiased min-h-screen flex items-center justify-center p-4 sm:p-8">
+
+    <!-- 09. CYLINDER CAROUSEL (Inspired by outpacestudios.com) -->
+    <section class="w-full max-w-5xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2">
+            <div>
+                <span class="text-xs font-mono text-teal-400">09 / OUTPACE STUDIOS</span>
+                <h1 class="text-2xl font-bold tracking-tight">3D Cylinder Carousel</h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="cyl-prev" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono">← Prev</button>
+                <button id="cyl-next" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono">Next →</button>
+            </div>
+        </div>
+        <div id="cylinder-area" class="relative w-full h-[380px] rounded-2xl overflow-hidden border border-white/10 bg-[#090a0f] flex items-center justify-center perspective-1000 cursor-grab active:cursor-grabbing select-none">
+            <div id="cylinder-spinner" class="relative w-56 h-64 preserve-3d transition-transform duration-500 ease-out">
+                <!-- 6 Panels injected via JS in a 360deg cylinder -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const spinner = document.getElementById('cylinder-spinner');
+            const area = document.getElementById('cylinder-area');
+            const prevBtn = document.getElementById('cyl-prev');
+            const nextBtn = document.getElementById('cyl-next');
+
+            const slides = [
+                { title: 'Kinetic Brand', tag: '01', grad: 'from-teal-500 to-emerald-700' },
+                { title: 'Spatial Audio', tag: '02', grad: 'from-indigo-500 to-blue-700' },
+                { title: 'Neural Canvas', tag: '03', grad: 'from-fuchsia-500 to-purple-700' },
+                { title: 'Hyper Grid', tag: '04', grad: 'from-amber-500 to-orange-700' },
+                { title: 'Zero Latency', tag: '05', grad: 'from-rose-500 to-pink-700' },
+                { title: 'Fluid Core', tag: '06', grad: 'from-cyan-500 to-sky-700' }
+            ];
+
+            const radius = 230;
+            const step = 360 / slides.length;
+            let angle = 0;
+
+            slides.forEach((s, i) => {
+                const panel = document.createElement('div');
+                panel.className = `absolute inset-0 rounded-2xl bg-gradient-to-br ${s.grad} p-5 flex flex-col justify-between border border-white/25 shadow-xl`;
+                panel.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
+                panel.innerHTML = `
+                    <span class="text-xs font-mono text-white/80">PROJECT // ${s.tag}</span>
+                    <div>
+                        <h2 class="text-xl font-extrabold text-white">${s.title}</h2>
+                        <p class="text-[11px] text-white/80 mt-1">360° CSS Preserve-3D Drum</p>
+                    </div>
+                `;
+                spinner.appendChild(panel);
+            });
+
+            function rotate(delta) {
+                angle += delta;
+                spinner.style.transform = `translateZ(-100px) rotateY(${angle}deg)`;
+            }
+            rotate(0);
+
+            prevBtn.addEventListener('click', () => rotate(step));
+            nextBtn.addEventListener('click', () => rotate(-step));
+
+            let startX = 0;
+            let dragging = false;
+            area.addEventListener('mousedown', (e) => { dragging = true; startX = e.clientX; });
+            window.addEventListener('mouseup', (e) => {
+                if (!dragging) return;
+                dragging = false;
+                const diff = e.clientX - startX;
+                if (Math.abs(diff) > 25) rotate(diff > 0 ? step : -step);
+            });
+            area.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+            area.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].clientX - startX;
+                if (Math.abs(diff) > 25) rotate(diff > 0 ? step : -step);
+            });
+        });
+    </script>
+</body>
+</html>

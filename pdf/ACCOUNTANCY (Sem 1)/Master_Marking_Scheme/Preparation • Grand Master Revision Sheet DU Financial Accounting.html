@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preparation • Grand Master Revision Sheet | DU Financial Accounting (DSC-3)</title>
+    <!-- Google Fonts for authentic handwritten look + clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'hand-title': ['"Caveat"', 'cursive'],
+                        'hand-body': ['"Kalam"', 'cursive'],
+                        'hand-note': ['"Patrick Hand"', 'cursive'],
+                        'ui': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#fdfbf7',
+                        'paper-dark': '#f4efe6',
+                        ink: '#1e293b',
+                        'ink-blue': '#1d4ed8',
+                        'ink-red': '#dc2626',
+                        'ink-green': '#15803d',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #e5e0d8;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .notebook-sheet {
+            background-color: #fdfbf7;
+            background-image: 
+                linear-gradient(90deg, transparent 54px, #fca5a5 54px, #fca5a5 56px, transparent 56px),
+                linear-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 100% 34px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.08), 0 10px 30px rgba(0,0,0,0.12), inset 0 0 60px rgba(245, 238, 220, 0.6);
+            position: relative;
+        }
+        @media (max-width: 640px) {
+            .notebook-sheet {
+                background-image: 
+                    linear-gradient(90deg, transparent 28px, #fca5a5 28px, #fca5a5 30px, transparent 30px),
+                    linear-gradient(#e2e8f0 1px, transparent 1px);
+            }
+        }
+        .binder-holes {
+            position: absolute;
+            left: 16px;
+            top: 0;
+            bottom: 0;
+            width: 24px;
+            background-image: radial-gradient(circle at 12px 45px, #d6d3cd 9px, #a8a29e 10px, transparent 11px);
+            background-size: 24px 120px;
+            pointer-events: none;
+        }
+        @media (max-width: 640px) { .binder-holes { display: none; } }
+
+        .highlight-yellow {
+            background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.6) 5.8%, rgba(254, 240, 138, 0.9) 93%, rgba(254, 240, 138, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .highlight-pink {
+            background: linear-gradient(104deg, rgba(251, 207, 232, 0) 0.9%, rgba(251, 207, 232, 1) 2.4%, rgba(251, 207, 232, 0.7) 93%, rgba(251, 207, 232, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .highlight-blue {
+            background: linear-gradient(104deg, rgba(186, 230, 253, 0) 0.9%, rgba(186, 230, 253, 1) 2.4%, rgba(186, 230, 253, 0.7) 93%, rgba(186, 230, 253, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .highlight-green {
+            background: linear-gradient(104deg, rgba(187, 247, 208, 0) 0.9%, rgba(187, 247, 208, 1) 2.4%, rgba(187, 247, 208, 0.7) 93%, rgba(187, 247, 208, 0) 98%);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .sketch-box {
+            border: 2px solid #334155;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .sketch-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 3px 5px 0px rgba(30, 41, 59, 0.14);
+        }
+        .sticky-note {
+            background: #fef9c3;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.12);
+            transform: rotate(-1deg);
+            border-bottom-right-radius: 24px 6px;
+        }
+        .no-hl .highlight-yellow, .no-hl .highlight-pink, .no-hl .highlight-blue, .no-hl .highlight-green {
+            background: transparent !important;
+        }
+        @media print {
+            body { background: white; }
+            .no-print { display: none !important; }
+            .notebook-sheet { box-shadow: none; border: none; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-200 selection:text-slate-900">
+
+    <!-- Top Floating Exam Preparation Toolbar -->
+    <header class="no-print sticky top-0 z-50 bg-paper/95 backdrop-blur-md border-b border-stone-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-rose-100 border-2 border-slate-800 font-hand-title font-bold text-xl text-rose-700 shadow-sm">
+                    ★
+                </span>
+                <div>
+                    <p class="font-ui text-[11px] font-bold uppercase tracking-wider text-rose-600">DU B.Com (Prog./Hons.) • Sem I • All 5 Units (Lessons 1–12)</p>
+                    <h1 class="font-hand-title text-xl sm:text-2xl font-bold text-slate-900 leading-none">Preparation • Grand Master Revision Sheet</h1>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="toggleHighlightBtn" class="font-ui text-xs font-semibold px-3 py-2 rounded-lg bg-yellow-200 hover:bg-yellow-300 border border-slate-700 text-slate-900 transition flex items-center gap-1.5 shadow-sm">
+                    <span>🖍️</span> <span id="hlBtnText">Highlighter: ON</span>
+                </button>
+                <button onclick="window.print()" class="font-ui text-xs font-bold px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-900 text-white transition flex items-center gap-1.5 shadow-sm">
+                    <span>🖨️</span> <span>Print / Save Exam PDF</span>
+                </button>
+            </div>
+        </div>
+        <div class="w-full h-1 bg-stone-200">
+            <div id="readingProgress" class="h-full bg-gradient-to-r from-rose-500 via-amber-500 to-emerald-600 w-0 transition-all duration-150"></div>
+        </div>
+    </header>
+
+    <!-- Main Layout: Quick Jump Index + Master Revision Sheet -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex flex-col lg:flex-row gap-6 items-start">
+
+        <!-- Sticky Exam Jump Sidebar -->
+        <aside class="no-print w-full lg:w-72 lg:sticky lg:top-20 shrink-0 bg-paper rounded-2xl border-2 border-slate-800 p-4 shadow-md">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-stone-300 pb-2 mb-3">
+                <span class="font-hand-title text-2xl font-bold text-ink-blue">🚀 Quick Jump Map</span>
+                <span class="font-ui text-[10px] font-bold bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full">5 Units</span>
+            </div>
+            <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5 font-hand-note text-base">
+                <a href="#unit-1" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">📘 Unit I: Concepts, AS & Process</a>
+                <a href="#unit-2" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">📗 Unit II: AS-9, AS-10 & AS-2</a>
+                <a href="#unit-3" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">📙 Unit III: Final Accounts & NPO</a>
+                <a href="#unit-4" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">📕 Unit IV: Branch & Dept. A/cs</a>
+                <a href="#unit-5" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-100 transition text-slate-800 font-bold truncate">💻 Unit V: CAS & TallyPrime</a>
+                <a href="#formulas-vault" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold transition truncate">🧮 Master Formula & AS Vault</a>
+                <a href="#mega-quiz" class="px-2.5 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-ink-blue font-bold transition truncate">✍️ 15-Q Grand Mock Test</a>
+            </nav>
+
+            <!-- Exam Day Checklist -->
+            <div class="mt-4 pt-3 border-t-2 border-dashed border-stone-300 font-ui text-xs text-slate-700 space-y-1.5">
+                <p class="font-bold text-slate-900 uppercase tracking-wider">✅ Exam Hall Checklist</p>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-600"> Working Notes shown clearly</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-600"> Narrations written in Journal</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-600"> Dual effect checked for Adjustments</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-600"> Loading reversed on IP stock</label>
+            </div>
+        </aside>
+
+        <!-- Master Handwritten Notebook Sheet -->
+        <main class="notebook-sheet flex-1 w-full rounded-2xl border border-stone-300 pl-10 pr-5 sm:pl-20 sm:pr-10 py-8 sm:py-12 font-hand-body text-lg sm:text-[19px] leading-[34px]">
+            <div class="binder-holes"></div>
+
+            <!-- Hero Header -->
+            <div class="border-b-2 border-slate-800 pb-5 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <div class="inline-block bg-rose-100 border border-rose-400 text-rose-900 font-ui text-xs font-bold px-3 py-0.5 rounded-full mb-2">
+                        UNIVERSITY OF DELHI • LAST-MINUTE EXAM BOOSTER
+                    </div>
+                    <h1 class="font-hand-title text-4xl sm:text-5xl font-bold text-ink-blue tracking-wide">
+                        PREPARATION • GRAND MASTER REVISION SHEET
+                    </h1>
+                    <h2 class="font-hand-title text-2xl sm:text-3xl font-bold text-slate-800 mt-1">
+                        Complete Syllabus Cheat-Sheet: Units I to V (Lessons 1–12)
+                    </h2>
+                </div>
+                <div class="sketch-box bg-amber-50 px-4 py-2 text-right shrink-0">
+                    <p class="font-hand-note text-sm text-slate-500">Paper: DSC-3 Financial Accounting</p>
+                    <p class="font-hand-note text-base font-bold text-ink-red">100% Exam-Focused Summary</p>
+                </div>
+            </div>
+
+            <!-- High-Yield Exam Strategy Sticky Note -->
+            <section class="mb-10">
+                <div class="sticky-note p-5 border border-amber-300 rounded-xl">
+                    <h3 class="font-hand-title text-2xl font-bold text-amber-900 mb-2">🔥 High-Weightage Exam Blueprint (How Questions Are Asked)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-hand-note text-base">
+                        <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200">
+                            <strong class="text-ink-blue">Unit I (Theory + Short Notes):</strong><br>
+                            Concepts vs. Conventions, AS vs. Ind AS, Trail Balance Errors & Suspense A/c.
+                        </div>
+                        <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200">
+                            <strong class="text-ink-green">Unit II (Practical + AS):</strong><br>
+                            Machine A/c (SLM/WDV + Sale), AS-9 Revenue, AS-2 Stock Valuation (FIFO/W.Avg).
+                        </div>
+                        <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200">
+                            <strong class="text-ink-red">Units III, IV & V (Full Questions):</strong><br>
+                            Final Accounts with Adjustments / NPO, Branch (Debtors/Stock & Debtors) / Dept., TallyPrime.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- UNIT I: THEORETICAL FRAMEWORK & ACCOUNTING PROCESS         -->
+            <!-- ========================================================= -->
+            <section id="unit-1" class="mb-12 scroll-mt-24">
+                <div class="flex items-center gap-2 border-b-2 border-ink-blue pb-1 mb-4">
+                    <span class="bg-ink-blue text-white font-ui text-xs font-bold px-2.5 py-1 rounded-lg">UNIT I</span>
+                    <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-blue">Accounting Concepts, Standards & Process (Lessons 1–3)</h2>
+                </div>
+
+                <!-- 1. Golden Rules & Fundamental Assumptions -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 text-base">
+                    <div class="sketch-box bg-blue-50/80 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-blue mb-1">⚖️ 3 Golden Rules (Business Viewpoint)</h3>
+                        <ul class="space-y-1">
+                            <li>• <strong>Personal A/c:</strong> <span class="text-ink-green font-bold">Dr.</span> The Receiver | <span class="text-ink-red font-bold">Cr.</span> The Giver</li>
+                            <li>• <strong>Real A/c:</strong> <span class="text-ink-green font-bold">Dr.</span> What comes in | <span class="text-ink-red font-bold">Cr.</span> What goes out</li>
+                            <li>• <strong>Nominal A/c:</strong> <span class="text-ink-green font-bold">Dr.</span> Expenses & Losses | <span class="text-ink-red font-bold">Cr.</span> Incomes & Gains</li>
+                        </ul>
+                    </div>
+
+                    <div class="sketch-box bg-amber-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-amber-900 mb-1">🧠 3 Fundamental Assumptions (AS-1: G-C-A)</h3>
+                        <ul class="space-y-1">
+                            <li>• <strong>G</strong>oing Concern: Indefinite life (basis for depreciation & cost valuation).</li>
+                            <li>• <strong>C</strong>onsistency: Same accounting policies year after year.</li>
+                            <li>• <strong>A</strong>ccrual: Record revenue when earned & expense when incurred.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 2. Rapid-Fire Concepts & Conventions Matrix -->
+                <div class="overflow-x-auto sketch-box bg-white p-3 mb-5">
+                    <h3 class="font-hand-title text-2xl font-bold text-slate-900 mb-2">📌 Rapid-Fire Concepts & Conventions Trigger Table</h3>
+                    <table class="w-full text-left border-collapse text-sm sm:text-base">
+                        <thead class="bg-amber-100 border-b-2 border-slate-800 font-hand-title text-xl">
+                            <tr>
+                                <th class="p-2">Concept / Convention</th>
+                                <th class="p-2">One-Line Exam Rule & Practical Application</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-300">
+                            <tr>
+                                <td class="p-2 font-bold text-ink-blue">Business Entity</td>
+                                <td class="p-2">Owner ≠ Business; Capital is an internal liability; Drawings reduce capital.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-bold text-ink-blue">Money Measurement</td>
+                                <td class="p-2">Only monetary events recorded (ignores strikes, morale, quality).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-bold text-ink-blue">Dual Aspect</td>
+                                <td class="p-2"><code>Assets = Liabilities + Capital</code> (every debit has an equal credit).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-bold text-ink-blue">Matching Concept</td>
+                                <td class="p-2">Match current year's expenses against current year's revenues (Prepaid/Outstanding).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-bold text-ink-red">Conservatism (Prudence)</td>
+                                <td class="p-2"><em>"Anticipate no profit, provide for all possible losses"</em> → Stock at Cost or NRV (lower); Provision for Bad Debts.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-bold text-ink-red">Materiality & Full Disclosure</td>
+                                <td class="p-2">Disclose all significant facts in footnotes; expense trivial items (e.g., stapler/ink) immediately.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 3. AS, IFRS, Ind AS & Accounting Process Triggers -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
+                    <div class="sketch-box bg-sky-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-blue mb-1">🌍 AS, IFRS & Ind AS Key Facts</h3>
+                        <ul class="space-y-1 text-sm sm:text-base">
+                            <li>• <strong>ASB:</strong> Formed by ICAI on <strong>21 April 1977</strong>. Law always overrides AS in case of conflict.</li>
+                            <li>• <strong>Ind AS:</strong> IFRS-converged standards with Indian <em>carve-outs</em>. Mandatory from 1 Apr 2016 (Net worth ≥ ₹500 Cr) & 1 Apr 2017 (Listed / ≥ ₹250 Cr).</li>
+                            <li>• <strong>Withdrawn AS:</strong> AS-6 (merged in AS-10), AS-8 (merged in AS-26), AS 30–32.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sketch-box bg-rose-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-red mb-1">📒 Journal, Subsidiary & Trial Balance Traps</h3>
+                        <ul class="space-y-1 text-sm sm:text-base">
+                            <li>• <strong>Trade Discount:</strong> Never recorded in books; <strong>Cash Discount:</strong> Always recorded.</li>
+                            <li>• <strong>Credit Asset Purchase:</strong> Goes to <strong>Journal Proper</strong> (NOT Purchases Book!).</li>
+                            <li>• <strong>Errors NOT caught by Trial Balance:</strong> Complete Omission, Principle, Compensating, Wrong Account, Wrong Original Entry.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- UNIT II: BUSINESS INCOME, DEPRECIATION & INVENTORY         -->
+            <!-- ========================================================= -->
+            <section id="unit-2" class="mb-12 scroll-mt-24">
+                <div class="flex items-center gap-2 border-b-2 border-ink-green pb-1 mb-4">
+                    <span class="bg-ink-green text-white font-ui text-xs font-bold px-2.5 py-1 rounded-lg">UNIT II</span>
+                    <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-ink-green">Business Income, Depreciation & Inventory (Lessons 4–6)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base">
+                    <!-- Lesson 4 -->
+                    <div class="sketch-box bg-amber-50 p-4">
+                        <span class="font-ui text-xs font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded">Lesson 4 • AS-9</span>
+                        <h3 class="font-hand-title text-2xl font-bold text-slate-900 mt-1">Income & AS-9 Rules</h3>
+                        <ul class="space-y-1 text-sm mt-1">
+                            <li>• <strong>Capital Exp:</strong> Increases earning capacity / >1 yr benefit (Asset). Installation & freight on new machine = Capital Exp!</li>
+                            <li>• <strong>AS-9 Sale of Goods:</strong> Recognise when ownership & risks/rewards transfer.</li>
+                            <li>• <strong>AS-9 Interest:</strong> Time proportion; <strong>Royalty:</strong> Accrual; <strong>Dividend:</strong> Right to receive established.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lesson 5 -->
+                    <div class="sketch-box bg-sky-50 p-4">
+                        <span class="font-ui text-xs font-bold bg-sky-200 text-sky-900 px-2 py-0.5 rounded">Lesson 5 • AS-10</span>
+                        <h3 class="font-hand-title text-2xl font-bold text-slate-900 mt-1">Depreciation (PPE)</h3>
+                        <ul class="space-y-1 text-sm mt-1">
+                            <li>• <strong>SLM:</strong> Fixed on Original Cost; can reach zero.</li>
+                            <li>• <strong>WDV:</strong> Decreasing on Book Value; never reaches zero; equalises total burden (Dep + Repairs).</li>
+                            <li>• <strong>AS-10 Method Change:</strong> Treated as Change in Accounting Estimate → applied <strong>Prospectively</strong>!</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lesson 6 -->
+                    <div class="sketch-box bg-green-50 p-4">
+                        <span class="font-ui text-xs font-bold bg-green-200 text-green-900 px-2 py-0.5 rounded">Lesson 6 • AS-2</span>
+                        <h3 class="font-hand-title text-2xl font-bold text-slate-900 mt-1">Inventory Valuation</h3>
+                        <ul class="space-y-1 text-sm mt-1">
+                            <li>• <strong>Valuation Rule:</strong> <span class="highlight-yellow font-bold">Cost or NRV, whichever is LOWER</span>.</li>
+                            <li>• <strong>Permitted Formulas:</strong> FIFO & Weighted Average only (<strong>LIFO is banned</strong>).</li>
+                            <li>• <strong>Exclude from Cost:</strong> Abnormal loss, Selling & Admin costs, general storage.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- UNIT III: FINAL ACCOUNTS & NPO                             -->
+            <!-- ========================================================= -->
+            <section id="unit-3" class="mb-12 scroll-mt-24">
+                <div class="flex items-center gap-2 border-b-2 border-purple-700 pb-1 mb-4">
+                    <span class="bg-purple-700 text-white font-ui text-xs font-bold px-2.5 py-1 rounded-lg">UNIT III</span>
+                    <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-purple-900">Final Accounts & Non-Profit Organisations (Lessons 7–8)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
+                    <!-- Final Accounts Adjustments -->
+                    <div class="sketch-box bg-white p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-blue mb-1">📊 Sole Trader Final Accounts (Dual Effect)</h3>
+                        <ul class="space-y-1 text-sm sm:text-base">
+                            <li>• <strong>Inside Trial Balance:</strong> Shown <strong>ONCE</strong> | <strong>Outside (Adjustment):</strong> Shown <strong>TWICE</strong>.</li>
+                            <li>• <strong>Provision for Doubtful Debts:</strong> <code>New Provision + Bad Debts + Further Bad Debts − Old Provision</code> (Net Dr. to P&L).</li>
+                            <li>• <strong>Goods Distributed as Free Samples:</strong> Deduct from Purchases (Trading) & Dr. to Advertisement (P&L).</li>
+                            <li>• <strong>Manager's Commission:</strong> Before = <code>NP × R/100</code>; After = <code>NP × R/(100+R)</code>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- NPO Golden Rules -->
+                    <div class="sketch-box bg-rose-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-ink-red mb-1">🏥 Not-for-Profit Organisations (NPOs)</h3>
+                        <ul class="space-y-1 text-sm sm:text-base">
+                            <li>• <strong>Receipts & Payments A/c:</strong> Real A/c, Cash basis (Capital + Revenue).</li>
+                            <li>• <strong>Income & Expenditure A/c:</strong> Nominal A/c, Accrual basis (Current Year Revenue only) → <strong>Surplus / Deficit</strong>.</li>
+                            <li>• <strong>Subscription Income:</strong> <code>Received + Out. End + Adv. Beg − Out. Beg − Adv. End</code>.</li>
+                            <li>• <strong>Specific Fund (Match/Prize Fund):</strong> Add fund income & deduct fund expenses directly from that Fund in Balance Sheet!</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- UNIT IV: INLAND BRANCHES & DEPARTMENTAL ACCOUNTING         -->
+            <!-- ========================================================= -->
+            <section id="unit-4" class="mb-12 scroll-mt-24">
+                <div class="flex items-center gap-2 border-b-2 border-amber-700 pb-1 mb-4">
+                    <span class="bg-amber-700 text-white font-ui text-xs font-bold px-2.5 py-1 rounded-lg">UNIT IV</span>
+                    <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-amber-900">Inland Branches & Departmental Accounts (Lessons 9–10)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
+                    <div class="sketch-box bg-amber-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-amber-900 mb-1">🏢 Inland Branch Accounting</h3>
+                        <ul class="space-y-1 text-sm sm:text-base">
+                            <li>• <strong>Debtors System:</strong> Single Nominal <em>Branch A/c</em>. Credit sales, Bad debts & Discount to debtors do NOT appear directly (already reflected in Closing Debtors!).</li>
+                            <li>• <strong>Loading Elimination (IP − CP):</strong> Reverse loading on Opening Stock (Cr.), Net Goods Sent (Cr.), and Closing Stock (Dr. via Stock Reserve).</li>
+                            <li>• <strong>Stock & Debtors System:</strong> Uses <em>Branch Stock, Branch Debtors, Branch Adjustment (for Loading) & Branch P&L A/c</em>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sketch-box bg-teal-50 p-4">
+                        <h3 class="font-hand-title text-2xl font-bold text-teal-900 mb-1">🏬 Departmental Accounting</h3>
+                        <ul class="space-y-1 text-sm sm:text-base">
+                            <li>• <strong>Rent / Rates / Building Repairs:</strong> Floor Area Ratio.</li>
+                            <li>• <strong>Selling Exp. / Bad Debts / Carriage Outward:</strong> Net Sales Ratio.</li>
+                            <li>• <strong>Carriage Inward / Discount Received:</strong> Net Purchases Ratio.</li>
+                            <li>• <strong>Inter-Dept. Transfers:</strong> Eliminate unrealised profit on unsold transferred stock via <code>General P&L A/c Dr. To Stock Reserve A/c</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- UNIT V: COMPUTERISED ACCOUNTING & TALLYPRIME               -->
+            <!-- ========================================================= -->
+            <section id="unit-5" class="mb-12 scroll-mt-24">
+                <div class="flex items-center gap-2 border-b-2 border-cyan-700 pb-1 mb-4">
+                    <span class="bg-cyan-700 text-white font-ui text-xs font-bold px-2.5 py-1 rounded-lg">UNIT V</span>
+                    <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-cyan-900">Computerised Accounting & TallyPrime (Lessons 11–12)</h2>
+                </div>
+
+                <div class="sketch-box bg-cyan-50/70 p-4 text-base">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-white p-3 rounded-xl border border-cyan-200">
+                            <strong class="text-ink-blue">Software Categories</strong>
+                            <p class="text-sm mt-1">1. <strong>Ready-to-Use:</strong> TallyPrime, Busy, Marg.<br>2. <strong>Customised:</strong> Modified standard.<br>3. <strong>Tailor-Made:</strong> SAP ERP, Oracle.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-cyan-200">
+                            <strong class="text-ink-green">TallyPrime Defaults & GST</strong>
+                            <p class="text-sm mt-1">• <strong>28 Pre-defined Groups</strong> (15 Primary + 13 Sub).<br>• <strong>2 Default Ledgers:</strong> Cash & P&L A/c.<br>• <strong>CGST/SGST/IGST</strong> group: <em>Duties & Taxes</em>.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-cyan-200">
+                            <strong class="text-ink-red">Must-Know Shortcuts</strong>
+                            <p class="text-sm mt-1"><code>F4</code> Contra | <code>F5</code> Payment | <code>F6</code> Receipt | <code>F7</code> Journal | <code>F8</code> Sales | <code>F9</code> Purchase | <code>F11</code> Features | <code>Alt+G</code> Go To | <code>Alt+C</code> Create Master.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- MASTER FORMULA & ACCOUNTING STANDARDS VAULT               -->
+            <!-- ========================================================= -->
+            <section id="formulas-vault" class="mb-12 scroll-mt-24">
+                <div class="sketch-box bg-slate-900 text-white p-6">
+                    <h2 class="font-hand-title text-3xl sm:text-4xl font-bold text-yellow-300 mb-3">
+                        🧮 Master Formula & Important AS Quick-Reference Vault
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
+                        <div class="bg-white/10 p-4 rounded-xl border border-white/15 space-y-1.5">
+                            <p class="font-hand-title text-2xl text-emerald-300 font-bold">📐 8 Must-Memorise Exam Formulas</p>
+                            <p>1. <strong>Accounting Equation:</strong> <code>Assets = Liabilities + Capital</code></p>
+                            <p>2. <strong>COGS:</strong> <code>Opening Stock + Net Purchases + Direct Exp. − Closing Stock</code></p>
+                            <p>3. <strong>SLM Depreciation:</strong> <code>(Cost − Scrap Value) ÷ Useful Life</code></p>
+                            <p>4. <strong>NRV (AS-2):</strong> <code>Est. Selling Price − Est. Completion & Selling Costs</code></p>
+                            <p>5. <strong>Manager Comm. (After):</strong> <code>Net Profit × [Rate ÷ (100 + Rate)]</code></p>
+                            <p>6. <strong>Subscription (NPO):</strong> <code>Recd. + Out.(End) + Adv.(Beg) − Out.(Beg) − Adv.(End)</code></p>
+                            <p>7. <strong>Loading on IP:</strong> <code>If 25% on Cost → 25/125 (1/5) on Invoice Price</code></p>
+                            <p>8. <strong>Stock Reserve (Inter-Dept):</strong> <code>Unsold Transfer Stock × (Gross Profit ÷ Sales)</code></p>
+                        </div>
+
+                        <div class="bg-white/10 p-4 rounded-xl border border-white/15 space-y-1.5">
+                            <p class="font-hand-title text-2xl text-sky-300 font-bold">📜 Top 10 Exam-Asked Accounting Standards</p>
+                            <p>• <strong>AS-1:</strong> Disclosure of Accounting Policies (G-C-A)</p>
+                            <p>• <strong>AS-2:</strong> Valuation of Inventories (Lower of Cost or NRV)</p>
+                            <p>• <strong>AS-3:</strong> Cash Flow Statements</p>
+                            <p>• <strong>AS-4:</strong> Contingencies & Events After Balance Sheet Date</p>
+                            <p>• <strong>AS-5:</strong> Net Profit/Loss, Prior Period Items & Policy Changes</p>
+                            <p>• <strong>AS-9:</strong> Revenue Recognition</p>
+                            <p>• <strong>AS-10:</strong> Property, Plant & Equipment (Includes Depreciation)</p>
+                            <p>• <strong>AS-12:</strong> Accounting for Government Grants</p>
+                            <p>• <strong>AS-26:</strong> Intangible Assets (Goodwill, Patents, R&D)</p>
+                            <p>• <strong>AS-29:</strong> Provisions, Contingent Liabilities & Contingent Assets</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 15-QUESTION GRAND MOCK TEST (ALL 5 UNITS)                  -->
+            <!-- ========================================================= -->
+            <section id="mega-quiz" class="scroll-mt-24">
+                <div class="sketch-box bg-blue-50/90 p-6 border-2 border-ink-blue">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b-2 border-dashed border-blue-300 pb-3">
+                        <div>
+                            <h2 class="font-hand-title text-3xl font-bold text-ink-blue">✍️ 15-Question Grand Mock Test (Units I–V)</h2>
+                            <p class="font-hand-note text-base text-slate-600">Simulate your DU exam readiness across all 12 lessons!</p>
+                        </div>
+                        <button id="checkMegaQuizBtn" class="font-ui text-xs font-bold px-4 py-2.5 rounded-xl bg-ink-blue text-white hover:bg-blue-800 transition shadow">
+                            Submit & Grade Test ✓
+                        </button>
+                    </div>
+
+                    <div id="megaQuizContainer" class="space-y-3.5 text-base">
+                        <!-- Populated via JS -->
+                    </div>
+                    <div id="megaScoreBox" class="hidden mt-5 p-4 rounded-xl bg-white border-2 border-slate-800 text-center font-hand-title text-3xl font-bold"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Reading Progress Bar
+        const progressBar = document.getElementById('readingProgress');
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progressBar.style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
+        });
+
+        // Highlighter Toggle
+        let hlEnabled = true;
+        document.getElementById('toggleHighlightBtn').addEventListener('click', () => {
+            hlEnabled = !hlEnabled;
+            document.body.classList.toggle('no-hl', !hlEnabled);
+            document.getElementById('hlBtnText').textContent = hlEnabled ? 'Highlighter: ON' : 'Highlighter: OFF';
+        });
+
+        // 15-Question Comprehensive Mock Test covering Units I to V
+        const megaQuizData = [
+            { q: "1. [Unit I] Which three are Fundamental Accounting Assumptions under AS-1?", options: ["Going Concern, Consistency, Accrual", "Materiality, Conservatism, Cost", "Entity, Dual Aspect, Realisation"], answer: "Going Concern, Consistency, Accrual" },
+            { q: "2. [Unit I] Valuing closing stock at Cost or Net Realisable Value whichever is lower follows:", options: ["Convention of Consistency", "Convention of Conservatism", "Money Measurement Concept"], answer: "Convention of Conservatism" },
+            { q: "3. [Unit I] Credit purchase of machinery by a stationery dealer is recorded in:", options: ["Purchases Book", "Cash Book", "Journal Proper"], answer: "Journal Proper" },
+            { q: "4. [Unit I] Which error will NOT affect the agreement of a Trial Balance?", options: ["Wrong totalling of Sales Book", "Error of Principle", "Posting to wrong side of an account"], answer: "Error of Principle" },
+            { q: "5. [Unit II] Overhaul expenses incurred on a second-hand machine before putting it to use is:", options: ["Revenue Expenditure", "Capital Expenditure", "Deferred Revenue Expenditure"], answer: "Capital Expenditure" },
+            { q: "6. [Unit II] Under AS-9, revenue from sale of goods is recognised when:", options: ["Order is received", "Advance cash is received", "Ownership & significant risks/rewards transfer to buyer"], answer: "Ownership & significant risks/rewards transfer to buyer" },
+            { q: "7. [Unit II] Under AS-10 (Revised), a change in the method of depreciation is applied:", options: ["Retrospectively", "Prospectively", "Only after 5 years"], answer: "Prospectively" },
+            { q: "8. [Unit II] Which inventory valuation method is prohibited under AS-2?", options: ["FIFO", "Weighted Average", "LIFO"], answer: "LIFO" },
+            { q: "9. [Unit III] If Net Profit before commission is ₹66,000 and Manager gets 10% commission AFTER charging such commission, commission is:", options: ["₹6,600", "₹6,000", "₹5,940"], answer: "₹6,000" },
+            { q: "10. [Unit III] In NPO accounting, expenses incurred for a specific 'Tournament Fund' are:", options: ["Debited to Income & Expenditure A/c", "Deducted from Tournament Fund in Balance Sheet", "Shown on Assets side"], answer: "Deducted from Tournament Fund in Balance Sheet" },
+            { q: "11. [Unit IV] If goods are sent to Branch at Cost + 25% (Invoice Price), loading on Invoice Price equals:", options: ["1/4 of Invoice Price", "1/5 of Invoice Price", "1/3 of Invoice Price"], answer: "1/5 of Invoice Price" },
+            { q: "12. [Unit IV] Under Departmental Accounting, Bad Debts and Carriage Outward are apportioned in the ratio of:", options: ["Floor Area", "Net Sales", "Net Purchases"], answer: "Net Sales" },
+            { q: "13. [Unit IV] Unrealised profit on unsold inter-departmental transferred stock is debited to:", options: ["Departmental Trading A/c", "General Profit & Loss A/c", "Capital Reserve A/c"], answer: "General Profit & Loss A/c" },
+            { q: "14. [Unit V] How many pre-defined groups and default ledgers exist in TallyPrime upon company creation?", options: ["28 Groups & 2 Ledgers", "15 Groups & 5 Ledgers", "32 Groups & 1 Ledger"], answer: "28 Groups & 2 Ledgers" },
+            { q: "15. [Unit V] Which function key in TallyPrime records a Contra voucher (Cash ↔ Bank)?", options: ["F4", "F5", "F7"], answer: "F4" }
+        ];
+
+        const container = document.getElementById('megaQuizContainer');
+        megaQuizData.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'bg-white p-3.5 rounded-xl border border-stone-300';
+            card.innerHTML = `
+                <p class="font-bold text-slate-900 mb-2">${item.q}</p>
+                <div class="flex flex-wrap gap-2">
+                    ${item.options.map(opt => `
+                        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 transition text-sm font-ui">
+                            <input type="radio" name="mq_${idx}" value="${opt}" class="accent-blue-600">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <p id="mfb_${idx}" class="hidden mt-2 text-sm font-ui font-semibold"></p>
+            `;
+            container.appendChild(card);
+        });
+
+        document.getElementById('checkMegaQuizBtn').addEventListener('click', () => {
+            let score = 0;
+            megaQuizData.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="mq_${idx}"]:checked`);
+                const fb = document.getElementById(`mfb_${idx}`);
+                fb.classList.remove('hidden', 'text-green-700', 'text-rose-600');
+                if (selected && selected.value === item.answer) {
+                    score++;
+                    fb.textContent = `✓ Correct! (${item.answer})`;
+                    fb.classList.add('text-green-700');
+                } else {
+                    fb.textContent = `✗ Correct Answer: ${item.answer}`;
+                    fb.classList.add('text-rose-600');
+                }
+            });
+            const scoreBox = document.getElementById('megaScoreBox');
+            scoreBox.classList.remove('hidden');
+            const pct = Math.round((score / megaQuizData.length) * 100);
+            scoreBox.textContent = `🏆 Final Mock Score: ${score} / ${megaQuizData.length} (${pct}%) — ${pct >= 80 ? 'Exam Ready!' : 'Review highlighted rules above!'}`;
+        });
+    </script>
+</body>
+</html>

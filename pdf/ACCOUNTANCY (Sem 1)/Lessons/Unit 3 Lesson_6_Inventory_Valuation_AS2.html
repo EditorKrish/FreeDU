@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit II • Lesson 6: Valuation of Inventory (AS-2) | Handwritten Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'hand-title': ['"Caveat"', 'cursive'],
+                        'hand-body': ['"Kalam"', 'cursive'],
+                        'hand-note': ['"Patrick Hand"', 'cursive'],
+                        'ui': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#fdfbf7',
+                        ink: '#1e293b',
+                        'ink-blue': '#1d4ed8',
+                        'ink-red': '#dc2626',
+                        'ink-green': '#15803d',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #e5e0d8; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px; color: #1e293b; }
+        .notebook-sheet { background-color: #fdfbf7; background-image: linear-gradient(90deg, transparent 54px, #fca5a5 54px, #fca5a5 56px, transparent 56px), linear-gradient(#e2e8f0 1px, transparent 1px); background-size: 100% 34px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); position: relative; }
+        .binder-holes { position: absolute; left: 16px; top: 0; bottom: 0; width: 24px; background-image: radial-gradient(circle at 12px 45px, #d6d3cd 9px, #a8a29e 10px, transparent 11px); background-size: 24px 120px; pointer-events: none; }
+        .highlight-yellow { background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.9) 93%, rgba(254, 240, 138, 0) 98%); padding: 0.1em 0.35em; border-radius: 4px; }
+        .highlight-pink { background: linear-gradient(104deg, rgba(251, 207, 232, 0) 0.9%, rgba(251, 207, 232, 1) 2.4%, rgba(251, 207, 232, 0.7) 93%, rgba(251, 207, 232, 0) 98%); padding: 0.1em 0.35em; border-radius: 4px; }
+        .highlight-blue { background: linear-gradient(104deg, rgba(186, 230, 253, 0) 0.9%, rgba(186, 230, 253, 1) 2.4%, rgba(186, 230, 253, 0.7) 93%, rgba(186, 230, 253, 0) 98%); padding: 0.1em 0.35em; border-radius: 4px; }
+        .highlight-green { background: linear-gradient(104deg, rgba(187, 247, 208, 0) 0.9%, rgba(187, 247, 208, 1) 2.4%, rgba(187, 247, 208, 0.7) 93%, rgba(187, 247, 208, 0) 98%); padding: 0.1em 0.35em; border-radius: 4px; }
+        .sketch-box { border: 2px solid #334155; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; }
+        .sticky-note { background: #fef9c3; box-shadow: 2px 4px 10px rgba(0,0,0,0.12); transform: rotate(-1deg); border-bottom-right-radius: 24px 6px; }
+        @media print { .no-print { display: none !important; } body { background: white; } }
+    </style>
+</head>
+<body class="py-8 px-3 sm:px-6">
+    <div class="no-print max-w-4xl mx-auto mb-4 flex justify-between items-center bg-paper p-3 rounded-xl border-2 border-slate-800 shadow">
+        <span class="font-hand-title text-2xl font-bold text-ink-blue">Unit II • Lesson 6: Valuation of Inventory (AS-2)</span>
+        <button onclick="window.print()" class="font-ui text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-200 border border-slate-800">🖨️ Print / Save PDF</button>
+    </div>
+    <main class="notebook-sheet max-w-4xl mx-auto rounded-2xl border border-stone-300 pl-10 pr-5 sm:pl-20 sm:pr-10 py-8 sm:py-12 font-hand-body text-lg sm:text-[19px] leading-[34px]">
+        
+                    <div class="binder-holes"></div>
+                    <div class="border-b-2 border-slate-800 pb-5 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <div class="inline-block bg-emerald-100 border border-emerald-400 text-emerald-900 font-ui text-xs font-bold px-3 py-0.5 rounded-full mb-2">UNIVERSITY OF DELHI • DSC-3 FINANCIAL ACCOUNTING</div>
+                            <h1 class="font-hand-title text-4xl sm:text-5xl font-bold text-ink-blue">UNIT II — LESSON 6</h1>
+                            <h2 class="font-hand-title text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Valuation of Inventory (AS-2)</h2>
+                        </div>
+                        <div class="sketch-box bg-amber-50 px-4 py-2 text-right shrink-0">
+                            <p class="font-hand-note text-sm text-slate-500">Unit II: Current Assets</p>
+                            <p class="font-hand-note text-base font-bold text-ink-red">Handwritten Study Notes</p>
+                        </div>
+                    </div>
+
+                    <section class="mb-8">
+                        <div class="sketch-box bg-yellow-50 p-5 border-amber-500 mb-4">
+                            <h3 class="font-hand-title text-2xl font-bold text-amber-900">🏆 Golden Rule of Inventory Valuation (AS-2)</h3>
+                            <p class="text-xl mt-1">
+                                Inventories must be valued at <span class="highlight-yellow font-bold">Cost OR Net Realisable Value (NRV), whichever is LOWER</span> (based on Convention of Conservatism).
+                            </p>
+                            <p class="text-base mt-2">
+                                <strong>Net Realisable Value (NRV)</strong> = Estimated Selling Price − Estimated Costs of Completion − Estimated Selling/Distribution Costs.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
+                            <div class="sketch-box bg-green-50 p-4">
+                                <h3 class="font-hand-title text-2xl font-bold text-ink-green">✅ Included in Cost of Inventory</h3>
+                                <ul class="list-disc pl-5 mt-1 space-y-1">
+                                    <li>Purchase price + Non-refundable taxes & duties</li>
+                                    <li>Freight inward & handling costs</li>
+                                    <li>Costs of conversion (Direct labour + systematic allocation of fixed & variable production overheads)</li>
+                                </ul>
+                            </div>
+                            <div class="sketch-box bg-rose-50 p-4">
+                                <h3 class="font-hand-title text-2xl font-bold text-ink-red">❌ Excluded from Cost (Expensed)</h3>
+                                <ul class="list-disc pl-5 mt-1 space-y-1">
+                                    <li>Abnormal wastage of materials, labour or overheads</li>
+                                    <li>Storage costs (unless essential before a further production stage)</li>
+                                    <li>Administrative overheads & Selling/Distribution costs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="mb-6">
+                        <h2 class="font-hand-title text-3xl font-bold text-ink-blue mb-3">6.2 Cost Formulas & Inventory Systems (AS-2)</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 text-base">
+                            <div class="sketch-box bg-white p-4">
+                                <h3 class="font-hand-title text-2xl font-bold text-ink-blue">1. FIFO (First-In, First-Out)</h3>
+                                <p class="text-sm mt-1">Oldest stock is sold first; closing stock reflects <strong>latest purchase prices</strong>. During inflation, shows higher profit & higher closing stock.</p>
+                            </div>
+                            <div class="sketch-box bg-white p-4">
+                                <h3 class="font-hand-title text-2xl font-bold text-purple-900">2. Weighted Average Cost</h3>
+                                <p class="text-sm mt-1"><code>Total Cost of Goods Available ÷ Total Units Available</code>. Smooths out price fluctuations. <em>(Note: LIFO is NOT permitted under AS-2!)</em></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 border-l-4 border-ink-blue p-3.5 rounded-r-lg text-base">
+                            <strong>Periodic vs. Perpetual Inventory System:</strong><br>
+                            • <strong>Periodic:</strong> Stock counted physically at year-end; COGS = Opening Stock + Net Purchases − Closing Stock.<br>
+                            • <strong>Perpetual:</strong> Continuous stock records (Bin Cards & Stores Ledger) updated after every receipt/issue.
+                        </div>
+                    </section>
+                
+        
+                <section class="mt-8 pt-6 border-t-2 border-dashed border-slate-400">
+                    <div class="sketch-box bg-blue-50/90 p-5 border-2 border-ink-blue">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-hand-title text-2xl sm:text-3xl font-bold text-ink-blue">✍️ Quick Practice Quiz</h3>
+                            <button onclick="gradeCurrentQuiz()" class="font-ui text-xs font-bold px-4 py-2 rounded-xl bg-ink-blue text-white hover:bg-blue-800 transition shadow">Check Answers ✓</button>
+                        </div>
+                        <div class="space-y-3 text-base">
+                            
+                                <div class="bg-white p-3 rounded-xl border border-stone-300">
+                                    <p class="font-bold text-slate-900 mb-1.5">1. Which inventory cost formula is NOT permitted under AS-2?</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_0" value="FIFO" class="accent-blue-600">
+                                                <span>FIFO</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_0" value="Weighted Average" class="accent-blue-600">
+                                                <span>Weighted Average</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_0" value="LIFO (Last-In, First-Out)" class="accent-blue-600">
+                                                <span>LIFO (Last-In, First-Out)</span>
+                                            </label>
+                                        
+                                    </div>
+                                    <p id="active_fb_0" class="hidden mt-1.5 text-sm font-ui font-semibold"></p>
+                                </div>
+                            
+                                <div class="bg-white p-3 rounded-xl border border-stone-300">
+                                    <p class="font-bold text-slate-900 mb-1.5">2. Under AS-2, inventories are valued at:</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_1" value="Cost Price only" class="accent-blue-600">
+                                                <span>Cost Price only</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_1" value="Net Realisable Value only" class="accent-blue-600">
+                                                <span>Net Realisable Value only</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_1" value="Lower of Cost or Net Realisable Value" class="accent-blue-600">
+                                                <span>Lower of Cost or Net Realisable Value</span>
+                                            </label>
+                                        
+                                    </div>
+                                    <p id="active_fb_1" class="hidden mt-1.5 text-sm font-ui font-semibold"></p>
+                                </div>
+                            
+                                <div class="bg-white p-3 rounded-xl border border-stone-300">
+                                    <p class="font-bold text-slate-900 mb-1.5">3. Selling and distribution costs are included in the cost of inventory. (True/False)</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_2" value="True" class="accent-blue-600">
+                                                <span>True</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_2" value="False" class="accent-blue-600">
+                                                <span>False</span>
+                                            </label>
+                                        
+                                    </div>
+                                    <p id="active_fb_2" class="hidden mt-1.5 text-sm font-ui font-semibold"></p>
+                                </div>
+                            
+                        </div>
+                        <div id="activeScoreBox" class="hidden mt-4 p-3 rounded-xl bg-white border-2 border-slate-800 text-center font-hand-title text-2xl font-bold"></div>
+                    </div>
+                </section>
+            
+    </main>
+    <script>
+        const quizData = [{"q":"1. Which inventory cost formula is NOT permitted under AS-2?","options":["FIFO","Weighted Average","LIFO (Last-In, First-Out)"],"answer":"LIFO (Last-In, First-Out)"},{"q":"2. Under AS-2, inventories are valued at:","options":["Cost Price only","Net Realisable Value only","Lower of Cost or Net Realisable Value"],"answer":"Lower of Cost or Net Realisable Value"},{"q":"3. Selling and distribution costs are included in the cost of inventory. (True/False)","options":["True","False"],"answer":"False"}];
+        window.gradeCurrentQuiz = function() {
+            let score = 0;
+            quizData.forEach((item, qIdx) => {
+                const selected = document.querySelector('input[name="active_q_' + qIdx + '"]:checked');
+                const fb = document.getElementById('active_fb_' + qIdx);
+                fb.classList.remove('hidden', 'text-green-700', 'text-rose-600');
+                if (selected && selected.value === item.answer) {
+                    score++;
+                    fb.textContent = '✓ Correct! (' + item.answer + ')';
+                    fb.classList.add('text-green-700');
+                } else {
+                    fb.textContent = '✗ Correct Answer: ' + item.answer;
+                    fb.classList.add('text-rose-600');
+                }
+            });
+            const box = document.getElementById('activeScoreBox');
+            box.classList.remove('hidden');
+            box.textContent = '🎉 You scored ' + score + ' out of ' + quizData.length + '!';
+        };
+    </script>
+</body>
+</html>

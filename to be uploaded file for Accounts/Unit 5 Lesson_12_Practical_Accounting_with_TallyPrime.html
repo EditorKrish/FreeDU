@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit V • Lesson 12: Practical Accounting Using TallyPrime (Masters, Vouchers, GST & Reports) | Handwritten Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'hand-title': ['"Caveat"', 'cursive'],
+                        'hand-body': ['"Kalam"', 'cursive'],
+                        'hand-note': ['"Patrick Hand"', 'cursive'],
+                        'ui': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#fdfbf7',
+                        ink: '#1e293b',
+                        'ink-blue': '#1d4ed8',
+                        'ink-red': '#dc2626',
+                        'ink-green': '#15803d',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #e5e0d8; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px; color: #1e293b; }
+        .notebook-sheet { background-color: #fdfbf7; background-image: linear-gradient(90deg, transparent 54px, #fca5a5 54px, #fca5a5 56px, transparent 56px), linear-gradient(#e2e8f0 1px, transparent 1px); background-size: 100% 34px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); position: relative; }
+        .binder-holes { position: absolute; left: 16px; top: 0; bottom: 0; width: 24px; background-image: radial-gradient(circle at 12px 45px, #d6d3cd 9px, #a8a29e 10px, transparent 11px); background-size: 24px 120px; pointer-events: none; }
+        .highlight-yellow { background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.9) 93%, rgba(254, 240, 138, 0) 98%); padding: 0.1em 0.35em; border-radius: 4px; }
+        .highlight-pink { background: linear-gradient(104deg, rgba(251, 207, 232, 0) 0.9%, rgba(251, 207, 232, 1) 2.4%, rgba(251, 207, 232, 0.7) 93%, rgba(251, 207, 232, 0) 98%); padding: 0.1em 0.35em; border-radius: 4px; }
+        .highlight-blue { background: linear-gradient(104deg, rgba(186, 230, 253, 0) 0.9%, rgba(186, 230, 253, 1) 2.4%, rgba(186, 230, 253, 0.7) 93%, rgba(186, 230, 253, 0) 98%); padding: 0.1em 0.35em; border-radius: 4px; }
+        .highlight-green { background: linear-gradient(104deg, rgba(187, 247, 208, 0) 0.9%, rgba(187, 247, 208, 1) 2.4%, rgba(187, 247, 208, 0.7) 93%, rgba(187, 247, 208, 0) 98%); padding: 0.1em 0.35em; border-radius: 4px; }
+        .sketch-box { border: 2px solid #334155; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; }
+        .sticky-note { background: #fef9c3; box-shadow: 2px 4px 10px rgba(0,0,0,0.12); transform: rotate(-1deg); border-bottom-right-radius: 24px 6px; }
+        @media print { .no-print { display: none !important; } body { background: white; } }
+    </style>
+</head>
+<body class="py-8 px-3 sm:px-6">
+    <div class="no-print max-w-4xl mx-auto mb-4 flex justify-between items-center bg-paper p-3 rounded-xl border-2 border-slate-800 shadow">
+        <span class="font-hand-title text-2xl font-bold text-ink-blue">Unit V • Lesson 12: Practical Accounting Using TallyPrime (Masters, Vouchers, GST & Reports)</span>
+        <button onclick="window.print()" class="font-ui text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-200 border border-slate-800">🖨️ Print / Save PDF</button>
+    </div>
+    <main class="notebook-sheet max-w-4xl mx-auto rounded-2xl border border-stone-300 pl-10 pr-5 sm:pl-20 sm:pr-10 py-8 sm:py-12 font-hand-body text-lg sm:text-[19px] leading-[34px]">
+        
+                    <div class="binder-holes"></div>
+                    <div class="border-b-2 border-slate-800 pb-5 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <div class="inline-block bg-emerald-100 border border-emerald-400 text-emerald-900 font-ui text-xs font-bold px-3 py-0.5 rounded-full mb-2">UNIVERSITY OF DELHI • DSC-3 FINANCIAL ACCOUNTING</div>
+                            <h1 class="font-hand-title text-4xl sm:text-5xl font-bold text-ink-blue">UNIT V — LESSON 12</h1>
+                            <h2 class="font-hand-title text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Practical Accounting with TallyPrime (Masters, Vouchers & Reports)</h2>
+                        </div>
+                        <div class="sketch-box bg-amber-50 px-4 py-2 text-right shrink-0">
+                            <p class="font-hand-note text-sm text-slate-500">Unit V: Practical Lab</p>
+                            <p class="font-hand-note text-base font-bold text-ink-red">Handwritten Study Notes</p>
+                        </div>
+                    </div>
+
+                    <section class="mb-8">
+                        <h2 class="font-hand-title text-3xl font-bold text-ink-blue mb-3">12.1 Step-by-Step Workflow in TallyPrime</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-base">
+                            <div class="sketch-box bg-amber-50 p-3.5">
+                                <span class="font-ui text-xs font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded">Step 1</span>
+                                <p class="font-bold mt-1">Company Creation</p>
+                                <p class="text-sm text-slate-600">Press <code>Alt + K</code> → Create Company. Set Financial Year begins from (1-Apr) & Base Currency (₹).</p>
+                            </div>
+                            <div class="sketch-box bg-sky-50 p-3.5">
+                                <span class="font-ui text-xs font-bold bg-sky-200 text-sky-900 px-2 py-0.5 rounded">Step 2</span>
+                                <p class="font-bold mt-1">Enable Features (F11)</p>
+                                <p class="text-sm text-slate-600">Press <code>F11</code> to configure Accounting, Inventory, Cost Centres & Taxation (GST/TDS).</p>
+                            </div>
+                            <div class="sketch-box bg-green-50 p-3.5">
+                                <span class="font-ui text-xs font-bold bg-green-200 text-green-900 px-2 py-0.5 rounded">Step 3</span>
+                                <p class="font-bold mt-1">Create Masters</p>
+                                <p class="text-sm text-slate-600">Gateway → Create: <strong>Accounting Masters</strong> (Groups, Ledgers) & <strong>Inventory Masters</strong> (Stock Groups, Units, Items).</p>
+                            </div>
+                            <div class="sketch-box bg-purple-50 p-3.5">
+                                <span class="font-ui text-xs font-bold bg-purple-200 text-purple-900 px-2 py-0.5 rounded">Step 4</span>
+                                <p class="font-bold mt-1">Voucher Entry & Reports</p>
+                                <p class="text-sm text-slate-600">Press <code>V</code> for Vouchers. Tally auto-generates Trial Balance, P&L, Balance Sheet & Cash Flow!</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="mb-8">
+                        <h2 class="font-hand-title text-3xl font-bold text-ink-blue mb-3">12.2 Pre-Defined Groups & Ledgers (28 Groups)</h2>
+                        <div class="sketch-box bg-white p-4 text-base mb-4">
+                            <p>• TallyPrime provides <strong>28 Pre-defined Groups</strong> (15 Primary Groups + 13 Sub-groups) and <strong>2 Pre-defined Ledgers</strong> (<span class="highlight-yellow font-bold">Cash</span> and <span class="highlight-yellow font-bold">Profit & Loss A/c</span>).</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-sm">
+                                <div class="bg-blue-50 p-3 rounded-xl">
+                                    <strong class="text-ink-blue">Common Ledger → Group Mapping:</strong>
+                                    <ul class="mt-1 space-y-1">
+                                        <li>• Proprietor's Capital / Drawings → <strong>Capital Account</strong></li>
+                                        <li>• Customers → <strong>Sundry Debtors</strong> | Suppliers → <strong>Sundry Creditors</strong></li>
+                                        <li>• Bank A/c → <strong>Bank Accounts</strong> | OD → <strong>Bank OD A/c</strong></li>
+                                        <li>• Wages / Carriage Inward → <strong>Direct Expenses</strong></li>
+                                        <li>• Rent / Salaries / Dep. → <strong>Indirect Expenses</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="bg-rose-50 p-3 rounded-xl">
+                                    <strong class="text-ink-red">GST Configuration & Ledgers:</strong>
+                                    <ul class="mt-1 space-y-1">
+                                        <li>• Enable GST in <code>F11</code> → Enter 15-digit <strong>GSTIN</strong> & State.</li>
+                                        <li>• Create <strong>CGST, SGST, IGST</strong> ledgers under <strong>Duties & Taxes</strong>.</li>
+                                        <li>• Intra-state Sale/Purchase → CGST + SGST.</li>
+                                        <li>• Inter-state Sale/Purchase → IGST.</li>
+                                        <li>• View returns via <em>Display More Reports → GST Reports (GSTR-1, GSTR-2, GSTR-3B)</em>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="mb-6">
+                        <h2 class="font-hand-title text-3xl font-bold text-ink-blue mb-3">12.3 Essential TallyPrime Shortcut Keys & MIS Reports</h2>
+                        <div class="overflow-x-auto sketch-box bg-white p-3">
+                            <table class="w-full text-left border-collapse text-sm sm:text-base">
+                                <thead class="bg-amber-100 border-b-2 border-slate-800 font-hand-title text-xl">
+                                    <tr>
+                                        <th class="p-2">Shortcut Key</th>
+                                        <th class="p-2">Action / Voucher Function</th>
+                                        <th class="p-2">Shortcut Key</th>
+                                        <th class="p-2">Action / Voucher Function</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-300">
+                                    <tr>
+                                        <td class="p-2 font-bold text-ink-blue">Alt + G</td>
+                                        <td class="p-2"><strong>Go To</strong> (Jump to any report anywhere)</td>
+                                        <td class="p-2 font-bold text-ink-red">F4 / F5 / F6</td>
+                                        <td class="p-2">Contra / Payment / Receipt Voucher</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-bold text-ink-blue">Alt + C</td>
+                                        <td class="p-2">Create Master on-the-fly during entry</td>
+                                        <td class="p-2 font-bold text-ink-red">F7 / F8 / F9</td>
+                                        <td class="p-2">Journal / Sales / Purchase Voucher</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-bold text-ink-blue">F2 / Alt + F2</td>
+                                        <td class="p-2">Change Voucher Date / Change Period</td>
+                                        <td class="p-2 font-bold text-ink-red">Alt+F6 / Alt+F5</td>
+                                        <td class="p-2">Credit Note (Sales Ret.) / Debit Note (Purch. Ret.)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-bold text-ink-blue">Alt + F1 / Alt + F5</td>
+                                        <td class="p-2">Detailed View of P&L, Balance Sheet & Trial Balance</td>
+                                        <td class="p-2 font-bold text-ink-red">Ctrl + A</td>
+                                        <td class="p-2">Accept / Save screen immediately</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-3 bg-green-50 border-l-4 border-ink-green p-3 rounded-r-lg text-base">
+                            <strong>Key Reports Generated Automatically:</strong> Day Book, Cash/Bank Book, Ledger Accounts, Trial Balance, Trading & P&L A/c, Balance Sheet, Ratio Analysis, Cash Flow & Funds Flow Statements, and Bank Reconciliation Statement (BRS).
+                        </div>
+                    </section>
+                
+        
+                <section class="mt-8 pt-6 border-t-2 border-dashed border-slate-400">
+                    <div class="sketch-box bg-blue-50/90 p-5 border-2 border-ink-blue">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-hand-title text-2xl sm:text-3xl font-bold text-ink-blue">✍️ Quick Practice Quiz</h3>
+                            <button onclick="gradeCurrentQuiz()" class="font-ui text-xs font-bold px-4 py-2 rounded-xl bg-ink-blue text-white hover:bg-blue-800 transition shadow">Check Answers ✓</button>
+                        </div>
+                        <div class="space-y-3 text-base">
+                            
+                                <div class="bg-white p-3 rounded-xl border border-stone-300">
+                                    <p class="font-bold text-slate-900 mb-1.5">1. Which two ledgers are pre-created by default when a new company is created in TallyPrime?</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_0" value="Cash and Bank" class="accent-blue-600">
+                                                <span>Cash and Bank</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_0" value="Cash and Profit & Loss A/c" class="accent-blue-600">
+                                                <span>Cash and Profit & Loss A/c</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_0" value="Capital and Cash" class="accent-blue-600">
+                                                <span>Capital and Cash</span>
+                                            </label>
+                                        
+                                    </div>
+                                    <p id="active_fb_0" class="hidden mt-1.5 text-sm font-ui font-semibold"></p>
+                                </div>
+                            
+                                <div class="bg-white p-3 rounded-xl border border-stone-300">
+                                    <p class="font-bold text-slate-900 mb-1.5">2. Under which group are CGST, SGST, and IGST ledgers created in TallyPrime?</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_1" value="Indirect Expenses" class="accent-blue-600">
+                                                <span>Indirect Expenses</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_1" value="Duties & Taxes" class="accent-blue-600">
+                                                <span>Duties & Taxes</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_1" value="Current Assets" class="accent-blue-600">
+                                                <span>Current Assets</span>
+                                            </label>
+                                        
+                                    </div>
+                                    <p id="active_fb_1" class="hidden mt-1.5 text-sm font-ui font-semibold"></p>
+                                </div>
+                            
+                                <div class="bg-white p-3 rounded-xl border border-stone-300">
+                                    <p class="font-bold text-slate-900 mb-1.5">3. Which shortcut key opens the 'Go To' search bar to jump to any report from anywhere in TallyPrime?</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_2" value="Alt + G" class="accent-blue-600">
+                                                <span>Alt + G</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_2" value="Ctrl + G" class="accent-blue-600">
+                                                <span>Ctrl + G</span>
+                                            </label>
+                                        
+                                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-stone-300 hover:bg-amber-50 text-sm font-ui">
+                                                <input type="radio" name="active_q_2" value="F11" class="accent-blue-600">
+                                                <span>F11</span>
+                                            </label>
+                                        
+                                    </div>
+                                    <p id="active_fb_2" class="hidden mt-1.5 text-sm font-ui font-semibold"></p>
+                                </div>
+                            
+                        </div>
+                        <div id="activeScoreBox" class="hidden mt-4 p-3 rounded-xl bg-white border-2 border-slate-800 text-center font-hand-title text-2xl font-bold"></div>
+                    </div>
+                </section>
+            
+    </main>
+    <script>
+        const quizData = [{"q":"1. Which two ledgers are pre-created by default when a new company is created in TallyPrime?","options":["Cash and Bank","Cash and Profit & Loss A/c","Capital and Cash"],"answer":"Cash and Profit & Loss A/c"},{"q":"2. Under which group are CGST, SGST, and IGST ledgers created in TallyPrime?","options":["Indirect Expenses","Duties & Taxes","Current Assets"],"answer":"Duties & Taxes"},{"q":"3. Which shortcut key opens the 'Go To' search bar to jump to any report from anywhere in TallyPrime?","options":["Alt + G","Ctrl + G","F11"],"answer":"Alt + G"}];
+        window.gradeCurrentQuiz = function() {
+            let score = 0;
+            quizData.forEach((item, qIdx) => {
+                const selected = document.querySelector('input[name="active_q_' + qIdx + '"]:checked');
+                const fb = document.getElementById('active_fb_' + qIdx);
+                fb.classList.remove('hidden', 'text-green-700', 'text-rose-600');
+                if (selected && selected.value === item.answer) {
+                    score++;
+                    fb.textContent = '✓ Correct! (' + item.answer + ')';
+                    fb.classList.add('text-green-700');
+                } else {
+                    fb.textContent = '✗ Correct Answer: ' + item.answer;
+                    fb.classList.add('text-rose-600');
+                }
+            });
+            const box = document.getElementById('activeScoreBox');
+            box.classList.remove('hidden');
+            box.textContent = '🎉 You scored ' + score + ' out of ' + quizData.length + '!';
+        };
+    </script>
+</body>
+</html>
